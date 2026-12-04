@@ -1,0 +1,126 @@
+# monolog/monolog at d7059e4c691d05ea1222b5124bed0f961be46e15: upstream file	classes	code lines	status	rust files
+src/Monolog/Attribute/AsMonologProcessor.php	AsMonologProcessor	13	pending	
+src/Monolog/Attribute/WithMonologChannel.php	WithMonologChannel	10	pending	
+src/Monolog/DateTimeImmutable.php	DateTimeImmutable	8	pending	
+src/Monolog/ErrorHandler.php	ErrorHandler	209	pending	
+src/Monolog/Formatter/ChromePHPFormatter.php	ChromePHPFormatter	52	pending	
+src/Monolog/Formatter/ElasticaFormatter.php	ElasticaFormatter	35	pending	
+src/Monolog/Formatter/ElasticsearchFormatter.php	ElasticsearchFormatter	34	pending	
+src/Monolog/Formatter/FlowdockFormatter.php	FlowdockFormatter	64	pending	
+src/Monolog/Formatter/FluentdFormatter.php	FluentdFormatter	41	pending	
+src/Monolog/Formatter/FormatterInterface.php	FormatterInterface	8	ported	crates/monolog/src/formatter/mod.rs
+src/Monolog/Formatter/GelfMessageFormatter.php	GelfMessageFormatter	90	pending	
+src/Monolog/Formatter/GoogleCloudLoggingFormatter.php	GoogleCloudLoggingFormatter	15	pending	
+src/Monolog/Formatter/HtmlFormatter.php	HtmlFormatter	79	pending	
+src/Monolog/Formatter/JsonFormatter.php	JsonFormatter	131	ported	crates/monolog/src/formatter/json_formatter.rs
+src/Monolog/Formatter/LineFormatter.php	LineFormatter	205	ported	crates/monolog/src/formatter/line_formatter.rs
+src/Monolog/Formatter/LogglyFormatter.php	LogglyFormatter	17	pending	
+src/Monolog/Formatter/LogmaticFormatter.php	LogmaticFormatter	31	pending	
+src/Monolog/Formatter/LogstashFormatter.php	LogstashFormatter	50	pending	
+src/Monolog/Formatter/MongoDBFormatter.php	MongoDBFormatter	72	pending	
+src/Monolog/Formatter/NormalizerFormatter.php	NormalizerFormatter	229	ported	crates/monolog/src/formatter/normalizer_formatter.rs
+src/Monolog/Formatter/RedactingFormatter.php	RedactingFormatter	196	pending	
+src/Monolog/Formatter/ScalarFormatter.php	ScalarFormatter	22	pending	
+src/Monolog/Formatter/SyslogFormatter.php	SyslogFormatter	37	pending	
+src/Monolog/Formatter/WildfireFormatter.php	WildfireFormatter	83	pending	
+src/Monolog/Formatter/WrappingFormatterInterface.php	WrappingFormatterInterface	6	pending	
+src/Monolog/Handler/AbstractHandler.php	AbstractHandler	42	ported	crates/monolog/src/handler/abstract_handler.rs
+src/Monolog/Handler/AbstractProcessingHandler.php	AbstractProcessingHandler	26	ported	crates/monolog/src/handler/abstract_processing_handler.rs
+src/Monolog/Handler/AbstractSyslogHandler.php	AbstractSyslogHandler	59	pending	
+src/Monolog/Handler/AmqpHandler.php	AmqpHandler	107	pending	
+src/Monolog/Handler/BrowserConsoleHandler.php	BrowserConsoleHandler	180	pending	
+src/Monolog/Handler/BufferHandler.php	BufferHandler	96	pending	
+src/Monolog/Handler/ChromePHPHandler.php	ChromePHPHandler	102	pending	
+src/Monolog/Handler/CouchDBHandler.php	CouchDBHandler	45	pending	
+src/Monolog/Handler/CubeHandler.php	CubeHandler	102	pending	
+src/Monolog/Handler/Curl/Util.php	Util	32	pending	
+src/Monolog/Handler/DeduplicationHandler.php	DeduplicationHandler	105	pending	
+src/Monolog/Handler/DoctrineCouchDBHandler.php	DoctrineCouchDBHandler	24	pending	
+src/Monolog/Handler/DynamoDbHandler.php	DynamoDbHandler	42	pending	
+src/Monolog/Handler/ElasticaHandler.php	ElasticaHandler	63	pending	
+src/Monolog/Handler/ElasticsearchHandler.php	ElasticsearchHandler	119	pending	
+src/Monolog/Handler/ErrorLogHandler.php	ErrorLogHandler	49	pending	
+src/Monolog/Handler/FallbackGroupHandler.php	FallbackGroupHandler	38	pending	
+src/Monolog/Handler/FilterHandler.php	FilterHandler	103	pending	
+src/Monolog/Handler/FingersCrossed/ActivationStrategyInterface.php	ActivationStrategyInterface	7	pending	
+src/Monolog/Handler/FingersCrossed/ChannelLevelActivationStrategy.php	ChannelLevelActivationStrategy	23	pending	
+src/Monolog/Handler/FingersCrossed/ErrorLevelActivationStrategy.php	ErrorLevelActivationStrategy	18	pending	
+src/Monolog/Handler/FingersCrossedHandler.php	FingersCrossedHandler	130	pending	
+src/Monolog/Handler/FirePHPHandler.php	FirePHPHandler	73	pending	
+src/Monolog/Handler/FleepHookHandler.php	FleepHookHandler	68	pending	
+src/Monolog/Handler/FlowdockHandler.php	FlowdockHandler	70	pending	
+src/Monolog/Handler/FormattableHandlerInterface.php	FormattableHandlerInterface	8	ported	crates/monolog/src/handler/mod.rs
+src/Monolog/Handler/FormattableHandlerTrait.php	FormattableHandlerTrait	24	ported	crates/monolog/src/handler/abstract_handler.rs
+src/Monolog/Handler/FrankenPhpHandler.php	FrankenPhpHandler	44	pending	
+src/Monolog/Handler/GelfHandler.php	GelfHandler	24	pending	
+src/Monolog/Handler/GroupHandler.php	GroupHandler	78	pending	
+src/Monolog/Handler/Handler.php	Handler	26	ported	crates/monolog/src/handler/mod.rs
+src/Monolog/Handler/HandlerInterface.php	HandlerInterface	10	ported	crates/monolog/src/handler/mod.rs
+src/Monolog/Handler/HandlerWrapper.php	HandlerWrapper	65	pending	
+src/Monolog/Handler/IFTTTHandler.php	IFTTTHandler	37	pending	
+src/Monolog/Handler/InsightOpsHandler.php	InsightOpsHandler	42	pending	
+src/Monolog/Handler/LogEntriesHandler.php	LogEntriesHandler	40	pending	
+src/Monolog/Handler/LogMonsterHandler.php	LogMonsterHandler	97	pending	
+src/Monolog/Handler/LogglyHandler.php	LogglyHandler	86	pending	
+src/Monolog/Handler/LogmaticHandler.php	LogmaticHandler	59	pending	
+src/Monolog/Handler/MailHandler.php	MailHandler	45	pending	
+src/Monolog/Handler/MandrillHandler.php	MandrillHandler	46	pending	
+src/Monolog/Handler/MissingExtensionException.php	MissingExtensionException	5	pending	
+src/Monolog/Handler/MongoDBHandler.php	MongoDBHandler	41	pending	
+src/Monolog/Handler/NativeMailerHandler.php	NativeMailerHandler	83	pending	
+src/Monolog/Handler/NewRelicHandler.php	NewRelicHandler	98	pending	
+src/Monolog/Handler/NoopHandler.php	NoopHandler	14	ported	crates/monolog/src/handler/noop_handler.rs
+src/Monolog/Handler/NullHandler.php	NullHandler	22	ported	crates/monolog/src/handler/null_handler.rs
+src/Monolog/Handler/OverflowHandler.php	OverflowHandler	62	pending	
+src/Monolog/Handler/PHPConsoleHandler.php	PHPConsoleHandler	178	pending	
+src/Monolog/Handler/ProcessHandler.php	ProcessHandler	91	pending	
+src/Monolog/Handler/ProcessableHandlerInterface.php	ProcessableHandlerInterface	9	ported	crates/monolog/src/handler/mod.rs
+src/Monolog/Handler/ProcessableHandlerTrait.php	ProcessableHandlerTrait	36	ported	crates/monolog/src/handler/abstract_handler.rs
+src/Monolog/Handler/PsrHandler.php	PsrHandler	44	pending	
+src/Monolog/Handler/PushoverHandler.php	PushoverHandler	141	pending	
+src/Monolog/Handler/RedisHandler.php	RedisHandler	50	pending	
+src/Monolog/Handler/RedisPubSubHandler.php	RedisPubSubHandler	27	pending	
+src/Monolog/Handler/RollbarHandler.php	RollbarHandler	69	pending	
+src/Monolog/Handler/RotatingFileHandler.php	RotatingFileHandler	228	pending	
+src/Monolog/Handler/SamplingHandler.php	SamplingHandler	59	pending	
+src/Monolog/Handler/SendGridHandler.php	SendGridHandler	57	pending	
+src/Monolog/Handler/Slack/SlackRecord.php	SlackRecord	213	pending	
+src/Monolog/Handler/SlackHandler.php	SlackHandler	149	pending	
+src/Monolog/Handler/SlackWebhookHandler.php	SlackWebhookHandler	74	pending	
+src/Monolog/Handler/SocketHandler.php	SocketHandler	255	pending	
+src/Monolog/Handler/SqsHandler.php	SqsHandler	33	pending	
+src/Monolog/Handler/StreamHandler.php	StreamHandler	202	ported	crates/monolog/src/handler/stream_handler.rs
+src/Monolog/Handler/SymfonyMailerHandler.php	SymfonyMailerHandler	61	pending	
+src/Monolog/Handler/SyslogHandler.php	SyslogHandler	24	pending	
+src/Monolog/Handler/SyslogUdp/UdpSocket.php	UdpSocket	55	pending	
+src/Monolog/Handler/SyslogUdpHandler.php	SyslogUdpHandler	86	pending	
+src/Monolog/Handler/TelegramBotHandler.php	TelegramBotHandler	252	pending	
+src/Monolog/Handler/TestHandler.php	TestHandler	97	ported	crates/monolog/src/handler/test_handler.rs
+src/Monolog/Handler/WebRequestRecognizerTrait.php	WebRequestRecognizerTrait	9	pending	
+src/Monolog/Handler/WhatFailureGroupHandler.php	WhatFailureGroupHandler	45	pending	
+src/Monolog/Handler/ZendMonitorHandler.php	ZendMonitorHandler	48	pending	
+src/Monolog/JsonSerializableDateTimeImmutable.php	JsonSerializableDateTimeImmutable	23	ported	crates/monolog/src/json_serializable_date_time_immutable.rs
+src/Monolog/Level.php	Level	102	ported	crates/monolog/src/level.rs
+src/Monolog/LogRecord.php	LogRecord	81	ported	crates/monolog/src/log_record.rs
+src/Monolog/Logger.php	Logger	368	ported	crates/monolog/src/logger.rs
+src/Monolog/Processor/ClosureContextProcessor.php	ClosureContextProcessor	25	pending	
+src/Monolog/Processor/GitProcessor.php	GitProcessor	37	pending	
+src/Monolog/Processor/HostnameProcessor.php	HostnameProcessor	16	pending	
+src/Monolog/Processor/IntrospectionProcessor.php	IntrospectionProcessor	68	pending	
+src/Monolog/Processor/LoadAverageProcessor.php	LoadAverageProcessor	34	pending	
+src/Monolog/Processor/MemoryPeakUsageProcessor.php	MemoryPeakUsageProcessor	15	pending	
+src/Monolog/Processor/MemoryProcessor.php	MemoryProcessor	24	pending	
+src/Monolog/Processor/MemoryUsageProcessor.php	MemoryUsageProcessor	15	pending	
+src/Monolog/Processor/MercurialProcessor.php	MercurialProcessor	43	pending	
+src/Monolog/Processor/ProcessIdProcessor.php	ProcessIdProcessor	11	pending	
+src/Monolog/Processor/ProcessorInterface.php	ProcessorInterface	7	ported	crates/monolog/src/processor.rs
+src/Monolog/Processor/PsrLogMessageProcessor.php	PsrLogMessageProcessor	50	pending	
+src/Monolog/Processor/TagProcessor.php	TagProcessor	26	pending	
+src/Monolog/Processor/UidProcessor.php	UidProcessor	32	pending	
+src/Monolog/Processor/WebProcessor.php	WebProcessor	61	pending	
+src/Monolog/Registry.php	Registry	48	pending	
+src/Monolog/ResettableInterface.php	ResettableInterface	6	ported	crates/monolog/src/resettable_interface.rs
+src/Monolog/SignalHandler.php	SignalHandler	70	pending	
+src/Monolog/Test/MonologTestCase.php	MonologTestCase	42	ported	crates/monolog/tests/support.rs
+src/Monolog/Test/TestCase.php	TestCase	5	pending	
+src/Monolog/Utils.php	Utils	182	ported	crates/monolog/src/utils.rs
