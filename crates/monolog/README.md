@@ -7,10 +7,10 @@ Unofficial, not affiliated with or endorsed by the Monolog project or PHP.
 First the core: the logger, records, levels, the three base formatters and
 the most common handlers, then the processors, the handlers that wrap
 other handlers, the other formatters, and the file, syslog and process
-handlers. The other handlers,
-IntrospectionProcessor (it reads PHP's call stack), the formatters that
-build objects of other libraries (Elastica, Gelf, MongoDB) and the
-ErrorHandler are not ported yet. Each PHP file ported adds a row here;
+handlers, and then the handlers for other services on Rust crates.
+The remaining handlers, IntrospectionProcessor (it reads PHP's call
+stack), the Elastica and Gelf formatters, ErrorHandler and SignalHandler
+are not ported yet. Each PHP file ported adds a row here;
 nothing outside this table is claimed.
 
 PHP objects are handles, so handlers, formatters and processors are shared
@@ -55,20 +55,22 @@ behind a lock. A formatter is configured before it is shared.
 | PSR-3 compatibility: the logger as `psr_log::LoggerInterface`, every level, context replacement, any context value, an `exception` entry of any kind | `Logger.php` | PsrLogCompatTest (5 of 7, 2 `n/a`: an invalid level or a `Stringable` message cannot be passed to the Rust trait) |
 | HTTP handlers: `Curl\Util::execute()` (retries of the same curl error codes; ureq errors are mapped to curl codes, the texts are ureq's), SlackWebhookHandler (JSON post), TelegramBotHandler (parse modes, cut or split long messages with balanced HTML tags, API answer checks, batches as one message). The client is a replaceable `CurlClient` | `Handler/Curl/Util.php`, `Handler/SlackWebhookHandler.php`, `Handler/TelegramBotHandler.php` | SlackWebhookHandlerTest (5 of 5), TelegramBotHandlerTest (7 of 7) |
 | Browser handlers: BrowserConsoleHandler (console script with `[[text]]{style}` styles and auto labels, context and extra groups, `<` and line terminators escaped; `<script>` for HTML, bare for JavaScript, nothing for other content types), ChromePHPHandler (`X-ChromeLogger-Data` header, Chrome and Firefox 43+ user agents, 3 KiB overflow warning, batches), FirePHPHandler (Wildfire `X-Wf-*` headers, `FirePHP` user agent or `X-FirePHP-Version`). Records, headers and message numbers are process-wide, as PHP's static properties. PHP's SAPI (`PHP_SAPI`, `$_SERVER`, `header()`, `headers_list()`, `echo`) is a `WebRequest` that the server gives; PHP's shutdown function for BrowserConsoleHandler is a call to `BrowserConsoleHandler::send()` | `Handler/BrowserConsoleHandler.php`, `Handler/ChromePHPHandler.php`, `Handler/FirePHPHandler.php`, `Handler/WebRequestRecognizerTrait.php` | BrowserConsoleHandlerTest (12 of 12), ChromePHPHandlerTest (3 of 3), FirePHPHandlerTest (2 of 2) |
+| MongoDB: MongoDBFormatter (dates as `UTCDateTime` milliseconds, exceptions and objects as arrays, nesting cut at a depth, BSON types kept), MongoDBHandler (one `insertOne()` per record). PHP's `MongoDB\BSON` objects are `BsonObject`s around `bson` crate values; the record goes into BSON as PHP's driver writes arrays (lists as arrays, ints as `int32` when they fit), text that is not UTF-8 with U+FFFD. The client and collection are the `MongoDBClient` and `MongoDBCollection` traits; feature `mongodb` implements them for the `mongodb` crate's synchronous client | `Formatter/MongoDBFormatter.php`, `Handler/MongoDBHandler.php` | MongoDBFormatterTest (8 of 8), MongoDBHandlerTest (2 of 3, 1 `n/a`: a client of another type is a compile error; the driver test needs a server on `localhost:27017` and passes without one, as PHP skips it) |
+| AmqpHandler: routing key `level.channel`, delivery mode 2 and JSON content type plus extra attributes, a batch through `batch_basic_publish()` and `publish_batch()`, GELF messages as JSON. The amqp extension's exchange and php-amqplib's channel are the `AmqpExchange` and `AmqpChannel` traits; feature `amqp` implements `AmqpChannel` for a `lapin` channel (a batch is a publish per message, `headers` is not sent) | `Handler/AmqpHandler.php` | AmqpHandlerTest (2 of 2) |
+| DynamoDbHandler: the ScalarFormatter with `Y-m-d\TH:i:s.uO` dates, empty arrays left out, the item marshaled as aws-sdk-php's `Marshaler` does (`S`, `N`, `BOOL`, `NULL`, `L` for lists, `M` for other arrays). The client is the `DynamoDbClient` trait; feature `dynamodb` adds `AwsDynamoDbClient` on the `aws-sdk-dynamodb` crate (a text that is not UTF-8 is sent as binary) | `Handler/DynamoDbHandler.php` | DynamoDbHandlerTest (2 of 2) |
 | Redis handlers: RedisHandler (`RPUSH` of each record; with a cap size, `RPUSH` and `LTRIM` to the last records in one `MULTI`/`EXEC` transaction), RedisPubSubHandler (`PUBLISH` on a channel). PHP's Predis and phpredis clients are one `redis` crate connection (`redis::ConnectionLike`); the tests check the commands with `redis-test`'s mock connection. A client error is a `RedisException` with the `redis` crate's text | `Handler/RedisHandler.php`, `Handler/RedisPubSubHandler.php` | RedisHandlerTest (6 of 6), RedisPubSubHandlerTest (4 of 4); each Predis and phpredis pair is one Rust test |
 | Mail handlers: MailHandler (a batch as one mail, the highest record for the subject, HTML body detection; the abstract class is the `MailHandler` trait), NativeMailerHandler (headers, parameters, content type and encoding with PHP's header injection checks, `wordwrap()` of text bodies, `MIME-Version` for HTML, one `mail()` per recipient; PHP's `mail()` is `sendmail -t -i` by default and replaceable), SymfonyMailerHandler (an email template or a callback, the subject as a LineFormatter format, HTML or text body, date). symfony/mailer and symfony/mime have no Rust port, so the email is an `Email` around a lettre `MessageBuilder`, the mailer a `MailerInterface`, and `LettreMailer` sends with any lettre transport; the text and HTML charsets are not kept (lettre writes UTF-8). `wordwrap()` is in `src/wordwrap.rs` until php2rust-value has it, checked against vectors recorded from PHP 8.4.27 (`tests/data/wordwrap.json`) | `Handler/MailHandler.php`, `Handler/NativeMailerHandler.php`, `Handler/SymfonyMailerHandler.php` | MailHandlerTest (3 of 3), NativeMailerHandlerTest (8 of 8), SymfonyMailerHandlerTest (3 of 3) |
 | Syslog handlers: facility names and values, levels to syslog priorities; SyslogHandler (`openlog()` options, writes to `/dev/log` on Unix), SyslogUdpHandler (RFC 3164 and RFC 5424 headers, one datagram per line, a replaceable socket), UdpSocket (datagrams cut at the maximum length, UDP or a Unix socket for port 0, reopened after close) | `Handler/AbstractSyslogHandler.php`, `Handler/SyslogHandler.php`, `Handler/SyslogUdpHandler.php`, `Handler/SyslogUdp/UdpSocket.php` | SyslogHandlerTest (2 of 2), SyslogUdpHandlerTest (6 of 6), UdpSocketTest (6 of 6) |
 
 `n/a` tests check PHP-only behavior: `serialize()`, Fibers, type errors
 that Rust rejects at compile time, reference cycles, stream wrappers
-and mocks of protected methods. The Elastica,
-GelfMessage and MongoDB formatter tests are `n/a` too: they need
-libraries with no Rust port.
+and mocks of protected methods. The Elastica and GelfMessage formatter
+tests are `n/a` for now; they will be ported with their handlers.
 
 Rust crates used for PHP libraries and extensions: `rustls` with its
 default `aws-lc-rs` provider and `webpki-roots` (Mozilla's root
 certificates) for `ssl://` and `tls://` sockets, the crate rustls
-recommends; `ureq` (on the same rustls) for PHP's curl extension; `base64` for `base64_encode()`; `lettre` (its message builder only) for symfony/mime's `Email`; `redis` for Predis and phpredis; `gethostname`, `getrandom`, `md-5`, `memory-stats` and
+recommends; `ureq` (on the same rustls) for PHP's curl extension; `base64` for `base64_encode()`; `lettre` (its message builder only) for symfony/mime's `Email`; `redis` for Predis and phpredis; `bson` for the mongodb extension's BSON types, and behind features `mongodb`, `lapin` (with `futures-lite`) and `aws-sdk-dynamodb` (with `tokio`) for mongodb/mongodb, php-amqplib and aws-sdk-php; `gethostname`, `getrandom`, `md-5`, `memory-stats` and
 `sysinfo` for PHP's functions of the same purpose.
 
 A handler's `setFormatter()` and `getFormatter()` return a `Result`: a

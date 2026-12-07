@@ -3,6 +3,8 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/ScalarFormatter.php
 
+use std::any::Any;
+
 use php_value::{PhpArray, Thrown, Value};
 
 use super::{FormatterInterface, NormalizerFormatter};
@@ -32,6 +34,10 @@ impl ScalarFormatter {
 }
 
 impl FormatterInterface for ScalarFormatter {
+    fn as_any(&self) -> Option<&dyn Any> {
+        Some(self)
+    }
+
     fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
         let mut result = PhpArray::new();
         for (key, value) in record.to_array().iter() {

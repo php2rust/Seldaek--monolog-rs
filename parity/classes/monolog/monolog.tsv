@@ -17,7 +17,7 @@ src/Monolog/Formatter/LineFormatter.php	LineFormatter	205	ported	crates/monolog/
 src/Monolog/Formatter/LogglyFormatter.php	LogglyFormatter	17	ported	crates/monolog/src/formatter/loggly_formatter.rs
 src/Monolog/Formatter/LogmaticFormatter.php	LogmaticFormatter	31	ported	crates/monolog/src/formatter/logmatic_formatter.rs
 src/Monolog/Formatter/LogstashFormatter.php	LogstashFormatter	50	ported	crates/monolog/src/formatter/logstash_formatter.rs
-src/Monolog/Formatter/MongoDBFormatter.php	MongoDBFormatter	72	pending	
+src/Monolog/Formatter/MongoDBFormatter.php	MongoDBFormatter	72	ported	crates/monolog/src/formatter/mongodb_formatter.rs
 src/Monolog/Formatter/NormalizerFormatter.php	NormalizerFormatter	229	ported	crates/monolog/src/formatter/normalizer_formatter.rs
 src/Monolog/Formatter/RedactingFormatter.php	RedactingFormatter	196	ported	crates/monolog/src/formatter/redacting_formatter.rs
 src/Monolog/Formatter/ScalarFormatter.php	ScalarFormatter	22	ported	crates/monolog/src/formatter/scalar_formatter.rs
@@ -27,7 +27,7 @@ src/Monolog/Formatter/WrappingFormatterInterface.php	WrappingFormatterInterface	
 src/Monolog/Handler/AbstractHandler.php	AbstractHandler	42	ported	crates/monolog/src/handler/abstract_handler.rs
 src/Monolog/Handler/AbstractProcessingHandler.php	AbstractProcessingHandler	26	ported	crates/monolog/src/handler/abstract_processing_handler.rs
 src/Monolog/Handler/AbstractSyslogHandler.php	AbstractSyslogHandler	59	ported	crates/monolog/src/handler/abstract_syslog_handler.rs
-src/Monolog/Handler/AmqpHandler.php	AmqpHandler	107	pending	
+src/Monolog/Handler/AmqpHandler.php	AmqpHandler	107	ported	crates/monolog/src/handler/amqp_handler.rs
 src/Monolog/Handler/BrowserConsoleHandler.php	BrowserConsoleHandler	180	ported	crates/monolog/src/handler/browser_console_handler.rs
 src/Monolog/Handler/BufferHandler.php	BufferHandler	96	ported	crates/monolog/src/handler/buffer_handler.rs
 src/Monolog/Handler/ChromePHPHandler.php	ChromePHPHandler	102	ported	crates/monolog/src/handler/chrome_php_handler.rs
@@ -36,7 +36,7 @@ src/Monolog/Handler/CubeHandler.php	CubeHandler	102	pending
 src/Monolog/Handler/Curl/Util.php	Util	32	ported	crates/monolog/src/handler/curl/util.rs
 src/Monolog/Handler/DeduplicationHandler.php	DeduplicationHandler	105	ported	crates/monolog/src/handler/deduplication_handler.rs
 src/Monolog/Handler/DoctrineCouchDBHandler.php	DoctrineCouchDBHandler	24	pending	
-src/Monolog/Handler/DynamoDbHandler.php	DynamoDbHandler	42	pending	
+src/Monolog/Handler/DynamoDbHandler.php	DynamoDbHandler	42	ported	crates/monolog/src/handler/dynamo_db_handler.rs
 src/Monolog/Handler/ElasticaHandler.php	ElasticaHandler	63	pending	
 src/Monolog/Handler/ElasticsearchHandler.php	ElasticsearchHandler	119	pending	
 src/Monolog/Handler/ErrorLogHandler.php	ErrorLogHandler	49	ported	crates/monolog/src/handler/error_log_handler.rs
@@ -66,7 +66,7 @@ src/Monolog/Handler/LogmaticHandler.php	LogmaticHandler	59	ported	crates/monolog
 src/Monolog/Handler/MailHandler.php	MailHandler	45	ported	crates/monolog/src/handler/mail_handler.rs
 src/Monolog/Handler/MandrillHandler.php	MandrillHandler	46	pending	
 src/Monolog/Handler/MissingExtensionException.php	MissingExtensionException	5	pending	
-src/Monolog/Handler/MongoDBHandler.php	MongoDBHandler	41	pending	
+src/Monolog/Handler/MongoDBHandler.php	MongoDBHandler	41	ported	crates/monolog/src/handler/mongodb_handler.rs
 src/Monolog/Handler/NativeMailerHandler.php	NativeMailerHandler	83	ported	crates/monolog/src/handler/native_mailer_handler.rs
 src/Monolog/Handler/NewRelicHandler.php	NewRelicHandler	98	pending	
 src/Monolog/Handler/NoopHandler.php	NoopHandler	14	ported	crates/monolog/src/handler/noop_handler.rs

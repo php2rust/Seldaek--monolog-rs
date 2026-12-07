@@ -10,11 +10,13 @@
 mod abstract_handler;
 mod abstract_processing_handler;
 pub mod abstract_syslog_handler;
+mod amqp_handler;
 mod browser_console_handler;
 mod buffer_handler;
 mod chrome_php_handler;
 pub mod curl;
 mod deduplication_handler;
+mod dynamo_db_handler;
 mod error_log_handler;
 mod filter_handler;
 pub mod fingers_crossed;
@@ -28,6 +30,7 @@ mod insight_ops_handler;
 mod log_entries_handler;
 mod logmatic_handler;
 pub mod mail_handler;
+mod mongodb_handler;
 mod native_mailer_handler;
 mod nested;
 mod noop_handler;
@@ -60,10 +63,14 @@ use php_value::Thrown;
 
 pub use self::abstract_handler::AbstractHandler;
 pub use self::abstract_processing_handler::{AbstractProcessingHandler, handle_processing};
+pub use self::amqp_handler::{AmqpChannel, AmqpExchange, AmqpHandler, AmqpMessage, AmqpTarget};
 pub use self::browser_console_handler::BrowserConsoleHandler;
 pub use self::buffer_handler::{BufferHandler, BufferHandlerOptions};
 pub use self::chrome_php_handler::ChromePHPHandler;
 pub use self::deduplication_handler::{DeduplicationHandler, DeduplicationOptions};
+#[cfg(feature = "dynamodb")]
+pub use self::dynamo_db_handler::AwsDynamoDbClient;
+pub use self::dynamo_db_handler::{AttributeValue, DynamoDbClient, DynamoDbHandler, Item};
 pub use self::error_log_handler::{ErrorLogHandler, ErrorLogWriter};
 pub use self::filter_handler::{AcceptedLevels, FilterHandler};
 pub use self::fingers_crossed_handler::{
@@ -77,6 +84,7 @@ pub use self::handler_wrapper::HandlerWrapper;
 pub use self::insight_ops_handler::InsightOpsHandler;
 pub use self::log_entries_handler::LogEntriesHandler;
 pub use self::logmatic_handler::LogmaticHandler;
+pub use self::mongodb_handler::{MongoDBClient, MongoDBCollection, MongoDBHandler};
 pub use self::native_mailer_handler::{MailFunction, NativeMailerHandler};
 pub use self::nested::{HandlerFactory, Nested};
 pub use self::noop_handler::NoopHandler;

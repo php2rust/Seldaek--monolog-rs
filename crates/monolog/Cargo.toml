@@ -13,21 +13,33 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
+aws-sdk-dynamodb = { workspace = true, optional = true }
 base64 = { workspace = true }
+bson = { workspace = true }
+futures-lite = { workspace = true, optional = true }
 gethostname = { workspace = true }
 getrandom = { workspace = true }
+lapin = { workspace = true, optional = true }
 lettre = { workspace = true }
 md-5 = { workspace = true }
 memory-stats = { workspace = true }
-redis = { workspace = true }
+mongodb = { workspace = true, optional = true }
 php-date = { workspace = true }
 php-regex = { workspace = true }
 php-value = { workspace = true }
 psr-log = { workspace = true }
+redis = { workspace = true }
 rustls = { workspace = true }
 sysinfo = { workspace = true }
+tokio = { workspace = true, optional = true }
 ureq = { workspace = true }
 webpki-roots = { workspace = true }
+
+[features]
+# Adapters from the handlers' client traits to real clients.
+amqp = ["dep:futures-lite", "dep:lapin"]
+dynamodb = ["dep:aws-sdk-dynamodb", "dep:tokio"]
+mongodb = ["dep:mongodb"]
 
 [dev-dependencies]
 redis-test = { workspace = true }
