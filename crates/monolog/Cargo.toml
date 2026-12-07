@@ -23,6 +23,7 @@ php-value = { workspace = true }
 psr-log = { workspace = true }
 rustls = { workspace = true }
 sysinfo = { workspace = true }
+ureq = { workspace = true }
 webpki-roots = { workspace = true }
 
 [dev-dependencies]

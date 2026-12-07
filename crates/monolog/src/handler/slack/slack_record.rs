@@ -90,6 +90,8 @@ impl SlackRecord {
             attachment.insert("fallback", message.clone());
             attachment.insert("text", message);
             attachment.insert("color", Self::get_attachment_color(record.level).into());
+            // the fields are set below, in this place
+            attachment.insert("fields", Value::Array(PhpArray::new()));
             let mut mrkdwn_in = PhpArray::new();
             mrkdwn_in.insert(0, "fields".into());
             attachment.insert("mrkdwn_in", Value::Array(mrkdwn_in));

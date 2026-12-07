@@ -433,11 +433,11 @@ tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWit
 tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithEmoji	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteContentWithEmoji
 tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithPlainTextMessage	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteContentWithPlainTextMessage
 tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteHeader	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteHeader
-tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorFull	pending	
-tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorFullWithAttachment	pending	
-tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorMinimal	pending	
-tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testGetFormatter	pending	
-tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testSetFormatter	pending	
+tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorFull	ported	crates/monolog/tests/handler/slack_webhook_handler_test.rs::testConstructorFull
+tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorFullWithAttachment	ported	crates/monolog/tests/handler/slack_webhook_handler_test.rs::testConstructorFullWithAttachment
+tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorMinimal	ported	crates/monolog/tests/handler/slack_webhook_handler_test.rs::testConstructorMinimal
+tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testGetFormatter	ported	crates/monolog/tests/handler/slack_webhook_handler_test.rs::testGetFormatter
+tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testSetFormatter	ported	crates/monolog/tests/handler/slack_webhook_handler_test.rs::testSetFormatter
 tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testAvoidInfiniteLoopWhenNoDataIsWrittenForAWritingTimeoutSeconds	ported	crates/monolog/tests/handler/socket_handler_test.rs::testAvoidInfiniteLoopWhenNoDataIsWrittenForAWritingTimeoutSeconds
 tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testBadConnectionTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testBadConnectionTimeout
 tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testBadTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testBadTimeout
@@ -489,13 +489,13 @@ tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testRfc	por
 tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testSplitWorksOnEmptyMsg	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testSplitWorksOnEmptyMsg
 tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testWeSplitIntoLines	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testWeSplitIntoLines
 tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testWeValidateFacilities	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testWeValidateFacilities
-tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSendTelegramRequest	pending	
-tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSetInvalidParseMode	pending	
-tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSetParseMode	pending	
-tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSplittingHtmlMessageReopensTagInEveryChunk	pending	
-tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testTruncatingHtmlMessageClosesTagLeftOpenByTruncation	pending	
-tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testValidateApiResponseAcceptsSuccess	pending	
-tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testValidateApiResponseFailures	pending	
+tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSendTelegramRequest	ported	crates/monolog/tests/handler/telegram_bot_handler_test.rs::testSendTelegramRequest
+tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSetInvalidParseMode	ported	crates/monolog/tests/handler/telegram_bot_handler_test.rs::testSetInvalidParseMode
+tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSetParseMode	ported	crates/monolog/tests/handler/telegram_bot_handler_test.rs::testSetParseMode
+tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSplittingHtmlMessageReopensTagInEveryChunk	ported	crates/monolog/tests/handler/telegram_bot_handler_test.rs::testSplittingHtmlMessageReopensTagInEveryChunk
+tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testTruncatingHtmlMessageClosesTagLeftOpenByTruncation	ported	crates/monolog/tests/handler/telegram_bot_handler_test.rs::testTruncatingHtmlMessageClosesTagLeftOpenByTruncation
+tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testValidateApiResponseAcceptsSuccess	ported	crates/monolog/tests/handler/telegram_bot_handler_test.rs::testValidateApiResponseAcceptsSuccess
+tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testValidateApiResponseFailures	ported	crates/monolog/tests/handler/telegram_bot_handler_test.rs::testValidateApiResponseFailures
 tests/Monolog/Handler/TestHandlerTest.php	TestHandlerTest::testHandler	ported	crates/monolog/tests/handler/test_handler_test.rs::testHandler
 tests/Monolog/Handler/TestHandlerTest.php	TestHandlerTest::testHandlerAssertEmptyContext	ported	crates/monolog/tests/handler/test_handler_test.rs::testHandlerAssertEmptyContext
 tests/Monolog/Handler/TestHandlerTest.php	TestHandlerTest::testHandlerAssertNonEmptyContext	ported	crates/monolog/tests/handler/test_handler_test.rs::testHandlerAssertNonEmptyContext
@@ -597,13 +597,13 @@ tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorConf
 tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoNothingIfNoRequestUri	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorDoNothingIfNoRequestUri
 tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoesNotAddUniqueIdIfNotPresent	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorDoesNotAddUniqueIdIfNotPresent
 tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorReturnNullIfNoHttpReferer	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorReturnNullIfNoHttpReferer
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextCanContainAnything	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextExceptionKeyCanBeExceptionOrOtherValues	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextReplacement	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testImplements	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testLogsAtAllLevels	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testObjectCastToString	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testThrowsOnInvalidLevel	pending	
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextCanContainAnything	ported	crates/monolog/tests/psr_log_compat_test.rs::testContextCanContainAnything
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextExceptionKeyCanBeExceptionOrOtherValues	ported	crates/monolog/tests/psr_log_compat_test.rs::testContextExceptionKeyCanBeExceptionOrOtherValues
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextReplacement	ported	crates/monolog/tests/psr_log_compat_test.rs::testContextReplacement
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testImplements	ported	crates/monolog/tests/psr_log_compat_test.rs::testImplements
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testLogsAtAllLevels	ported	crates/monolog/tests/psr_log_compat_test.rs::testLogsAtAllLevels
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testObjectCastToString	n/a: a psr-log message is a Rust &str; a Stringable cannot be passed	
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testThrowsOnInvalidLevel	n/a: psr-log LogLevel is a Rust enum; an invalid level cannot be passed	
 tests/Monolog/RegistryTest.php	RegistryTest::testClearClears	ported	crates/monolog/tests/registry_test.rs::testClearClears
 tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnNonExistentLogger	ported	crates/monolog/tests/registry_test.rs::testFailsOnNonExistentLogger
 tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnUnspecifiedReplacement	ported	crates/monolog/tests/registry_test.rs::testFailsOnUnspecifiedReplacement
