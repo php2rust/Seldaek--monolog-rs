@@ -8,8 +8,27 @@ use std::env;
 
 use monolog::utils;
 use php_value::json::JsonError;
+use php_value::object::{GenericObject, StdClass};
 use php_value::{PhpArray, Value};
 use rstest::rstest;
+
+/// `new class {}` in a file: PHP names the class after its parent (or
+/// `class`), `@anonymous`, a NUL byte and its declaration site.
+fn anonymous(parent: &str) -> Value {
+    Value::new_object(GenericObject::new(
+        format!("{parent}@anonymous\0/app/tests/UtilsTest.php:32$0"),
+        PhpArray::new(),
+    ))
+}
+
+#[rstest]
+#[case::std_class("stdClass", StdClass::object(PhpArray::new()))]
+#[case::anonymous("class@anonymous", anonymous("class"))]
+#[case::anonymous_child("stdClass@anonymous", anonymous("stdClass"))]
+fn testGetClass(#[case] expected: &str, #[case] object: Value) {
+    let object = object.as_object().unwrap();
+    assert_eq!(utils::get_class(object.as_ref()), expected);
+}
 
 fn cwd() -> String {
     env::current_dir().unwrap().to_string_lossy().into_owned()
