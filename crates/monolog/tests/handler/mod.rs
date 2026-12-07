@@ -27,6 +27,7 @@ mod pushover_handler_test;
 mod rotating_file_handler_test;
 mod sampling_handler_test;
 mod slack;
+mod slack_handler_test;
 mod socket_handler_test;
 mod socket_support;
 mod socket_transport_test;

@@ -226,6 +226,15 @@ impl SocketHandler {
         lock(&self.state).chunk_size
     }
 
+    /// `fread($this->getResource(), $length)`, when there is a
+    /// resource.
+    pub(crate) fn read_resource(&self, length: usize) -> Vec<u8> {
+        lock(&self.state)
+            .resource
+            .as_mut()
+            .map_or_else(Vec::new, |resource| resource.read(length))
+    }
+
     /// `isConnected()`: a resource that the other party has not closed.
     pub fn is_connected(&self) -> bool {
         Self::connected(&mut lock(&self.state))

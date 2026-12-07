@@ -52,6 +52,12 @@ pub trait SocketStream: Send {
 
     /// `feof($resource)`: the other party closed the connection.
     fn eof(&mut self) -> bool;
+
+    /// `fread($resource, $length)`: what arrives within the stream's
+    /// timeout; nothing when the timeout is zero and no data is there.
+    fn read(&mut self, _length: usize) -> Vec<u8> {
+        Vec::new()
+    }
 }
 
 impl fmt::Debug for dyn SocketStream {
@@ -241,11 +247,18 @@ impl SocketStream for Std {
     fn set_timeout(&mut self, timeout: Duration) -> bool {
         let timeout = (!timeout.is_zero()).then_some(timeout);
         let set = match self {
-            Self::Tcp(stream) => stream.set_write_timeout(timeout),
+            Self::Tcp(stream) => stream
+                .set_write_timeout(timeout)
+                .and_then(|()| stream.set_read_timeout(timeout)),
             Self::Udp(socket) => socket.set_write_timeout(timeout),
-            Self::Tls(stream) => stream.sock.set_write_timeout(timeout),
+            Self::Tls(stream) => stream
+                .sock
+                .set_write_timeout(timeout)
+                .and_then(|()| stream.sock.set_read_timeout(timeout)),
             #[cfg(unix)]
-            Self::Unix(stream) => stream.set_write_timeout(timeout),
+            Self::Unix(stream) => stream
+                .set_write_timeout(timeout)
+                .and_then(|()| stream.set_read_timeout(timeout)),
             #[cfg(unix)]
             Self::Udg(socket) => socket.set_write_timeout(timeout),
         };
@@ -275,6 +288,43 @@ impl SocketStream for Std {
         Some(false)
     }
 
+    fn read(&mut self, length: usize) -> Vec<u8> {
+        let mut buffer = vec![0; length];
+        let read = match self {
+            Self::Tcp(stream) => read_within_timeout(stream, &mut buffer),
+            Self::Tls(stream) => {
+                // a zero timeout reads only what is there: PHP polls
+                // with no wait
+                let zero = matches!(stream.sock.read_timeout(), Ok(None));
+                if zero && stream.sock.set_nonblocking(true).is_err() {
+                    return Vec::new();
+                }
+                let read = io::Read::read(stream.as_mut(), &mut buffer);
+                if zero {
+                    let _ = stream.sock.set_nonblocking(false);
+                }
+                read
+            }
+            #[cfg(unix)]
+            Self::Unix(stream) => {
+                let zero = matches!(stream.read_timeout(), Ok(None));
+                if zero && stream.set_nonblocking(true).is_err() {
+                    return Vec::new();
+                }
+                let read = io::Read::read(stream, &mut buffer);
+                if zero {
+                    let _ = stream.set_nonblocking(false);
+                }
+                read
+            }
+            Self::Udp(_) => Ok(0),
+            #[cfg(unix)]
+            Self::Udg(_) => Ok(0),
+        };
+        buffer.truncate(read.unwrap_or(0));
+        buffer
+    }
+
     fn eof(&mut self) -> bool {
         match self {
             Self::Tcp(stream) => tcp_eof(stream),
@@ -286,6 +336,20 @@ impl SocketStream for Std {
             Self::Udg(_) => false,
         }
     }
+}
+
+/// `fread()` on a TCP socket: with no timeout set (PHP's zero), only
+/// what is already there.
+fn read_within_timeout(stream: &mut TcpStream, buffer: &mut [u8]) -> io::Result<usize> {
+    let zero = matches!(stream.read_timeout(), Ok(None));
+    if zero {
+        stream.set_nonblocking(true)?;
+    }
+    let read = io::Read::read(stream, buffer);
+    if zero {
+        let _ = stream.set_nonblocking(false);
+    }
+    read
 }
 
 /// `feof()` on a TCP socket: a read that would block is not the end; a
