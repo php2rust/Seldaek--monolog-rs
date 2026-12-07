@@ -1,0 +1,66 @@
+{
+    "constants": {
+        "E_ERROR": 1,
+        "E_WARNING": 2,
+        "E_PARSE": 4,
+        "E_NOTICE": 8,
+        "E_CORE_ERROR": 16,
+        "E_CORE_WARNING": 32,
+        "E_COMPILE_ERROR": 64,
+        "E_COMPILE_WARNING": 128,
+        "E_USER_ERROR": 256,
+        "E_USER_WARNING": 512,
+        "E_USER_NOTICE": 1024,
+        "E_RECOVERABLE_ERROR": 4096,
+        "E_DEPRECATED": 8192,
+        "E_USER_DEPRECATED": 16384,
+        "E_ALL": 30719
+    },
+    "value_error": "trigger_error(): Argument #2 ($error_level) must be one of E_USER_ERROR, E_USER_WARNING, E_USER_NOTICE, or E_USER_DEPRECATED",
+    "raised": [
+        [
+            256,
+            true,
+            [
+                [
+                    8192,
+                    "Passing E_USER_ERROR to trigger_error() is deprecated since 8.4, throw an exception or call exit with a string message instead"
+                ],
+                [
+                    256,
+                    "Foo"
+                ]
+            ]
+        ],
+        [
+            512,
+            true,
+            [
+                [
+                    512,
+                    "Foo"
+                ]
+            ]
+        ],
+        [
+            1024,
+            true,
+            [
+                [
+                    1024,
+                    "Foo"
+                ]
+            ]
+        ],
+        [
+            16384,
+            true,
+            [
+                [
+                    16384,
+                    "Foo"
+                ]
+            ]
+        ]
+    ]
+}
