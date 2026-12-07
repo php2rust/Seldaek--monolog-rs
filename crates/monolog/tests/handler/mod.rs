@@ -30,6 +30,8 @@ mod overflow_handler_test;
 mod process_handler_test;
 mod psr_handler_test;
 mod pushover_handler_test;
+mod redis_handler_test;
+mod redis_pub_sub_handler_test;
 mod rotating_file_handler_test;
 mod sampling_handler_test;
 mod slack;

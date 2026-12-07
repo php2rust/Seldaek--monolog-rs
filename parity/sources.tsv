@@ -58,6 +58,8 @@ crates/monolog/src/handler/overflow_handler.rs	monolog/monolog	src/Monolog/Handl
 crates/monolog/src/handler/process_handler.rs	monolog/monolog	src/Monolog/Handler/ProcessHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/psr_handler.rs	monolog/monolog	src/Monolog/Handler/PsrHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/pushover_handler.rs	monolog/monolog	src/Monolog/Handler/PushoverHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/redis_handler.rs	monolog/monolog	src/Monolog/Handler/RedisHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/redis_pub_sub_handler.rs	monolog/monolog	src/Monolog/Handler/RedisPubSubHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/rotating_file_handler.rs	monolog/monolog	src/Monolog/Handler/RotatingFileHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/sampling_handler.rs	monolog/monolog	src/Monolog/Handler/SamplingHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/slack/slack_record.rs	monolog/monolog	src/Monolog/Handler/Slack/SlackRecord.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -137,6 +139,8 @@ crates/monolog/tests/handler/overflow_handler_test.rs	monolog/monolog	tests/Mono
 crates/monolog/tests/handler/process_handler_test.rs	monolog/monolog	tests/Monolog/Handler/ProcessHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/psr_handler_test.rs	monolog/monolog	tests/Monolog/Handler/PsrHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/pushover_handler_test.rs	monolog/monolog	tests/Monolog/Handler/PushoverHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/redis_handler_test.rs	monolog/monolog	tests/Monolog/Handler/RedisHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/redis_pub_sub_handler_test.rs	monolog/monolog	tests/Monolog/Handler/RedisPubSubHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/rotating_file_handler_test.rs	monolog/monolog	tests/Monolog/Handler/RotatingFileHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/sampling_handler_test.rs	monolog/monolog	tests/Monolog/Handler/SamplingHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/slack/slack_record_test.rs	monolog/monolog	tests/Monolog/Handler/Slack/SlackRecordTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15

@@ -381,16 +381,16 @@ tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWith
 tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithEmergencyPriority	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithEmergencyPriority
 tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithHighPriority	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithHighPriority
 tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithTooLongMessage	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithTooLongMessage
-tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testConstructorShouldWorkWithPredis	pending	
-tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testConstructorShouldWorkWithRedis	pending	
-tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testPredisHandle	pending	
-tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testPredisHandleCapped	pending	
-tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testRedisHandle	pending	
-tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testRedisHandleCapped	pending	
-tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testConstructorShouldWorkWithPredis	pending	
-tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testConstructorShouldWorkWithRedis	pending	
-tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testPredisHandle	pending	
-tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testRedisHandle	pending	
+tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testConstructorShouldWorkWithPredis	ported	crates/monolog/tests/handler/redis_handler_test.rs::testConstructorShouldWorkWithPredis
+tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testConstructorShouldWorkWithRedis	ported	crates/monolog/tests/handler/redis_handler_test.rs::testConstructorShouldWorkWithPredis
+tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testPredisHandle	ported	crates/monolog/tests/handler/redis_handler_test.rs::testPredisHandle
+tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testPredisHandleCapped	ported	crates/monolog/tests/handler/redis_handler_test.rs::testPredisHandleCapped
+tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testRedisHandle	ported	crates/monolog/tests/handler/redis_handler_test.rs::testPredisHandle
+tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testRedisHandleCapped	ported	crates/monolog/tests/handler/redis_handler_test.rs::testPredisHandleCapped
+tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testConstructorShouldWorkWithPredis	ported	crates/monolog/tests/handler/redis_pub_sub_handler_test.rs::testConstructorShouldWorkWithPredis
+tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testConstructorShouldWorkWithRedis	ported	crates/monolog/tests/handler/redis_pub_sub_handler_test.rs::testConstructorShouldWorkWithPredis
+tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testPredisHandle	ported	crates/monolog/tests/handler/redis_pub_sub_handler_test.rs::testPredisHandle
+tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testRedisHandle	ported	crates/monolog/tests/handler/redis_pub_sub_handler_test.rs::testPredisHandle
 tests/Monolog/Handler/RollbarHandlerTest.php	RollbarHandlerTest::testExceptionLogLevel	pending	
 tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testAllowOnlyFixedDefinedDateFormats	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testAllowOnlyFixedDefinedDateFormats
 tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testCleanupHonoursAGetGlobPatternOverride	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testCleanupHonoursAGetGlobPatternOverride
