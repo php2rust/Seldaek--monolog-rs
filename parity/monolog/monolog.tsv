@@ -200,23 +200,23 @@ tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::t
 tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testGeneratedScriptContainsNoAngleBracket	pending	
 tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testStyling	pending	
 tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testStylingMultiple	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testFlush	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBufferLimit	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBufferLimitWithFlushOnOverflow	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBuffers	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleLevel	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleUsesProcessors	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testPropagatesRecordsAtEndOfRequest	pending	
-tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testSetHandler	pending	
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testFlush	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testFlush
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBufferLimit	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleBufferLimit
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBufferLimitWithFlushOnOverflow	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleBufferLimitWithFlushOnOverflow
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBuffers	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleBuffers
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleLevel	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleLevel
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleUsesProcessors	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleUsesProcessors
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testPropagatesRecordsAtEndOfRequest	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testPropagatesRecordsAtEndOfRequest
+tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testSetHandler	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testSetHandler
 tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testConcurrentHandlers	pending	
 tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeaders	pending	
 tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeadersOverflow	pending	
 tests/Monolog/Handler/CouchDBHandlerTest.php	CouchDBHandlerTest::testHandle	pending	
-tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfAllRecordsUnderTrigger	pending	
-tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfEmptyLog	pending	
-tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfLogTooOld	pending	
-tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushSkipsIfLogExists	pending	
-tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testGcOldLogs	pending	
+tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfAllRecordsUnderTrigger	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfAllRecordsUnderTrigger
+tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfEmptyLog	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfEmptyLog
+tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfLogTooOld	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfLogTooOld
+tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushSkipsIfLogExists	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushSkipsIfLogExists
+tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testGcOldLogs	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testGcOldLogs
 tests/Monolog/Handler/DoctrineCouchDBHandlerTest.php	DoctrineCouchDBHandlerTest::testHandle	pending	
 tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testGetFormatter	pending	
 tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testHandle	pending	
@@ -235,40 +235,40 @@ tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::tes
 tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testSetFormatterInvalid	pending	
 tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldLogMessagesUsingErrorLogFunction	pending	
 tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldNotAcceptAnInvalidTypeOnConstructor	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandle	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatch	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatchExceptionThrown	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatchUsesProcessors	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleExceptionThrown	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleUsesProcessors	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testIsHandling	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlers	pending	
-tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlersWithBatch	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testAcceptedLevelApi	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleEmptyBatch	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleProcessOnlyNeededLevels	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleRespectsBubble	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleUsesProcessors	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleWithBadCallbackThrowsException	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleWithCallback	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testIsHandling	pending	
-tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testResetTestHandler	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testChannelLevelActivationStrategy	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testChannelLevelActivationStrategyWithPsrLevels	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testErrorLevelActivationStrategy	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testErrorLevelActivationStrategyWithPsrLevel	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleBufferLimit	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleBuffers	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleResetBufferingAfterBeingTriggeredWhenStopBufferingIsDisabled	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleResetBufferingAfterReset	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleStopsBufferingAfterTrigger	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleUsesProcessors	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleWithBadCallbackThrowsException	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleWithCallback	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testIsHandlingAlways	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testOverrideActivationStrategy	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testPassthruOnClose	pending	
-tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testPsrLevelPassthruOnClose	pending	
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandle	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandle
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandleBatch
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatchExceptionThrown	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandleBatchExceptionThrown
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatchUsesProcessors	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandleBatchUsesProcessors
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleExceptionThrown	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandleExceptionThrown
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleUsesProcessors	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandleUsesProcessors
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testIsHandling	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testIsHandling
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlers	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testProcessorsDoNotInterfereBetweenHandlers
+tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlersWithBatch	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testProcessorsDoNotInterfereBetweenHandlersWithBatch
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testAcceptedLevelApi	ported	crates/monolog/tests/handler/filter_handler_test.rs::testAcceptedLevelApi
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleEmptyBatch	ported	crates/monolog/tests/handler/filter_handler_test.rs::testHandleEmptyBatch
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleProcessOnlyNeededLevels	ported	crates/monolog/tests/handler/filter_handler_test.rs::testHandleProcessOnlyNeededLevels
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleRespectsBubble	ported	crates/monolog/tests/handler/filter_handler_test.rs::testHandleRespectsBubble
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleUsesProcessors	ported	crates/monolog/tests/handler/filter_handler_test.rs::testHandleUsesProcessors
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleWithBadCallbackThrowsException	n/a: the Rust type system rejects a handler factory that returns no handler at compile time	
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testHandleWithCallback	ported	crates/monolog/tests/handler/filter_handler_test.rs::testHandleWithCallback
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testIsHandling	ported	crates/monolog/tests/handler/filter_handler_test.rs::testIsHandling
+tests/Monolog/Handler/FilterHandlerTest.php	FilterHandlerTest::testResetTestHandler	ported	crates/monolog/tests/handler/filter_handler_test.rs::testResetTestHandler
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testChannelLevelActivationStrategy	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testChannelLevelActivationStrategy
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testChannelLevelActivationStrategyWithPsrLevels	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testChannelLevelActivationStrategyWithPsrLevels
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testErrorLevelActivationStrategy	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testErrorLevelActivationStrategy
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testErrorLevelActivationStrategyWithPsrLevel	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testErrorLevelActivationStrategyWithPsrLevel
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleBufferLimit	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testHandleBufferLimit
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleBuffers	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testHandleBuffers
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleResetBufferingAfterBeingTriggeredWhenStopBufferingIsDisabled	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testHandleResetBufferingAfterBeingTriggeredWhenStopBufferingIsDisabled
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleResetBufferingAfterReset	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testHandleResetBufferingAfterReset
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleStopsBufferingAfterTrigger	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testHandleStopsBufferingAfterTrigger
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleUsesProcessors	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testHandleUsesProcessors
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleWithBadCallbackThrowsException	n/a: the Rust type system rejects a handler factory that returns no handler at compile time	
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testHandleWithCallback	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testHandleWithCallback
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testIsHandlingAlways	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testIsHandlingAlways
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testOverrideActivationStrategy	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testOverrideActivationStrategy
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testPassthruOnClose	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testPassthruOnClose
+tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testPsrLevelPassthruOnClose	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testPsrLevelPassthruOnClose
 tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testConcurrentHandlers	pending	
 tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testHeaders	pending	
 tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testConnectionStringisConstructedCorrectly	pending	
@@ -285,17 +285,17 @@ tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testConstruct	pending
 tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testDebug	pending	
 tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testInjectedGelfMessageFormatter	pending	
 tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testWarning	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testConstructorOnlyTakesHandler	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandle	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandleBatch	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandleBatchUsesProcessors	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandleUsesProcessors	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testIsHandling	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlers	pending	
-tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlersWithBatch	pending	
-tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testHandle	pending	
-tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testHandleBatch	pending	
-tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testIsHandling	pending	
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testConstructorOnlyTakesHandler	n/a: the Rust type system rejects a group element that is not a handler at compile time	
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandle	ported	crates/monolog/tests/handler/group_handler_test.rs::testHandle
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/group_handler_test.rs::testHandleBatch
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandleBatchUsesProcessors	ported	crates/monolog/tests/handler/group_handler_test.rs::testHandleBatchUsesProcessors
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandleUsesProcessors	ported	crates/monolog/tests/handler/group_handler_test.rs::testHandleUsesProcessors
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testIsHandling	ported	crates/monolog/tests/handler/group_handler_test.rs::testIsHandling
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlers	ported	crates/monolog/tests/handler/group_handler_test.rs::testProcessorsDoNotInterfereBetweenHandlers
+tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlersWithBatch	ported	crates/monolog/tests/handler/group_handler_test.rs::testProcessorsDoNotInterfereBetweenHandlersWithBatch
+tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testHandle	ported	crates/monolog/tests/handler/handler_wrapper_test.rs::testHandle
+tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testHandleBatch	ported	crates/monolog/tests/handler/handler_wrapper_test.rs::testHandleBatch
+tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testIsHandling	ported	crates/monolog/tests/handler/handler_wrapper_test.rs::testIsHandling
 tests/Monolog/Handler/InsightOpsHandlerTest.php	InsightOpsHandlerTest::testWriteBatchContent	pending	
 tests/Monolog/Handler/InsightOpsHandlerTest.php	InsightOpsHandlerTest::testWriteContent	pending	
 tests/Monolog/Handler/LogEntriesHandlerTest.php	LogEntriesHandlerTest::testWriteBatchContent	pending	
@@ -344,10 +344,10 @@ tests/Monolog/Handler/NoopHandlerTest.php	NoopHandlerTest::testIsHandling	ported
 tests/Monolog/Handler/NullHandlerTest.php	NullHandlerTest::testHandle	ported	crates/monolog/tests/handler/null_handler_test.rs::testHandle
 tests/Monolog/Handler/NullHandlerTest.php	NullHandlerTest::testHandleLowerLevelRecord	ported	crates/monolog/tests/handler/null_handler_test.rs::testHandleLowerLevelRecord
 tests/Monolog/Handler/NullHandlerTest.php	NullHandlerTest::testSerializeRestorePrivate	n/a: PHP serialize() has no Rust equivalent here	
-tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testCombinedThresholds	pending	
-tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testHoldingMessagesBeneathThreshold	pending	
-tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testNotPassingRecordsBeneathLogLevel	pending	
-tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testPassThroughWithoutThreshold	pending	
+tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testCombinedThresholds	ported	crates/monolog/tests/handler/overflow_handler_test.rs::testCombinedThresholds
+tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testHoldingMessagesBeneathThreshold	ported	crates/monolog/tests/handler/overflow_handler_test.rs::testHoldingMessagesBeneathThreshold
+tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testNotPassingRecordsBeneathLogLevel	ported	crates/monolog/tests/handler/overflow_handler_test.rs::testNotPassingRecordsBeneathLogLevel
+tests/Monolog/Handler/OverflowHandlerTest.php	OverflowHandlerTest::testPassThroughWithoutThreshold	ported	crates/monolog/tests/handler/overflow_handler_test.rs::testPassThroughWithoutThreshold
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testDebug	pending	
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testDebugContextInMessage	pending	
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testDebugTags	pending	
@@ -406,7 +406,7 @@ tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testR
 tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationWhenSimilarFileNamesExist	pending	
 tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationWithFolderByDate	pending	
 tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testWritesThroughAStreamWrapperWithoutASubdirectory	pending	
-tests/Monolog/Handler/SamplingHandlerTest.php	SamplingHandlerTest::testHandle	pending	
+tests/Monolog/Handler/SamplingHandlerTest.php	SamplingHandlerTest::testHandle	ported	crates/monolog/tests/handler/sampling_handler_test.rs::testHandle
 tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsChannel	pending	
 tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsCustomUsername	pending	
 tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsFallbackAndTextToAttachment	pending	
@@ -505,15 +505,15 @@ tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testDoubleCloseDoesNotErr
 tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testLongMessagesAreTruncated	pending	
 tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testWeDoNotTruncateShortMessages	pending	
 tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testWriteAfterCloseReopened	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testConstructorOnlyTakesHandler	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandle	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleBatch	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleBatchUsesProcessors	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleException	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleUsesProcessors	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testIsHandling	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlers	pending	
-tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlersWithBatch	pending	
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testConstructorOnlyTakesHandler	n/a: the Rust type system rejects a group element that is not a handler at compile time	
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandle	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testHandle
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testHandleBatch
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleBatchUsesProcessors	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testHandleBatchUsesProcessors
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleException	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testHandleException
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleUsesProcessors	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testHandleUsesProcessors
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testIsHandling	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testIsHandling
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlers	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testProcessorsDoNotInterfereBetweenHandlers
+tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testProcessorsDoNotInterfereBetweenHandlersWithBatch	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testProcessorsDoNotInterfereBetweenHandlersWithBatch
 tests/Monolog/Handler/ZendMonitorHandlerTest.php	ZendMonitorHandlerTest::testGetDefaultFormatterReturnsNormalizerFormatter	pending	
 tests/Monolog/Handler/ZendMonitorHandlerTest.php	ZendMonitorHandlerTest::testWrite	pending	
 tests/Monolog/LoggerTest.php	LoggerTest::testBubblingWhenTheHandlerReturnsFalse	ported	crates/monolog/tests/logger_test.rs::testBubblingWhenTheHandlerReturnsFalse

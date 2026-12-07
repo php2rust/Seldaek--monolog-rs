@@ -20,7 +20,7 @@ use crate::support::{IdentityFormatter, Record, array, get_record, record};
 fn testWrite() {
     let handle = stream::fopen(b"php://memory", b"a+").unwrap().unwrap();
     let handler = StreamHandler::new(handle.clone()).unwrap();
-    handler.set_formatter(Arc::new(IdentityFormatter));
+    handler.set_formatter(Arc::new(IdentityFormatter)).unwrap();
     handler.handle(get_record(Level::Warning, "test")).unwrap();
     handler.handle(get_record(Level::Warning, "test2")).unwrap();
     handler.handle(get_record(Level::Warning, "test3")).unwrap();
@@ -201,7 +201,7 @@ fn testReopensFileIfInodeChanges() {
     let dir = tempfile::tempdir().unwrap();
     let filename = dir.path().join("test.log");
     let handler = StreamHandler::new(filename.to_string_lossy().into_owned()).unwrap();
-    handler.set_formatter(Arc::new(IdentityFormatter));
+    handler.set_formatter(Arc::new(IdentityFormatter)).unwrap();
     handler.handle(get_record(Level::Warning, "test1")).unwrap();
     fs::remove_file(&filename).unwrap();
     handler.handle(get_record(Level::Warning, "test2")).unwrap();

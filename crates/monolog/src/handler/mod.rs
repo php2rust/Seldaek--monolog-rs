@@ -9,17 +9,40 @@
 
 mod abstract_handler;
 mod abstract_processing_handler;
+mod buffer_handler;
+mod deduplication_handler;
+mod filter_handler;
+pub mod fingers_crossed;
+mod fingers_crossed_handler;
+mod group_handler;
+mod handler_wrapper;
+mod nested;
 mod noop_handler;
 mod null_handler;
+mod overflow_handler;
+mod sampling_handler;
 mod stream_handler;
 mod test_handler;
+
+use std::any;
 
 use php_value::Thrown;
 
 pub use self::abstract_handler::AbstractHandler;
 pub use self::abstract_processing_handler::{AbstractProcessingHandler, handle_processing};
+pub use self::buffer_handler::{BufferHandler, BufferHandlerOptions};
+pub use self::deduplication_handler::{DeduplicationHandler, DeduplicationOptions};
+pub use self::filter_handler::{AcceptedLevels, FilterHandler};
+pub use self::fingers_crossed_handler::{
+    Activation, FingersCrossedHandler, FingersCrossedOptions, SharedActivationStrategy,
+};
+pub use self::group_handler::{FallbackGroupHandler, GroupHandler, WhatFailureGroupHandler};
+pub use self::handler_wrapper::HandlerWrapper;
+pub use self::nested::{HandlerFactory, Nested};
 pub use self::noop_handler::NoopHandler;
 pub use self::null_handler::NullHandler;
+pub use self::overflow_handler::OverflowHandler;
+pub use self::sampling_handler::SamplingHandler;
 pub use self::stream_handler::{Stream, StreamHandler, StreamHandlerOptions};
 pub use self::test_handler::{RecordAssertions, TestHandler};
 use crate::{LogRecord, SharedFormatter, SharedProcessor};
@@ -53,6 +76,12 @@ pub trait HandlerInterface: Send + Sync {
     /// by default nothing happens.
     fn reset(&self) {}
 
+    /// `get_class($handler)`, for error messages: `Monolog\Handler\Name`
+    /// for this crate's handlers, else the Rust type name.
+    fn class(&self) -> String {
+        php_class_name(any::type_name_of_val(self))
+    }
+
     /// The handler as a `ProcessableHandlerInterface`, if it is one.
     fn as_processable(&self) -> Option<&dyn ProcessableHandlerInterface> {
         None
@@ -77,9 +106,33 @@ pub trait ProcessableHandlerInterface {
 
 /// A handler that formats records (`FormattableHandlerInterface`).
 pub trait FormattableHandlerInterface {
-    /// `setFormatter($formatter)`.
-    fn set_formatter(&self, formatter: SharedFormatter);
+    /// `setFormatter($formatter)`. A handler that passes the formatter to
+    /// a nested handler fails when that handler takes none.
+    fn set_formatter(&self, formatter: SharedFormatter) -> Result<(), Thrown>;
 
     /// `getFormatter()`: the formatter, the default one if none was set.
-    fn get_formatter(&self) -> SharedFormatter;
+    fn get_formatter(&self) -> Result<SharedFormatter, Thrown>;
+}
+
+/// The PHP class of a handler from its Rust type name.
+fn php_class_name(rust: &str) -> String {
+    rust.strip_prefix("monolog::handler::")
+        .and_then(|path| path.rsplit("::").next())
+        .map_or_else(
+            || rust.to_owned(),
+            |name| format!("Monolog\\Handler\\{name}"),
+        )
+}
+
+/// The `UnexpectedValueException` of a wrapper whose nested handler takes
+/// no formatter.
+fn no_formatter(handler: &dyn HandlerInterface) -> Thrown {
+    Thrown::new(
+        "UnexpectedValueException",
+        format!(
+            "The nested handler of type {} does not support formatters.",
+            handler.class()
+        ),
+        0,
+    )
 }

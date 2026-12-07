@@ -61,12 +61,13 @@ impl HandlerInterface for Handler {
 }
 
 impl FormattableHandlerInterface for Handler {
-    fn set_formatter(&self, formatter: SharedFormatter) {
+    fn set_formatter(&self, formatter: SharedFormatter) -> Result<(), Thrown> {
         self.base.set_formatter(formatter);
+        Ok(())
     }
 
-    fn get_formatter(&self) -> SharedFormatter {
-        AbstractProcessingHandler::get_formatter(self)
+    fn get_formatter(&self) -> Result<SharedFormatter, Thrown> {
+        Ok(AbstractProcessingHandler::get_formatter(self))
     }
 }
 
@@ -84,10 +85,10 @@ impl ProcessableHandlerInterface for Handler {
 fn testConstructAndGetSet() {
     let handler = Handler::new(Level::Warning, false);
     let formatter: SharedFormatter = Arc::new(LineFormatter::default());
-    FormattableHandlerInterface::set_formatter(&handler, formatter.clone());
+    FormattableHandlerInterface::set_formatter(&handler, formatter.clone()).unwrap();
     assert!(Arc::ptr_eq(
         &formatter,
-        &FormattableHandlerInterface::get_formatter(&handler)
+        &FormattableHandlerInterface::get_formatter(&handler).unwrap()
     ));
 }
 
@@ -172,6 +173,7 @@ fn testGetFormatterInitializesDefault() {
     assert_eq!(
         LineFormatter::default().format_line(&record).unwrap(),
         FormattableHandlerInterface::get_formatter(&handler)
+            .unwrap()
             .format(&record)
             .unwrap()
             .to_php_string()

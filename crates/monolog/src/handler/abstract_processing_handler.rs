@@ -97,12 +97,18 @@ macro_rules! processing_handler {
         }
 
         impl $crate::handler::FormattableHandlerInterface for $type {
-            fn set_formatter(&self, formatter: $crate::SharedFormatter) {
+            fn set_formatter(
+                &self,
+                formatter: $crate::SharedFormatter,
+            ) -> Result<(), php_value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::base(self).set_formatter(formatter);
+                Ok(())
             }
 
-            fn get_formatter(&self) -> $crate::SharedFormatter {
-                $crate::handler::AbstractProcessingHandler::get_formatter(self)
+            fn get_formatter(&self) -> Result<$crate::SharedFormatter, php_value::Thrown> {
+                Ok($crate::handler::AbstractProcessingHandler::get_formatter(
+                    self,
+                ))
             }
         }
     };
