@@ -3,6 +3,7 @@
 //! Upstream: none
 
 mod chrome_php_formatter_test;
+mod elastica_formatter_test;
 mod elasticsearch_formatter_test;
 mod flowdock_formatter_test;
 mod fluentd_formatter_test;

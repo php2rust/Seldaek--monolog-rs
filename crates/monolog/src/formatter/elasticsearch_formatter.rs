@@ -2,6 +2,8 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/ElasticsearchFormatter.php
 
+use std::any::Any;
+
 use php_value::{PhpArray, Thrown, Value};
 
 use super::{FormatterInterface, NormalizerFormatter};
@@ -70,5 +72,9 @@ impl FormatterInterface for ElasticsearchFormatter {
             formatted.insert(index, self.format(record)?);
         }
         Ok(Value::Array(formatted))
+    }
+
+    fn as_any(&self) -> Option<&dyn Any> {
+        Some(self)
     }
 }
