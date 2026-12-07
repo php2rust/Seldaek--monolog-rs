@@ -2,7 +2,7 @@
 src/Monolog/Attribute/AsMonologProcessor.php	AsMonologProcessor	13	ported	crates/monolog/src/attribute/as_monolog_processor.rs
 src/Monolog/Attribute/WithMonologChannel.php	WithMonologChannel	10	ported	crates/monolog/src/attribute/with_monolog_channel.rs
 src/Monolog/DateTimeImmutable.php	DateTimeImmutable	8	pending	
-src/Monolog/ErrorHandler.php	ErrorHandler	209	pending	
+src/Monolog/ErrorHandler.php	ErrorHandler	209	ported	crates/monolog/src/error_handler.rs
 src/Monolog/Formatter/ChromePHPFormatter.php	ChromePHPFormatter	52	ported	crates/monolog/src/formatter/chrome_php_formatter.rs
 src/Monolog/Formatter/ElasticaFormatter.php	ElasticaFormatter	35	ported	crates/monolog/src/formatter/elastica_formatter.rs
 src/Monolog/Formatter/ElasticsearchFormatter.php	ElasticsearchFormatter	34	ported	crates/monolog/src/formatter/elasticsearch_formatter.rs

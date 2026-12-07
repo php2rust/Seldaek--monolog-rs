@@ -20,6 +20,7 @@
 #![forbid(unsafe_code)]
 
 pub mod attribute;
+pub mod error_handler;
 mod filter_url;
 pub mod formatter;
 pub mod handler;
@@ -27,6 +28,7 @@ mod json_serializable_date_time_immutable;
 mod level;
 mod log_record;
 mod logger;
+pub mod php_error;
 pub mod processor;
 mod registry;
 mod resettable_interface;

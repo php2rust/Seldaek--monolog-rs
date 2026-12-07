@@ -35,6 +35,7 @@ crates/gelf/tests/transport/tcp_transport_test.rs	graylog2/gelf-php	tests/Gelf/T
 crates/gelf/tests/transport/udp_transport_test.rs	graylog2/gelf-php	tests/Gelf/Test/Transport/UdpTransportTest.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/monolog/src/attribute/as_monolog_processor.rs	monolog/monolog	src/Monolog/Attribute/AsMonologProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/attribute/with_monolog_channel.rs	monolog/monolog	src/Monolog/Attribute/WithMonologChannel.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/error_handler.rs	monolog/monolog	src/Monolog/ErrorHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/formatter/chrome_php_formatter.rs	monolog/monolog	src/Monolog/Formatter/ChromePHPFormatter.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/formatter/elastica_formatter.rs	monolog/monolog	src/Monolog/Formatter/ElasticaFormatter.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/formatter/elasticsearch_formatter.rs	monolog/monolog	src/Monolog/Formatter/ElasticsearchFormatter.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -147,6 +148,7 @@ crates/monolog/src/resettable_interface.rs	monolog/monolog	src/Monolog/Resettabl
 crates/monolog/src/utils.rs	monolog/monolog	src/Monolog/Utils.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/attribute/as_monolog_processor_test.rs	monolog/monolog	tests/Monolog/Attribute/AsMonologProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/attribute/with_monolog_channel_test.rs	monolog/monolog	tests/Monolog/Attribute/WithMonologChannelTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/error_handler_test.rs	monolog/monolog	tests/Monolog/ErrorHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/formatter/chrome_php_formatter_test.rs	monolog/monolog	tests/Monolog/Formatter/ChromePHPFormatterTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/formatter/elastica_formatter_test.rs	monolog/monolog	tests/Monolog/Formatter/ElasticaFormatterTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/formatter/elasticsearch_formatter_test.rs	monolog/monolog	tests/Monolog/Formatter/ElasticsearchFormatterTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15

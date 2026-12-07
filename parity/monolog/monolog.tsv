@@ -2,16 +2,16 @@
 tests/Monolog/Attribute/AsMonologProcessorTest.php	AsMonologProcessorTest::test	ported	crates/monolog/tests/attribute/as_monolog_processor_test.rs::test
 tests/Monolog/Attribute/WithMonologChannelTest.php	WithMonologChannelTest::test	ported	crates/monolog/tests/attribute/with_monolog_channel_test.rs::test
 tests/Monolog/Attribute/WithMonologChannelTest.php	WithMonologChannelTest::testOnConstructorParameter	n/a: reads a PHP attribute from a constructor parameter through reflection	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTraces	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTracesAreRenderedByFormatters	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTracesOnlyForGivenErrorTypes	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCodeToString	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testFatalHandler	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testFatalHandlerAttachesStackTrace	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testFatalHandlerLogsNativeBacktrace	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testHandleError	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testHandleException	pending	
-tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testRegister	pending	
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTraces	ported	crates/monolog/tests/error_handler_test.rs::testCaptureStackTraces
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTracesAreRenderedByFormatters	ported	crates/monolog/tests/error_handler_test.rs::testCaptureStackTracesAreRenderedByFormatters
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTracesOnlyForGivenErrorTypes	ported	crates/monolog/tests/error_handler_test.rs::testCaptureStackTracesOnlyForGivenErrorTypes
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCodeToString	ported	crates/monolog/tests/error_handler_test.rs::testCodeToString
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testFatalHandler	ported	crates/monolog/tests/error_handler_test.rs::testFatalHandler
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testFatalHandlerAttachesStackTrace	ported	crates/monolog/tests/error_handler_test.rs::testFatalHandlerAttachesStackTrace
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testFatalHandlerLogsNativeBacktrace	n/a: PHP 8.5's fatal_error_backtraces for an out-of-memory PHP script; Rust aborts on allocation failure	
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testHandleError	ported	crates/monolog/tests/error_handler_test.rs::testHandleError
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testHandleException	ported	crates/monolog/tests/error_handler_test.rs::testHandleException
+tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testRegister	ported	crates/monolog/tests/error_handler_test.rs::testRegister
 tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testBatchFormatThrowException	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testBatchFormatThrowException
 tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testDefaultFormat	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testDefaultFormat
 tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testFormatWithFileAndLine	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testFormatWithFileAndLine
@@ -352,7 +352,7 @@ tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testDebug
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testDebugContextInMessage	ported	crates/monolog/tests/handler/php_console_handler_test.rs::testDebugContextInMessage
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testDebugTags	ported	crates/monolog/tests/handler/php_console_handler_test.rs::testDebugTags
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testDumperOptions	ported	crates/monolog/tests/handler/php_console_handler_test.rs::testDumperOptions
-tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testError	pending	
+tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testError	ported	crates/monolog/tests/handler/php_console_handler_test.rs::testError
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testException	ported	crates/monolog/tests/handler/php_console_handler_test.rs::testException
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testInitWithCustomConnector	ported	crates/monolog/tests/handler/php_console_handler_test.rs::testInitWithCustomConnector
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testInitWithDefaultConnector	ported	crates/monolog/tests/handler/php_console_handler_test.rs::testInitWithDefaultConnector

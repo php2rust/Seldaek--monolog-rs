@@ -12,6 +12,7 @@
 )]
 
 mod attribute;
+mod error_handler_test;
 mod formatter;
 mod handler;
 mod logger_test;

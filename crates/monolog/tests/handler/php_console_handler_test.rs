@@ -16,7 +16,9 @@ use std::sync::{Arc, Mutex, MutexGuard};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
+use monolog::error_handler::ErrorHandler;
 use monolog::handler::{PhpConsoleHandler, PhpConsoleOptions};
+use monolog::php_error::{E_USER_NOTICE, E_USER_WARNING};
 use monolog::throwable::ThrowableObject;
 use monolog::{Level, Logger, shared};
 use php_console::{
@@ -215,6 +217,35 @@ fn debug_tags(connector: &SharedConnector, tags_context_keys: Option<&[Key]>) {
 #[rstest]
 fn testDebugTags(setup: Setup) {
     debug_tags(&setup.connector, None);
+}
+
+#[rstest]
+fn testError(setup: Setup) {
+    let code = E_USER_NOTICE;
+    let line = i64::from(line!());
+    let error_handler = ErrorHandler::register(
+        Arc::new(init_logger(&setup.connector, PhpConsoleOptions::default())),
+        None,
+        None,
+        Some(None),
+    );
+    error_handler.register_error_handler(BTreeMap::new(), false, E_USER_WARNING, true);
+    error_handler.handle_error(code, "message", file!(), line);
+    let message = &error_messages(&setup.connector)[0];
+    assert_eq!(
+        (
+            message.code.clone(),
+            message.data.clone(),
+            message.file.as_deref(),
+            message.line
+        ),
+        (
+            Value::Int(code),
+            Value::from("message"),
+            Some(file!()),
+            Some(line)
+        )
+    );
 }
 
 #[rstest]
