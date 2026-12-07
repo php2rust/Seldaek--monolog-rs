@@ -233,8 +233,8 @@ tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::tes
 tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testOptions	pending	
 tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testSetFormatter	pending	
 tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testSetFormatterInvalid	pending	
-tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldLogMessagesUsingErrorLogFunction	pending	
-tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldNotAcceptAnInvalidTypeOnConstructor	pending	
+tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldLogMessagesUsingErrorLogFunction	ported	crates/monolog/tests/handler/error_log_handler_test.rs::testShouldLogMessagesUsingErrorLogFunction
+tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldNotAcceptAnInvalidTypeOnConstructor	ported	crates/monolog/tests/handler/error_log_handler_test.rs::testShouldNotAcceptAnInvalidTypeOnConstructor
 tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandle	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandle
 tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandleBatch
 tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandleBatchExceptionThrown	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandleBatchExceptionThrown
@@ -362,17 +362,17 @@ tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testOptio
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testOptionEnabled	pending	
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testOptionUseOwnErrorsAndExceptionsHandler	pending	
 tests/Monolog/Handler/PHPConsoleHandlerTest.php	PHPConsoleHandlerTest::testWrongOptionsThrowsException	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testCloseClosesProcess	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testConstructWithInvalidCommandThrowsInvalidArgumentException	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testConstructWithInvalidCwdThrowsInvalidArgumentException	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testConstructWithValidCwdWorks	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testStartupWithErrorsThrowsUnexpectedValueException	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testStartupWithFailingToSelectErrorStreamThrowsUnexpectedValueException	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testWriteOpensProcessAndWritesToStdInOfProcess	pending	
-tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testWritingWithErrorsOnStdOutOfProcessThrowsInvalidArgumentException	pending	
-tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testFormatter	pending	
-tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testHandlesAllLevels	pending	
-tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testIncludeExtra	pending	
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testCloseClosesProcess	ported	crates/monolog/tests/handler/process_handler_test.rs::testCloseClosesProcess
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testConstructWithInvalidCommandThrowsInvalidArgumentException	ported	crates/monolog/tests/handler/process_handler_test.rs::testConstructWithInvalidCommandThrowsInvalidArgumentException
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testConstructWithInvalidCwdThrowsInvalidArgumentException	ported	crates/monolog/tests/handler/process_handler_test.rs::testConstructWithInvalidCwdThrowsInvalidArgumentException
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testConstructWithValidCwdWorks	ported	crates/monolog/tests/handler/process_handler_test.rs::testConstructWithValidCwdWorks
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testStartupWithErrorsThrowsUnexpectedValueException	ported	crates/monolog/tests/handler/process_handler_test.rs::testStartupWithErrorsThrowsUnexpectedValueException
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testStartupWithFailingToSelectErrorStreamThrowsUnexpectedValueException	n/a: mocks a protected method; a Rust method cannot be replaced at run time	
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testWriteOpensProcessAndWritesToStdInOfProcess	ported	crates/monolog/tests/handler/process_handler_test.rs::testWriteOpensProcessAndWritesToStdInOfProcess
+tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testWritingWithErrorsOnStdOutOfProcessThrowsInvalidArgumentException	n/a: mocks a protected method; a Rust method cannot be replaced at run time	
+tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testFormatter	ported	crates/monolog/tests/handler/psr_handler_test.rs::testFormatter
+tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testHandlesAllLevels	ported	crates/monolog/tests/handler/psr_handler_test.rs::testHandlesAllLevels
+tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testIncludeExtra	ported	crates/monolog/tests/handler/psr_handler_test.rs::testIncludeExtra
 tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteContent	pending	
 tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteHeader	pending	
 tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteToMultipleUsers	pending	
@@ -392,20 +392,20 @@ tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testCon
 tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testPredisHandle	pending	
 tests/Monolog/Handler/RedisPubSubHandlerTest.php	RedisPubSubHandlerTest::testRedisHandle	pending	
 tests/Monolog/Handler/RollbarHandlerTest.php	RollbarHandlerTest::testExceptionLogLevel	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testAllowOnlyFixedDefinedDateFormats	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testCleanupHonoursAGetGlobPatternOverride	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testCleanupIgnoresMatchingNamesInSubdirectories	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testDisallowFilenameFormatsWithoutDate	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testInitialRotationUsesTimezone	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testReuseCurrentFile	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotation	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationCreatesNewFile	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationIgnoresUnreadableDirectories	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationOfFilenameContainingABackslash	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationPrunesOldFilesThroughStreamWrapper	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationWhenSimilarFileNamesExist	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationWithFolderByDate	pending	
-tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testWritesThroughAStreamWrapperWithoutASubdirectory	pending	
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testAllowOnlyFixedDefinedDateFormats	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testAllowOnlyFixedDefinedDateFormats
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testCleanupHonoursAGetGlobPatternOverride	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testCleanupHonoursAGetGlobPatternOverride
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testCleanupIgnoresMatchingNamesInSubdirectories	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testCleanupIgnoresMatchingNamesInSubdirectories
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testDisallowFilenameFormatsWithoutDate	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testDisallowFilenameFormatsWithoutDate
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testInitialRotationUsesTimezone	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testInitialRotationUsesTimezone
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testReuseCurrentFile	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testReuseCurrentFile
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotation	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testRotation
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationCreatesNewFile	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testRotationCreatesNewFile
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationIgnoresUnreadableDirectories	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testRotationIgnoresUnreadableDirectories
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationOfFilenameContainingABackslash	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testRotationOfFilenameContainingABackslash
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationPrunesOldFilesThroughStreamWrapper	n/a: PHP stream wrappers (stream_wrapper_register) have no Rust equivalent	
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationWhenSimilarFileNamesExist	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testRotationWhenSimilarFileNamesExist
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationWithFolderByDate	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testRotationWithFolderByDate
+tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testWritesThroughAStreamWrapperWithoutASubdirectory	n/a: PHP stream wrappers (stream_wrapper_register) have no Rust equivalent	
 tests/Monolog/Handler/SamplingHandlerTest.php	SamplingHandlerTest::testHandle	ported	crates/monolog/tests/handler/sampling_handler_test.rs::testHandle
 tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsChannel	pending	
 tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsCustomUsername	pending	
@@ -481,14 +481,14 @@ tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteNonExist
 tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageCanBeCustomizedGivenLoggedData	pending	
 tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageCreationIsLazyWhenUsingCallback	pending	
 tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageSubjectFormatting	pending	
-tests/Monolog/Handler/SyslogHandlerTest.php	SyslogHandlerTest::testConstruct	pending	
-tests/Monolog/Handler/SyslogHandlerTest.php	SyslogHandlerTest::testConstructInvalidFacility	pending	
-tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testMaxLengthDefaultsToUdpSocketsOwnDefaultWhenNotSpecified	pending	
-tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testMaxLengthIsPassedToTheSocket	pending	
-tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testRfc	pending	
-tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testSplitWorksOnEmptyMsg	pending	
-tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testWeSplitIntoLines	pending	
-tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testWeValidateFacilities	pending	
+tests/Monolog/Handler/SyslogHandlerTest.php	SyslogHandlerTest::testConstruct	ported	crates/monolog/tests/handler/syslog_handler_test.rs::testConstruct
+tests/Monolog/Handler/SyslogHandlerTest.php	SyslogHandlerTest::testConstructInvalidFacility	ported	crates/monolog/tests/handler/syslog_handler_test.rs::testConstructInvalidFacility
+tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testMaxLengthDefaultsToUdpSocketsOwnDefaultWhenNotSpecified	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testMaxLengthDefaultsToUdpSocketsOwnDefaultWhenNotSpecified
+tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testMaxLengthIsPassedToTheSocket	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testMaxLengthIsPassedToTheSocket
+tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testRfc	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testRfc
+tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testSplitWorksOnEmptyMsg	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testSplitWorksOnEmptyMsg
+tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testWeSplitIntoLines	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testWeSplitIntoLines
+tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testWeValidateFacilities	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testWeValidateFacilities
 tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSendTelegramRequest	pending	
 tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSetInvalidParseMode	pending	
 tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testSetParseMode	pending	
@@ -499,12 +499,12 @@ tests/Monolog/Handler/TelegramBotHandlerTest.php	TelegramBotHandlerTest::testVal
 tests/Monolog/Handler/TestHandlerTest.php	TestHandlerTest::testHandler	ported	crates/monolog/tests/handler/test_handler_test.rs::testHandler
 tests/Monolog/Handler/TestHandlerTest.php	TestHandlerTest::testHandlerAssertEmptyContext	ported	crates/monolog/tests/handler/test_handler_test.rs::testHandlerAssertEmptyContext
 tests/Monolog/Handler/TestHandlerTest.php	TestHandlerTest::testHandlerAssertNonEmptyContext	ported	crates/monolog/tests/handler/test_handler_test.rs::testHandlerAssertNonEmptyContext
-tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testCustomMaxLengthTruncatesEarlier	pending	
-tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testDefaultMaxLengthIsUsedWhenNotSpecified	pending	
-tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testDoubleCloseDoesNotError	pending	
-tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testLongMessagesAreTruncated	pending	
-tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testWeDoNotTruncateShortMessages	pending	
-tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testWriteAfterCloseReopened	pending	
+tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testCustomMaxLengthTruncatesEarlier	ported	crates/monolog/tests/handler/udp_socket_test.rs::testCustomMaxLengthTruncatesEarlier
+tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testDefaultMaxLengthIsUsedWhenNotSpecified	ported	crates/monolog/tests/handler/udp_socket_test.rs::testDefaultMaxLengthIsUsedWhenNotSpecified
+tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testDoubleCloseDoesNotError	ported	crates/monolog/tests/handler/udp_socket_test.rs::testDoubleCloseDoesNotError
+tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testLongMessagesAreTruncated	ported	crates/monolog/tests/handler/udp_socket_test.rs::testLongMessagesAreTruncated
+tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testWeDoNotTruncateShortMessages	ported	crates/monolog/tests/handler/udp_socket_test.rs::testWeDoNotTruncateShortMessages
+tests/Monolog/Handler/UdpSocketTest.php	UdpSocketTest::testWriteAfterCloseReopened	ported	crates/monolog/tests/handler/udp_socket_test.rs::testWriteAfterCloseReopened
 tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testConstructorOnlyTakesHandler	n/a: the Rust type system rejects a group element that is not a handler at compile time	
 tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandle	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testHandle
 tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	WhatFailureGroupHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/what_failure_group_handler_test.rs::testHandleBatch

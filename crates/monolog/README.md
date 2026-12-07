@@ -6,7 +6,8 @@ Unofficial, not affiliated with or endorsed by the Monolog project or PHP.
 
 First the core: the logger, records, levels, the three base formatters and
 the most common handlers, then the processors, the handlers that wrap
-other handlers and the other formatters. The other handlers,
+other handlers, the other formatters, and the file, syslog and process
+handlers. The other handlers,
 IntrospectionProcessor (it reads PHP's call stack), the formatters that
 build objects of other libraries (Elastica, Gelf, MongoDB) and the
 ErrorHandler are not ported yet. Each PHP file ported adds a row here;
@@ -43,9 +44,14 @@ behind a lock. A formatter is configured before it is shared.
 | BufferHandler: buffer with a limit (drop the oldest, or flush), level, processors, flush and close, a new nested handler. PHP flushes at the end of the request; here when the handler is dropped | `Handler/BufferHandler.php` | BufferHandlerTest (8 of 8) |
 | DeduplicationHandler: the store file of `timestamp:LEVEL:message` lines, duplicates within the time, cleanup of old entries | `Handler/DeduplicationHandler.php` | DeduplicationHandlerTest (5 of 5) |
 | FilterHandler (level range or list), FingersCrossedHandler (activation by level, by channel or by a strategy; buffer size, stop buffering, passthru level), SamplingHandler (one record in `factor`, from the system's random source), OverflowHandler (thresholds by level). A nested handler can be made on first use by a closure | `Handler/FilterHandler.php`, `Handler/FingersCrossedHandler.php`, `Handler/FingersCrossed/*.php`, `Handler/SamplingHandler.php`, `Handler/OverflowHandler.php` | FilterHandlerTest (8 of 9, 1 `n/a`), FingersCrossedHandlerTest (15 of 16, 1 `n/a`), SamplingHandlerTest (1 of 1), OverflowHandlerTest (4 of 4) |
+| RotatingFileHandler: one file per day, month or year, filename and date formats, removal of the oldest files (glob pattern hook), timezone, next rotation at midnight | `Handler/RotatingFileHandler.php` | RotatingFileHandlerTest (14 of 16, 2 `n/a`: PHP stream wrappers) |
+| PsrHandler (records to a PSR-3 logger, with a formatter and extra), ErrorLogHandler (`error_log()` message types, expanded newlines; the write is a hook) | `Handler/PsrHandler.php`, `Handler/ErrorLogHandler.php` | PsrHandlerTest (3 of 3), ErrorLogHandlerTest (2 of 2) |
+| ProcessHandler: records to a command's standard input, working directory, errors from the command's standard error, close | `Handler/ProcessHandler.php` | ProcessHandlerTest (6 of 8, 2 `n/a`: mocks of protected methods) |
+| Syslog handlers: facility names and values, levels to syslog priorities; SyslogHandler (`openlog()` options, writes to `/dev/log` on Unix), SyslogUdpHandler (RFC 3164 and RFC 5424 headers, one datagram per line, a replaceable socket), UdpSocket (datagrams cut at the maximum length, UDP or a Unix socket for port 0, reopened after close) | `Handler/AbstractSyslogHandler.php`, `Handler/SyslogHandler.php`, `Handler/SyslogUdpHandler.php`, `Handler/SyslogUdp/UdpSocket.php` | SyslogHandlerTest (2 of 2), SyslogUdpHandlerTest (6 of 6), UdpSocketTest (6 of 6) |
 
 `n/a` tests check PHP-only behavior: `serialize()`, Fibers, type errors
-that Rust rejects at compile time, and reference cycles. The Elastica,
+that Rust rejects at compile time, reference cycles, stream wrappers
+and mocks of protected methods. The Elastica,
 GelfMessage and MongoDB formatter tests are `n/a` too: they need
 libraries with no Rust port.
 
