@@ -7,6 +7,7 @@
 //! Upstream: monolog/monolog src/Monolog/Formatter/FormatterInterface.php src/Monolog/Formatter/WrappingFormatterInterface.php
 
 mod chrome_php_formatter;
+mod elastica_formatter;
 mod elasticsearch_formatter;
 mod flowdock_formatter;
 mod fluentd_formatter;
@@ -30,6 +31,7 @@ use std::any::Any;
 use php_value::{Thrown, Value};
 
 pub use self::chrome_php_formatter::ChromePHPFormatter;
+pub use self::elastica_formatter::{ElasticaDocument, ElasticaFormatter};
 pub use self::elasticsearch_formatter::ElasticsearchFormatter;
 pub use self::flowdock_formatter::FlowdockFormatter;
 pub use self::fluentd_formatter::FluentdFormatter;

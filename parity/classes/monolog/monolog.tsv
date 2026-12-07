@@ -4,7 +4,7 @@ src/Monolog/Attribute/WithMonologChannel.php	WithMonologChannel	10	ported	crates
 src/Monolog/DateTimeImmutable.php	DateTimeImmutable	8	pending	
 src/Monolog/ErrorHandler.php	ErrorHandler	209	pending	
 src/Monolog/Formatter/ChromePHPFormatter.php	ChromePHPFormatter	52	ported	crates/monolog/src/formatter/chrome_php_formatter.rs
-src/Monolog/Formatter/ElasticaFormatter.php	ElasticaFormatter	35	pending	
+src/Monolog/Formatter/ElasticaFormatter.php	ElasticaFormatter	35	ported	crates/monolog/src/formatter/elastica_formatter.rs
 src/Monolog/Formatter/ElasticsearchFormatter.php	ElasticsearchFormatter	34	ported	crates/monolog/src/formatter/elasticsearch_formatter.rs
 src/Monolog/Formatter/FlowdockFormatter.php	FlowdockFormatter	64	ported	crates/monolog/src/formatter/flowdock_formatter.rs
 src/Monolog/Formatter/FluentdFormatter.php	FluentdFormatter	41	ported	crates/monolog/src/formatter/fluentd_formatter.rs
@@ -31,14 +31,14 @@ src/Monolog/Handler/AmqpHandler.php	AmqpHandler	107	ported	crates/monolog/src/ha
 src/Monolog/Handler/BrowserConsoleHandler.php	BrowserConsoleHandler	180	ported	crates/monolog/src/handler/browser_console_handler.rs
 src/Monolog/Handler/BufferHandler.php	BufferHandler	96	ported	crates/monolog/src/handler/buffer_handler.rs
 src/Monolog/Handler/ChromePHPHandler.php	ChromePHPHandler	102	ported	crates/monolog/src/handler/chrome_php_handler.rs
-src/Monolog/Handler/CouchDBHandler.php	CouchDBHandler	45	pending	
+src/Monolog/Handler/CouchDBHandler.php	CouchDBHandler	45	ported	crates/monolog/src/handler/couch_db_handler.rs
 src/Monolog/Handler/CubeHandler.php	CubeHandler	102	pending	
 src/Monolog/Handler/Curl/Util.php	Util	32	ported	crates/monolog/src/handler/curl/util.rs
 src/Monolog/Handler/DeduplicationHandler.php	DeduplicationHandler	105	ported	crates/monolog/src/handler/deduplication_handler.rs
-src/Monolog/Handler/DoctrineCouchDBHandler.php	DoctrineCouchDBHandler	24	pending	
+src/Monolog/Handler/DoctrineCouchDBHandler.php	DoctrineCouchDBHandler	24	ported	crates/monolog/src/handler/doctrine_couch_db_handler.rs
 src/Monolog/Handler/DynamoDbHandler.php	DynamoDbHandler	42	ported	crates/monolog/src/handler/dynamo_db_handler.rs
-src/Monolog/Handler/ElasticaHandler.php	ElasticaHandler	63	pending	
-src/Monolog/Handler/ElasticsearchHandler.php	ElasticsearchHandler	119	pending	
+src/Monolog/Handler/ElasticaHandler.php	ElasticaHandler	63	ported	crates/monolog/src/handler/elastica_handler.rs
+src/Monolog/Handler/ElasticsearchHandler.php	ElasticsearchHandler	119	ported	crates/monolog/src/handler/elasticsearch_handler.rs
 src/Monolog/Handler/ErrorLogHandler.php	ErrorLogHandler	49	ported	crates/monolog/src/handler/error_log_handler.rs
 src/Monolog/Handler/FallbackGroupHandler.php	FallbackGroupHandler	38	ported	crates/monolog/src/handler/group_handler.rs
 src/Monolog/Handler/FilterHandler.php	FilterHandler	103	ported	crates/monolog/src/handler/filter_handler.rs

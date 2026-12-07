@@ -14,9 +14,14 @@ mod amqp_handler;
 mod browser_console_handler;
 mod buffer_handler;
 mod chrome_php_handler;
+mod couch_db_handler;
 pub mod curl;
 mod deduplication_handler;
+mod doctrine_couch_db_handler;
 mod dynamo_db_handler;
+pub mod elastic_http;
+mod elastica_handler;
+mod elasticsearch_handler;
 mod error_log_handler;
 mod filter_handler;
 pub mod fingers_crossed;
@@ -67,10 +72,18 @@ pub use self::amqp_handler::{AmqpChannel, AmqpExchange, AmqpHandler, AmqpMessage
 pub use self::browser_console_handler::BrowserConsoleHandler;
 pub use self::buffer_handler::{BufferHandler, BufferHandlerOptions};
 pub use self::chrome_php_handler::ChromePHPHandler;
+pub use self::couch_db_handler::{CouchDBHandler, CouchDBOptions};
 pub use self::deduplication_handler::{DeduplicationHandler, DeduplicationOptions};
+pub use self::doctrine_couch_db_handler::{
+    CouchDBClient, CouchDBHttpClient, DoctrineCouchDBHandler,
+};
 #[cfg(feature = "dynamodb")]
 pub use self::dynamo_db_handler::AwsDynamoDbClient;
 pub use self::dynamo_db_handler::{AttributeValue, DynamoDbClient, DynamoDbHandler, Item};
+pub use self::elastica_handler::{ElasticaClient, ElasticaHandler, ElasticaOptions};
+pub use self::elasticsearch_handler::{
+    ElasticsearchClient, ElasticsearchHandler, ElasticsearchOptions, OpType,
+};
 pub use self::error_log_handler::{ErrorLogHandler, ErrorLogWriter};
 pub use self::filter_handler::{AcceptedLevels, FilterHandler};
 pub use self::fingers_crossed_handler::{

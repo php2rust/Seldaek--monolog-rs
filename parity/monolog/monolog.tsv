@@ -16,8 +16,8 @@ tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testB
 tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testDefaultFormat	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testDefaultFormat
 tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testFormatWithFileAndLine	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testFormatWithFileAndLine
 tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testFormatWithoutContext	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testFormatWithoutContext
-tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testFormat	n/a: needs ruflin/elastica (Elastica\Document), which has no Rust port	
-tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testGetters	n/a: needs ruflin/elastica (Elastica\Document), which has no Rust port	
+tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testFormat	ported	crates/monolog/tests/formatter/elastica_formatter_test.rs::testFormat
+tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testGetters	ported	crates/monolog/tests/formatter/elastica_formatter_test.rs::testGetters
 tests/Monolog/Formatter/ElasticsearchFormatterTest.php	ElasticsearchFormatterTest::testFormat	ported	crates/monolog/tests/formatter/elasticsearch_formatter_test.rs::testFormat
 tests/Monolog/Formatter/ElasticsearchFormatterTest.php	ElasticsearchFormatterTest::testGetters	ported	crates/monolog/tests/formatter/elasticsearch_formatter_test.rs::testGetters
 tests/Monolog/Formatter/FlowdockFormatterTest.php	FlowdockFormatterTest::testFormat	ported	crates/monolog/tests/formatter/flowdock_formatter_test.rs::testFormat
@@ -211,28 +211,28 @@ tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testSetHandler	po
 tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testConcurrentHandlers	ported	crates/monolog/tests/handler/chrome_php_handler_test.rs::testConcurrentHandlers
 tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeaders	ported	crates/monolog/tests/handler/chrome_php_handler_test.rs::testHeaders
 tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeadersOverflow	ported	crates/monolog/tests/handler/chrome_php_handler_test.rs::testHeadersOverflow
-tests/Monolog/Handler/CouchDBHandlerTest.php	CouchDBHandlerTest::testHandle	pending	
+tests/Monolog/Handler/CouchDBHandlerTest.php	CouchDBHandlerTest::testHandle	ported	crates/monolog/tests/handler/couch_db_handler_test.rs::testHandle
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfAllRecordsUnderTrigger	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfAllRecordsUnderTrigger
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfEmptyLog	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfEmptyLog
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfLogTooOld	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfLogTooOld
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushSkipsIfLogExists	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushSkipsIfLogExists
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testGcOldLogs	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testGcOldLogs
-tests/Monolog/Handler/DoctrineCouchDBHandlerTest.php	DoctrineCouchDBHandlerTest::testHandle	pending	
+tests/Monolog/Handler/DoctrineCouchDBHandlerTest.php	DoctrineCouchDBHandlerTest::testHandle	ported	crates/monolog/tests/handler/doctrine_couch_db_handler_test.rs::testHandle
 tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testGetFormatter	ported	crates/monolog/tests/handler/dynamo_db_handler_test.rs::testGetFormatter
 tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testHandle	ported	crates/monolog/tests/handler/dynamo_db_handler_test.rs::testHandle
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testConnectionErrors	pending	
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testHandle	pending	
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testHandleIntegrationNewESVersion	pending	
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testOptions	pending	
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatter	pending	
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatterAcceptsAWrappedElasticaFormatter	pending	
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatterInvalid	pending	
-tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatterRejectsAWrappedForeignFormatter	pending	
-tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testConnectionErrors	pending	
-tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testHandleBatchIntegration	pending	
-tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testOptions	pending	
-tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testSetFormatter	pending	
-tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testSetFormatterInvalid	pending	
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testConnectionErrors	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testConnectionErrors
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testHandle	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testHandle
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testHandleIntegrationNewESVersion	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testHandleIntegrationNewESVersion
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testOptions	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testOptions
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatter	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testSetFormatter
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatterAcceptsAWrappedElasticaFormatter	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testSetFormatterAcceptsAWrappedElasticaFormatter
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatterInvalid	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testSetFormatterInvalid
+tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testSetFormatterRejectsAWrappedForeignFormatter	ported	crates/monolog/tests/handler/elastica_handler_test.rs::testSetFormatterRejectsAWrappedForeignFormatter
+tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testConnectionErrors	ported	crates/monolog/tests/handler/elasticsearch_handler_test.rs::testConnectionErrors
+tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testHandleBatchIntegration	ported	crates/monolog/tests/handler/elasticsearch_handler_test.rs::testHandleBatchIntegration
+tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testOptions	ported	crates/monolog/tests/handler/elasticsearch_handler_test.rs::testOptions
+tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testSetFormatter	ported	crates/monolog/tests/handler/elasticsearch_handler_test.rs::testSetFormatter
+tests/Monolog/Handler/ElasticsearchHandlerTest.php	ElasticsearchHandlerTest::testSetFormatterInvalid	ported	crates/monolog/tests/handler/elasticsearch_handler_test.rs::testSetFormatterInvalid
 tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldLogMessagesUsingErrorLogFunction	ported	crates/monolog/tests/handler/error_log_handler_test.rs::testShouldLogMessagesUsingErrorLogFunction
 tests/Monolog/Handler/ErrorLogHandlerTest.php	ErrorLogHandlerTest::testShouldNotAcceptAnInvalidTypeOnConstructor	ported	crates/monolog/tests/handler/error_log_handler_test.rs::testShouldNotAcceptAnInvalidTypeOnConstructor
 tests/Monolog/Handler/FallbackGroupHandlerTest.php	FallbackGroupHandlerTest::testHandle	ported	crates/monolog/tests/handler/fallback_group_handler_test.rs::testHandle
