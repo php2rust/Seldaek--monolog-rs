@@ -47,6 +47,8 @@ mod psr_handler;
 mod pushover_handler;
 mod redis_handler;
 mod redis_pub_sub_handler;
+mod rollbar_api_logger;
+mod rollbar_handler;
 mod rotating_file_handler;
 mod sampling_handler;
 pub mod slack;
@@ -110,6 +112,10 @@ pub use self::psr_handler::{PsrHandler, SharedLogger};
 pub use self::pushover_handler::{PushoverHandler, PushoverOptions};
 pub use self::redis_handler::{RedisConnection, RedisHandler};
 pub use self::redis_pub_sub_handler::RedisPubSubHandler;
+pub use self::rollbar_api_logger::{
+    DEFAULT_ENDPOINT as ROLLBAR_DEFAULT_ENDPOINT, RollbarApiLogger, RollbarConfig,
+};
+pub use self::rollbar_handler::{RollbarHandler, RollbarLogger};
 pub use self::rotating_file_handler::{GlobPattern, RotatingFileHandler, RotatingFileOptions};
 pub use self::sampling_handler::SamplingHandler;
 pub use self::slack_handler::{SlackHandler, SlackOptions};

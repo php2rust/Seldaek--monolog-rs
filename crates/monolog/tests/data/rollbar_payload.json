@@ -1,0 +1,132 @@
+{
+    "message": {
+        "data": {
+            "environment": "test",
+            "body": {
+                "message": {
+                    "body": "A message"
+                },
+                "extra": {
+                    "foo": "bar",
+                    "nested": {
+                        "a": 1,
+                        "b": {
+                            "0": true,
+                            "2": 1.5
+                        }
+                    },
+                    "level": "warning",
+                    "monolog_level": "WARNING",
+                    "channel": "test",
+                    "datetime": "1700000000"
+                }
+            },
+            "level": "warning",
+            "code_version": "",
+            "language": "php",
+            "custom": []
+        },
+        "access_token": "ad865e76e7fb496fab096ac07b1dbabb"
+    },
+    "empty_context": {
+        "data": {
+            "environment": "test",
+            "body": {
+                "message": {
+                    "body": "Hello"
+                }
+            },
+            "level": "info",
+            "code_version": "",
+            "language": "php",
+            "custom": []
+        },
+        "access_token": "ad865e76e7fb496fab096ac07b1dbabb"
+    },
+    "exception": {
+        "data": {
+            "environment": "test",
+            "body": {
+                "trace": {
+                    "frames": [
+                        {
+                            "filename": "/r/rollbar_payload.php",
+                            "lineno": 74,
+                            "method": "thrower",
+                            "args": []
+                        },
+                        {
+                            "filename": "/r/rollbar_payload.php",
+                            "lineno": 53
+                        }
+                    ],
+                    "exception": {
+                        "class": "RuntimeException",
+                        "message": "boom"
+                    }
+                },
+                "extra": {
+                    "level": "error",
+                    "channel": "app"
+                }
+            },
+            "level": "error",
+            "code_version": "",
+            "language": "php",
+            "custom": []
+        },
+        "access_token": "ad865e76e7fb496fab096ac07b1dbabb"
+    },
+    "exception_with_previous": {
+        "data": {
+            "environment": "test",
+            "body": {
+                "trace_chain": [
+                    {
+                        "frames": [
+                            {
+                                "filename": "/r/rollbar_payload.php",
+                                "lineno": 79,
+                                "method": "thrower",
+                                "args": [
+                                    {
+                                        "class": "LogicException",
+                                        "value": []
+                                    }
+                                ]
+                            },
+                            {
+                                "filename": "/r/rollbar_payload.php",
+                                "lineno": 53
+                            }
+                        ],
+                        "exception": {
+                            "class": "RuntimeException",
+                            "message": "boom"
+                        }
+                    },
+                    {
+                        "frames": [
+                            {
+                                "filename": "/r/rollbar_payload.php",
+                                "lineno": 79
+                            }
+                        ],
+                        "exception": {
+                            "class": "LogicException",
+                            "message": "first"
+                        }
+                    }
+                ],
+                "extra": {
+                    "level": "critical"
+                }
+            },
+            "level": "critical",
+            "code_version": "",
+            "language": "php",
+            "custom": []
+        },
+        "access_token": "ad865e76e7fb496fab096ac07b1dbabb"
+    }
+}
