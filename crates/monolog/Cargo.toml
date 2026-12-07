@@ -13,10 +13,14 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
+gethostname = { workspace = true }
+getrandom = { workspace = true }
+memory-stats = { workspace = true }
 php-date = { workspace = true }
 php-regex = { workspace = true }
 php-value = { workspace = true }
 psr-log = { workspace = true }
+sysinfo = { workspace = true }
 
 [dev-dependencies]
 rstest = { workspace = true }

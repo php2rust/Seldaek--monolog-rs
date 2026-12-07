@@ -3,10 +3,33 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Processor/ProcessorInterface.php
 
+mod closure_context_processor;
+mod git_processor;
+mod hostname_processor;
+mod load_average_processor;
+mod memory_processor;
+mod mercurial_processor;
+mod process_id_processor;
+mod psr_log_message_processor;
+mod tag_processor;
+mod uid_processor;
+mod web_processor;
+
 use std::fmt;
 
 use php_value::Thrown;
 
+pub use self::closure_context_processor::ClosureContextProcessor;
+pub use self::git_processor::GitProcessor;
+pub use self::hostname_processor::HostnameProcessor;
+pub use self::load_average_processor::{LoadAverage, LoadAverageProcessor};
+pub use self::memory_processor::{MemoryPeakUsageProcessor, MemoryUsage, MemoryUsageProcessor};
+pub use self::mercurial_processor::MercurialProcessor;
+pub use self::process_id_processor::ProcessIdProcessor;
+pub use self::psr_log_message_processor::PsrLogMessageProcessor;
+pub use self::tag_processor::TagProcessor;
+pub use self::uid_processor::UidProcessor;
+pub use self::web_processor::{ServerData, WebProcessor};
 use crate::LogRecord;
 
 /// A processor (`ProcessorInterface`, or any PHP callable that takes and
