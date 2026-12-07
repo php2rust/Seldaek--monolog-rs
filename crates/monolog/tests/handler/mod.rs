@@ -37,6 +37,7 @@ mod new_relic_handler_test;
 mod noop_handler_test;
 mod null_handler_test;
 mod overflow_handler_test;
+mod php_console_handler_test;
 mod process_handler_test;
 mod psr_handler_test;
 mod pushover_handler_test;

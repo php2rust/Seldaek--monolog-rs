@@ -25,6 +25,7 @@ lettre = { workspace = true }
 md-5 = { workspace = true }
 memory-stats = { workspace = true }
 mongodb = { workspace = true, optional = true }
+php-console = { workspace = true }
 php-date = { workspace = true }
 php-regex = { workspace = true }
 php-value = { workspace = true }

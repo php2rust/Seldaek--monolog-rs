@@ -23,6 +23,8 @@ An unofficial partial Rust port of [monolog/monolog](https://github.com/Seldaek/
 
 `crates/gelf` (`graylog-gelf`) ports [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php), the GELF library behind GelfHandler; its scope is in [its README](crates/gelf/README.md).
 
+`crates/php-console` ports [php-console/php-console](https://github.com/barbushin/php-console), the library behind PHPConsoleHandler; its scope is in [its README](crates/php-console/README.md).
+
 ## Checks
 
 There is no hosted CI. Run every gate locally, from any directory:
