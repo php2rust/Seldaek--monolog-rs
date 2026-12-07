@@ -12,29 +12,29 @@ tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testFatalHandlerLogsNativeB
 tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testHandleError	pending	
 tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testHandleException	pending	
 tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testRegister	pending	
-tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testBatchFormatThrowException	pending	
-tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testDefaultFormat	pending	
-tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testFormatWithFileAndLine	pending	
-tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testFormatWithoutContext	pending	
-tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testGetters	pending	
-tests/Monolog/Formatter/ElasticsearchFormatterTest.php	ElasticsearchFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/ElasticsearchFormatterTest.php	ElasticsearchFormatterTest::testGetters	pending	
-tests/Monolog/Formatter/FlowdockFormatterTest.php	FlowdockFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/FlowdockFormatterTest.php	FlowdockFormatterTest::testFormatBatch	pending	
-tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testConstruct	pending	
-tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testFormatWithTag	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testDefaultFormatter	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContext	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContextContainingException	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithExtra	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithFileAndLine	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeCyrillicData	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeData	pending	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithUnlimitedLength	pending	
-tests/Monolog/Formatter/GoogleCloudLoggingFormatterTest.php	GoogleCloudLoggingFormatterTest::formatIntroducesLogSeverity	pending	
-tests/Monolog/Formatter/GoogleCloudLoggingFormatterTest.php	GoogleCloudLoggingFormatterTest::formatProvidesRfc3339Timestamps	pending	
+tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testBatchFormatThrowException	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testBatchFormatThrowException
+tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testDefaultFormat	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testDefaultFormat
+tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testFormatWithFileAndLine	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testFormatWithFileAndLine
+tests/Monolog/Formatter/ChromePHPFormatterTest.php	ChromePHPFormatterTest::testFormatWithoutContext	ported	crates/monolog/tests/formatter/chrome_php_formatter_test.rs::testFormatWithoutContext
+tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testFormat	n/a: needs ruflin/elastica (Elastica\Document), which has no Rust port	
+tests/Monolog/Formatter/ElasticaFormatterTest.php	ElasticaFormatterTest::testGetters	n/a: needs ruflin/elastica (Elastica\Document), which has no Rust port	
+tests/Monolog/Formatter/ElasticsearchFormatterTest.php	ElasticsearchFormatterTest::testFormat	ported	crates/monolog/tests/formatter/elasticsearch_formatter_test.rs::testFormat
+tests/Monolog/Formatter/ElasticsearchFormatterTest.php	ElasticsearchFormatterTest::testGetters	ported	crates/monolog/tests/formatter/elasticsearch_formatter_test.rs::testGetters
+tests/Monolog/Formatter/FlowdockFormatterTest.php	FlowdockFormatterTest::testFormat	ported	crates/monolog/tests/formatter/flowdock_formatter_test.rs::testFormat
+tests/Monolog/Formatter/FlowdockFormatterTest.php	FlowdockFormatterTest::testFormatBatch	ported	crates/monolog/tests/formatter/flowdock_formatter_test.rs::testFormatBatch
+tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testConstruct	ported	crates/monolog/tests/formatter/fluentd_formatter_test.rs::testConstruct
+tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testFormat	ported	crates/monolog/tests/formatter/fluentd_formatter_test.rs::testFormat
+tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testFormatWithTag	ported	crates/monolog/tests/formatter/fluentd_formatter_test.rs::testFormatWithTag
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testDefaultFormatter	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContext	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContextContainingException	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithExtra	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithFileAndLine	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeCyrillicData	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeData	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithUnlimitedLength	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GoogleCloudLoggingFormatterTest.php	GoogleCloudLoggingFormatterTest::formatIntroducesLogSeverity	ported	crates/monolog/tests/formatter/google_cloud_logging_formatter_test.rs::formatIntroducesLogSeverity
+tests/Monolog/Formatter/GoogleCloudLoggingFormatterTest.php	GoogleCloudLoggingFormatterTest::formatProvidesRfc3339Timestamps	ported	crates/monolog/tests/formatter/google_cloud_logging_formatter_test.rs::formatProvidesRfc3339Timestamps
 tests/Monolog/Formatter/JsonFormatterTest.php	JsonFormatterTest::testBasePathWithException	ported	crates/monolog/tests/formatter/json_formatter_test.rs::testBasePathWithException
 tests/Monolog/Formatter/JsonFormatterTest.php	JsonFormatterTest::testCanNormalizeIncompleteObject	pending	
 tests/Monolog/Formatter/JsonFormatterTest.php	JsonFormatterTest::testConstruct	ported	crates/monolog/tests/formatter/json_formatter_test.rs::testConstruct
@@ -76,23 +76,23 @@ tests/Monolog/Formatter/LineFormatterTest.php	LineFormatterTest::testFormatShoul
 tests/Monolog/Formatter/LineFormatterTest.php	LineFormatterTest::testIndentStackTraces	ported	crates/monolog/tests/formatter/line_formatter_test.rs::testIndentStackTraces
 tests/Monolog/Formatter/LineFormatterTest.php	LineFormatterTest::testInlineLineBreaksRespectsEscapedBackslashes	ported	crates/monolog/tests/formatter/line_formatter_test.rs::testInlineLineBreaksRespectsEscapedBackslashes
 tests/Monolog/Formatter/LineFormatterTest.php	LineFormatterTest::testMaxLevelNameLength	ported	crates/monolog/tests/formatter/line_formatter_test.rs::testMaxLevelNameLength
-tests/Monolog/Formatter/LogglyFormatterTest.php	LogglyFormatterTest::testConstruct	pending	
-tests/Monolog/Formatter/LogglyFormatterTest.php	LogglyFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/LogmaticFormatterTest.php	LogmaticFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testDefaultFormatterV1	pending	
-tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithApplicationNameV1	pending	
-tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithContextV1	pending	
-tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithExtraV1	pending	
-tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithFileAndLineV1	pending	
-tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithLatin9Data	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testBsonTypes	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testConstruct	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArray	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArrayInfiniteNesting	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthException	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthObjects	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testRecursiveFormat	pending	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testSimpleFormat	pending	
+tests/Monolog/Formatter/LogglyFormatterTest.php	LogglyFormatterTest::testConstruct	ported	crates/monolog/tests/formatter/loggly_formatter_test.rs::testConstruct
+tests/Monolog/Formatter/LogglyFormatterTest.php	LogglyFormatterTest::testFormat	ported	crates/monolog/tests/formatter/loggly_formatter_test.rs::testFormat
+tests/Monolog/Formatter/LogmaticFormatterTest.php	LogmaticFormatterTest::testFormat	ported	crates/monolog/tests/formatter/logmatic_formatter_test.rs::testFormat
+tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testDefaultFormatterV1	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testDefaultFormatterV1
+tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithApplicationNameV1	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithApplicationNameV1
+tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithContextV1	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithContextV1
+tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithExtraV1	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithExtraV1
+tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithFileAndLineV1	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithFileAndLineV1
+tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithLatin9Data	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithLatin9Data
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testBsonTypes	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testConstruct	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArray	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArrayInfiniteNesting	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthException	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthObjects	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testRecursiveFormat	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testSimpleFormat	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testBatchFormat	ported	crates/monolog/tests/formatter/normalizer_formatter_test.rs::testBatchFormat
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testCanNormalizeIncompleteObject	pending	
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testCanNormalizeReferences	pending	
@@ -128,50 +128,50 @@ tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::tes
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testNormalizeHandleLargeArraysWithExactly1000Items	ported	crates/monolog/tests/formatter/normalizer_formatter_test.rs::testNormalizeHandleLargeArraysWithExactly1000Items
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testScalarsAndNullBypassMaxNormalizeDepth	ported	crates/monolog/tests/formatter/normalizer_formatter_test.rs::testScalarsAndNullBypassMaxNormalizeDepth
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testToJsonIgnoresInvalidTypes	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testARecordIsDroppedRatherThanLeakedWhenAPatternCannotBeApplied	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testAThrowingToStringDoesNotBreakFormatting	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testCustomMask	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testCyclicGraphSecretsAreStillFound	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testFormatBatchRedactsEachRecord	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testFormatBatchWithArrayReturningFormatter	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testGetWrappedFormatter	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testHandlesObjectsWithoutUsableConstructors	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testKeyMatchingIsCaseInsensitive	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testMinSecretLengthIsConfigurable	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testNoPatternsLeavesOutputUntouched	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsNonPromotedSensitiveParameterMatchedByPropertyName	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsNonPublicSensitiveParameterLeakedByToString	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsPatternsInFinalOutput	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretAlreadyInterpolatedIntoTheMessage	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretEmbeddedInAnExceptionMessage	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretInterpolatedIntoTheMessageWhenTheWrappedFormatterHtmlEscapesIt	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretNestedInAnArrayValueAlreadyInterpolatedIntoTheMessage	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretsNeedingJsonEscaping	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveKeysInContextAndExtra	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterInheritedFromAParentClass	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterOnNestedObjectAndInsideArrays	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterValueObjects	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterValues	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterValuesWithJsonFormatter	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsStringableSecretsAtSensitiveKeys	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsStringableSensitiveParameters	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSelfReferencingContextArraysDoNotRecurseForever	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSelfReferencingFormatterOutputDoesNotRecurseForever	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSensitiveParameterSupportCanBeDisabled	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testShortSecretsAreNotSwept	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSweepsArrayReturningFormatters	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSweepsSecretsHiddenInsideNormalizedObjects	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testThrowsOnInvalidPattern	pending	
-tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testTokenPatternConstantRedactsLongTokens	pending	
-tests/Monolog/Formatter/ScalarFormatterTest.php	ScalarFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/ScalarFormatterTest.php	ScalarFormatterTest::testFormatWithErrorContext	pending	
-tests/Monolog/Formatter/ScalarFormatterTest.php	ScalarFormatterTest::testFormatWithExceptionContext	pending	
-tests/Monolog/Formatter/SyslogFormatterTest.php	SyslogFormatterTest::testFormat	pending	
-tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testBatchFormatThrowException	pending	
-tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testDefaultFormat	pending	
-tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testFormatWithFileAndLine	pending	
-tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testFormatWithoutContext	pending	
-tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testTableFormat	pending	
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testARecordIsDroppedRatherThanLeakedWhenAPatternCannotBeApplied	n/a: a LogRecord message is a Rust String and cannot hold invalid UTF-8	
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testAThrowingToStringDoesNotBreakFormatting	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testAThrowingToStringDoesNotBreakFormatting
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testCustomMask	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testCustomMask
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testCyclicGraphSecretsAreStillFound	n/a: a php_value::Value cannot hold a reference cycle (its JSON encoder relies on that)	
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testFormatBatchRedactsEachRecord	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testFormatBatchRedactsEachRecord
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testFormatBatchWithArrayReturningFormatter	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testFormatBatchWithArrayReturningFormatter
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testGetWrappedFormatter	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testGetWrappedFormatter
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testHandlesObjectsWithoutUsableConstructors	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testHandlesObjectsWithoutUsableConstructors
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testKeyMatchingIsCaseInsensitive	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testKeyMatchingIsCaseInsensitive
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testMinSecretLengthIsConfigurable	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testMinSecretLengthIsConfigurable
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testNoPatternsLeavesOutputUntouched	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testNoPatternsLeavesOutputUntouched
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsNonPromotedSensitiveParameterMatchedByPropertyName	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsNonPromotedSensitiveParameterMatchedByPropertyName
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsNonPublicSensitiveParameterLeakedByToString	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsNonPublicSensitiveParameterLeakedByToString
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsPatternsInFinalOutput	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsPatternsInFinalOutput
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretAlreadyInterpolatedIntoTheMessage	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSecretAlreadyInterpolatedIntoTheMessage
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretEmbeddedInAnExceptionMessage	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSecretEmbeddedInAnExceptionMessage
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretInterpolatedIntoTheMessageWhenTheWrappedFormatterHtmlEscapesIt	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSecretInterpolatedIntoTheMessageWhenTheWrappedFormatterHtmlEscapesIt
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretNestedInAnArrayValueAlreadyInterpolatedIntoTheMessage	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSecretNestedInAnArrayValueAlreadyInterpolatedIntoTheMessage
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSecretsNeedingJsonEscaping	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSecretsNeedingJsonEscaping
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveKeysInContextAndExtra	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSensitiveKeysInContextAndExtra
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterInheritedFromAParentClass	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSensitiveParameterInheritedFromAParentClass
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterOnNestedObjectAndInsideArrays	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSensitiveParameterOnNestedObjectAndInsideArrays
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterValueObjects	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSensitiveParameterValueObjects
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterValues	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSensitiveParameterValues
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsSensitiveParameterValuesWithJsonFormatter	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsSensitiveParameterValuesWithJsonFormatter
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsStringableSecretsAtSensitiveKeys	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsStringableSecretsAtSensitiveKeys
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testRedactsStringableSensitiveParameters	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testRedactsStringableSensitiveParameters
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSelfReferencingContextArraysDoNotRecurseForever	n/a: PHP array references; a php_value::PhpArray cannot contain itself	
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSelfReferencingFormatterOutputDoesNotRecurseForever	n/a: PHP array references; a php_value::PhpArray cannot contain itself	
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSensitiveParameterSupportCanBeDisabled	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testSensitiveParameterSupportCanBeDisabled
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testShortSecretsAreNotSwept	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testShortSecretsAreNotSwept
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSweepsArrayReturningFormatters	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testSweepsArrayReturningFormatters
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testSweepsSecretsHiddenInsideNormalizedObjects	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testSweepsSecretsHiddenInsideNormalizedObjects
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testThrowsOnInvalidPattern	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testThrowsOnInvalidPattern
+tests/Monolog/Formatter/RedactingFormatterTest.php	RedactingFormatterTest::testTokenPatternConstantRedactsLongTokens	ported	crates/monolog/tests/formatter/redacting_formatter_test.rs::testTokenPatternConstantRedactsLongTokens
+tests/Monolog/Formatter/ScalarFormatterTest.php	ScalarFormatterTest::testFormat	ported	crates/monolog/tests/formatter/scalar_formatter_test.rs::testFormat
+tests/Monolog/Formatter/ScalarFormatterTest.php	ScalarFormatterTest::testFormatWithErrorContext	ported	crates/monolog/tests/formatter/scalar_formatter_test.rs::testFormatWithErrorContext
+tests/Monolog/Formatter/ScalarFormatterTest.php	ScalarFormatterTest::testFormatWithExceptionContext	ported	crates/monolog/tests/formatter/scalar_formatter_test.rs::testFormatWithExceptionContext
+tests/Monolog/Formatter/SyslogFormatterTest.php	SyslogFormatterTest::testFormat	ported	crates/monolog/tests/formatter/syslog_formatter_test.rs::testFormat
+tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testBatchFormatThrowException	ported	crates/monolog/tests/formatter/wildfire_formatter_test.rs::testBatchFormatThrowException
+tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testDefaultFormat	ported	crates/monolog/tests/formatter/wildfire_formatter_test.rs::testDefaultFormat
+tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testFormatWithFileAndLine	ported	crates/monolog/tests/formatter/wildfire_formatter_test.rs::testFormatWithFileAndLine
+tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testFormatWithoutContext	ported	crates/monolog/tests/formatter/wildfire_formatter_test.rs::testFormatWithoutContext
+tests/Monolog/Formatter/WildfireFormatterTest.php	WildfireFormatterTest::testTableFormat	ported	crates/monolog/tests/formatter/wildfire_formatter_test.rs::testTableFormat
 tests/Monolog/Handler/AbstractHandlerTest.php	AbstractHandlerTest::testConstructAndGetSet	ported	crates/monolog/tests/handler/abstract_handler_test.rs::testConstructAndGetSet
 tests/Monolog/Handler/AbstractHandlerTest.php	AbstractHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/abstract_handler_test.rs::testHandleBatch
 tests/Monolog/Handler/AbstractHandlerTest.php	AbstractHandlerTest::testHandlesPsrStyleLevels	ported	crates/monolog/tests/handler/abstract_handler_test.rs::testHandlesPsrStyleLevels
@@ -621,8 +621,8 @@ tests/Monolog/UtilsTest.php	UtilsTest::testCanonicalizePath	ported	crates/monolo
 tests/Monolog/UtilsTest.php	UtilsTest::testDetectAndCleanUtf8	ported	crates/monolog/tests/utils_test.rs::testDetectAndCleanUtf8
 tests/Monolog/UtilsTest.php	UtilsTest::testExpandIniShorthandBytes	ported	crates/monolog/tests/utils_test.rs::testExpandIniShorthandBytes
 tests/Monolog/UtilsTest.php	UtilsTest::testGetClass	ported	crates/monolog/tests/utils_test.rs::testGetClass
-tests/Monolog/UtilsTest.php	UtilsTest::testGetSensitiveParameterNames	pending	
+tests/Monolog/UtilsTest.php	UtilsTest::testGetSensitiveParameterNames	ported	crates/monolog/tests/utils_test.rs::testGetSensitiveParameterNames
 tests/Monolog/UtilsTest.php	UtilsTest::testHandleJsonErrorFailure	ported	crates/monolog/tests/utils_test.rs::testHandleJsonErrorFailure
-tests/Monolog/UtilsTest.php	UtilsTest::testUnwrapFormatterResolvesNestedWrappers	pending	
-tests/Monolog/UtilsTest.php	UtilsTest::testUnwrapFormatterReturnsPlainFormattersAsIs	pending	
-tests/Monolog/UtilsTest.php	UtilsTest::testUnwrapFormatterTerminatesOnASelfWrappingFormatter	pending	
+tests/Monolog/UtilsTest.php	UtilsTest::testUnwrapFormatterResolvesNestedWrappers	ported	crates/monolog/tests/utils_test.rs::testUnwrapFormatterResolvesNestedWrappers
+tests/Monolog/UtilsTest.php	UtilsTest::testUnwrapFormatterReturnsPlainFormattersAsIs	ported	crates/monolog/tests/utils_test.rs::testUnwrapFormatterReturnsPlainFormattersAsIs
+tests/Monolog/UtilsTest.php	UtilsTest::testUnwrapFormatterTerminatesOnASelfWrappingFormatter	ported	crates/monolog/tests/utils_test.rs::testUnwrapFormatterTerminatesOnASelfWrappingFormatter

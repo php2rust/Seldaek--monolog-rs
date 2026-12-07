@@ -3,27 +3,27 @@ src/Monolog/Attribute/AsMonologProcessor.php	AsMonologProcessor	13	pending
 src/Monolog/Attribute/WithMonologChannel.php	WithMonologChannel	10	pending	
 src/Monolog/DateTimeImmutable.php	DateTimeImmutable	8	pending	
 src/Monolog/ErrorHandler.php	ErrorHandler	209	pending	
-src/Monolog/Formatter/ChromePHPFormatter.php	ChromePHPFormatter	52	pending	
+src/Monolog/Formatter/ChromePHPFormatter.php	ChromePHPFormatter	52	ported	crates/monolog/src/formatter/chrome_php_formatter.rs
 src/Monolog/Formatter/ElasticaFormatter.php	ElasticaFormatter	35	pending	
-src/Monolog/Formatter/ElasticsearchFormatter.php	ElasticsearchFormatter	34	pending	
-src/Monolog/Formatter/FlowdockFormatter.php	FlowdockFormatter	64	pending	
-src/Monolog/Formatter/FluentdFormatter.php	FluentdFormatter	41	pending	
+src/Monolog/Formatter/ElasticsearchFormatter.php	ElasticsearchFormatter	34	ported	crates/monolog/src/formatter/elasticsearch_formatter.rs
+src/Monolog/Formatter/FlowdockFormatter.php	FlowdockFormatter	64	ported	crates/monolog/src/formatter/flowdock_formatter.rs
+src/Monolog/Formatter/FluentdFormatter.php	FluentdFormatter	41	ported	crates/monolog/src/formatter/fluentd_formatter.rs
 src/Monolog/Formatter/FormatterInterface.php	FormatterInterface	8	ported	crates/monolog/src/formatter/mod.rs
 src/Monolog/Formatter/GelfMessageFormatter.php	GelfMessageFormatter	90	pending	
-src/Monolog/Formatter/GoogleCloudLoggingFormatter.php	GoogleCloudLoggingFormatter	15	pending	
-src/Monolog/Formatter/HtmlFormatter.php	HtmlFormatter	79	pending	
-src/Monolog/Formatter/JsonFormatter.php	JsonFormatter	131	ported	crates/monolog/src/formatter/json_formatter.rs
+src/Monolog/Formatter/GoogleCloudLoggingFormatter.php	GoogleCloudLoggingFormatter	15	ported	crates/monolog/src/formatter/google_cloud_logging_formatter.rs
+src/Monolog/Formatter/HtmlFormatter.php	HtmlFormatter	79	ported	crates/monolog/src/formatter/html_formatter.rs
+src/Monolog/Formatter/JsonFormatter.php	JsonFormatter	131	ported	crates/monolog/src/formatter/json_formatter.rs crates/monolog/src/formatter/json_subclass.rs
 src/Monolog/Formatter/LineFormatter.php	LineFormatter	205	ported	crates/monolog/src/formatter/line_formatter.rs
-src/Monolog/Formatter/LogglyFormatter.php	LogglyFormatter	17	pending	
-src/Monolog/Formatter/LogmaticFormatter.php	LogmaticFormatter	31	pending	
-src/Monolog/Formatter/LogstashFormatter.php	LogstashFormatter	50	pending	
+src/Monolog/Formatter/LogglyFormatter.php	LogglyFormatter	17	ported	crates/monolog/src/formatter/loggly_formatter.rs
+src/Monolog/Formatter/LogmaticFormatter.php	LogmaticFormatter	31	ported	crates/monolog/src/formatter/logmatic_formatter.rs
+src/Monolog/Formatter/LogstashFormatter.php	LogstashFormatter	50	ported	crates/monolog/src/formatter/logstash_formatter.rs
 src/Monolog/Formatter/MongoDBFormatter.php	MongoDBFormatter	72	pending	
 src/Monolog/Formatter/NormalizerFormatter.php	NormalizerFormatter	229	ported	crates/monolog/src/formatter/normalizer_formatter.rs
-src/Monolog/Formatter/RedactingFormatter.php	RedactingFormatter	196	pending	
-src/Monolog/Formatter/ScalarFormatter.php	ScalarFormatter	22	pending	
-src/Monolog/Formatter/SyslogFormatter.php	SyslogFormatter	37	pending	
-src/Monolog/Formatter/WildfireFormatter.php	WildfireFormatter	83	pending	
-src/Monolog/Formatter/WrappingFormatterInterface.php	WrappingFormatterInterface	6	pending	
+src/Monolog/Formatter/RedactingFormatter.php	RedactingFormatter	196	ported	crates/monolog/src/formatter/redacting_formatter.rs
+src/Monolog/Formatter/ScalarFormatter.php	ScalarFormatter	22	ported	crates/monolog/src/formatter/scalar_formatter.rs
+src/Monolog/Formatter/SyslogFormatter.php	SyslogFormatter	37	ported	crates/monolog/src/formatter/syslog_formatter.rs
+src/Monolog/Formatter/WildfireFormatter.php	WildfireFormatter	83	ported	crates/monolog/src/formatter/wildfire_formatter.rs
+src/Monolog/Formatter/WrappingFormatterInterface.php	WrappingFormatterInterface	6	ported	crates/monolog/src/formatter/mod.rs
 src/Monolog/Handler/AbstractHandler.php	AbstractHandler	42	ported	crates/monolog/src/handler/abstract_handler.rs
 src/Monolog/Handler/AbstractProcessingHandler.php	AbstractProcessingHandler	26	ported	crates/monolog/src/handler/abstract_processing_handler.rs
 src/Monolog/Handler/AbstractSyslogHandler.php	AbstractSyslogHandler	59	pending	
