@@ -3,12 +3,19 @@
 #
 #   scripts/record.sh TARGET
 #
-# Each target runs oracle/recorders/<target>.php and writes its JSON under
-# the crate's tests/data/. There are no recorders yet: add one with the
-# first port that needs vectors.
+# Each target runs oracle/recorders/<target>.php in the oracle image and
+# writes its JSON to crates/monolog/tests/data/<target>.json. Set
+# PHP_BIN to run another PHP instead (say which version in the commit).
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
-[[ -d upstream ]] || { echo "Fetch upstream first (scripts/fetch-upstream.sh)" >&2; exit 1; }
-echo "no recorders yet" >&2
-exit 2
+target=${1:?usage: scripts/record.sh TARGET}
+recorder=oracle/recorders/$target.php
+[[ -f $recorder ]] || { echo "no recorder $recorder" >&2; exit 2; }
+out=crates/monolog/tests/data/$target.json
+if [[ -n ${PHP_BIN:-} ]]; then
+  "$PHP_BIN" "$recorder" > "$out"
+else
+  docker compose -f oracle/compose.yaml run --rm -T php "$recorder" > "$out"
+fi
+echo "wrote $out"

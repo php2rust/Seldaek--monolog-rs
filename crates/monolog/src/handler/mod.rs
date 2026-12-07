@@ -32,6 +32,7 @@ mod psr_handler;
 mod pushover_handler;
 mod rotating_file_handler;
 mod sampling_handler;
+pub mod slack;
 pub mod socket;
 pub(crate) mod socket_handler;
 mod stream_handler;
