@@ -5,8 +5,8 @@ symfony/demo. MIT; Monolog source and tests copyright Jordi Boggiano.
 Unofficial, not affiliated with or endorsed by the Monolog project or PHP.
 
 First the core: the logger, records, levels, the three base formatters and
-the most common handlers, then the processors. The other handlers and
-formatters, IntrospectionProcessor (it reads PHP's call stack) and the
+the most common handlers, then the processors and the handlers that wrap
+other handlers. The other handlers and formatters, IntrospectionProcessor (it reads PHP's call stack) and the
 ErrorHandler are not ported yet. Each PHP file ported adds a row here;
 nothing outside this table is claimed.
 
@@ -32,7 +32,16 @@ behind a lock. A formatter is configured before it is shared.
 | TagProcessor, UidProcessor (random ids from the system source, reset), WebProcessor (server variables from an array, or the process environment as PHP's CLI `$_SERVER`; default, listed and mapped fields) | `Processor/TagProcessor.php`, `Processor/UidProcessor.php`, `Processor/WebProcessor.php` | TagProcessorTest (2 of 2), UidProcessorTest (2 of 2), WebProcessorTest (7 of 8, 1 `n/a`) |
 | GitProcessor and MercurialProcessor (branch and commit or revision, read once per process), HostnameProcessor, ProcessIdProcessor, LoadAverageProcessor (none on Windows, as in PHP) | `Processor/GitProcessor.php`, `Processor/MercurialProcessor.php`, `Processor/HostnameProcessor.php`, `Processor/ProcessIdProcessor.php`, `Processor/LoadAverageProcessor.php` | GitProcessorTest (2 of 2), HostnameProcessorTest (1 of 1), ProcessIdProcessorTest (1 of 1), LoadAverageProcessorTest (2 of 2); MercurialProcessorTest (0 of 1: it changes the working directory, which Rust tests share) |
 | Memory processors. PHP reports its own allocator's memory; these report the physical memory of the process, and the peak is the largest value read so far | `Processor/MemoryProcessor.php`, `Processor/MemoryUsageProcessor.php`, `Processor/MemoryPeakUsageProcessor.php` | MemoryUsageProcessorTest (2 of 2), MemoryPeakUsageProcessorTest (2 of 2) |
+| Group handlers: every handler gets each record (GroupHandler), errors ignored (WhatFailureGroupHandler), or the next handler is tried until one succeeds (FallbackGroupHandler); processors, batches, close, reset, formatter for all | `Handler/GroupHandler.php`, `Handler/WhatFailureGroupHandler.php`, `Handler/FallbackGroupHandler.php` | GroupHandlerTest (7 of 8, 1 `n/a`), WhatFailureGroupHandlerTest (8 of 9, 1 `n/a`), FallbackGroupHandlerTest (9 of 9) |
+| HandlerWrapper. PHP throws `LogicException` for a processor or formatter call when the nested handler takes none; here the wrapper takes processors or a formatter only when its nested handler does | `Handler/HandlerWrapper.php` | HandlerWrapperTest (3 of 3) |
+| BufferHandler: buffer with a limit (drop the oldest, or flush), level, processors, flush and close, a new nested handler. PHP flushes at the end of the request; here when the handler is dropped | `Handler/BufferHandler.php` | BufferHandlerTest (8 of 8) |
+| DeduplicationHandler: the store file of `timestamp:LEVEL:message` lines, duplicates within the time, cleanup of old entries | `Handler/DeduplicationHandler.php` | DeduplicationHandlerTest (5 of 5) |
+| FilterHandler (level range or list), FingersCrossedHandler (activation by level, by channel or by a strategy; buffer size, stop buffering, passthru level), SamplingHandler (one record in `factor`, from the system's random source), OverflowHandler (thresholds by level). A nested handler can be made on first use by a closure | `Handler/FilterHandler.php`, `Handler/FingersCrossedHandler.php`, `Handler/FingersCrossed/*.php`, `Handler/SamplingHandler.php`, `Handler/OverflowHandler.php` | FilterHandlerTest (8 of 9, 1 `n/a`), FingersCrossedHandlerTest (15 of 16, 1 `n/a`), SamplingHandlerTest (1 of 1), OverflowHandlerTest (4 of 4) |
 
 `n/a` tests check PHP-only behavior: `serialize()`, Fibers, and type errors
-that Rust rejects at compile time. The per-test status is in
+that Rust rejects at compile time.
+
+A handler's `setFormatter()` and `getFormatter()` return a `Result`: a
+wrapper fails with PHP's `UnexpectedValueException` when its nested handler
+takes no formatter. The per-test status is in
 `parity/monolog/monolog.tsv`.
