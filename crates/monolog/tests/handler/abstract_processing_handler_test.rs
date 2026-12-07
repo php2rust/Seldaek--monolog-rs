@@ -67,7 +67,7 @@ impl FormattableHandlerInterface for Handler {
     }
 
     fn get_formatter(&self) -> Result<SharedFormatter, Thrown> {
-        Ok(AbstractProcessingHandler::get_formatter(self))
+        AbstractProcessingHandler::get_formatter(self)
     }
 }
 

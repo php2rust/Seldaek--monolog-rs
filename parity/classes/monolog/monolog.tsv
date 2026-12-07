@@ -47,8 +47,8 @@ src/Monolog/Handler/FingersCrossed/ChannelLevelActivationStrategy.php	ChannelLev
 src/Monolog/Handler/FingersCrossed/ErrorLevelActivationStrategy.php	ErrorLevelActivationStrategy	18	ported	crates/monolog/src/handler/fingers_crossed/error_level_activation_strategy.rs
 src/Monolog/Handler/FingersCrossedHandler.php	FingersCrossedHandler	130	ported	crates/monolog/src/handler/fingers_crossed_handler.rs
 src/Monolog/Handler/FirePHPHandler.php	FirePHPHandler	73	pending	
-src/Monolog/Handler/FleepHookHandler.php	FleepHookHandler	68	pending	
-src/Monolog/Handler/FlowdockHandler.php	FlowdockHandler	70	pending	
+src/Monolog/Handler/FleepHookHandler.php	FleepHookHandler	68	ported	crates/monolog/src/handler/fleep_hook_handler.rs
+src/Monolog/Handler/FlowdockHandler.php	FlowdockHandler	70	ported	crates/monolog/src/handler/flowdock_handler.rs
 src/Monolog/Handler/FormattableHandlerInterface.php	FormattableHandlerInterface	8	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/FormattableHandlerTrait.php	FormattableHandlerTrait	24	ported	crates/monolog/src/handler/abstract_handler.rs
 src/Monolog/Handler/FrankenPhpHandler.php	FrankenPhpHandler	44	pending	
@@ -58,11 +58,11 @@ src/Monolog/Handler/Handler.php	Handler	26	ported	crates/monolog/src/handler/mod
 src/Monolog/Handler/HandlerInterface.php	HandlerInterface	10	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/HandlerWrapper.php	HandlerWrapper	65	ported	crates/monolog/src/handler/handler_wrapper.rs
 src/Monolog/Handler/IFTTTHandler.php	IFTTTHandler	37	pending	
-src/Monolog/Handler/InsightOpsHandler.php	InsightOpsHandler	42	pending	
-src/Monolog/Handler/LogEntriesHandler.php	LogEntriesHandler	40	pending	
+src/Monolog/Handler/InsightOpsHandler.php	InsightOpsHandler	42	ported	crates/monolog/src/handler/insight_ops_handler.rs
+src/Monolog/Handler/LogEntriesHandler.php	LogEntriesHandler	40	ported	crates/monolog/src/handler/log_entries_handler.rs
 src/Monolog/Handler/LogMonsterHandler.php	LogMonsterHandler	97	pending	
 src/Monolog/Handler/LogglyHandler.php	LogglyHandler	86	pending	
-src/Monolog/Handler/LogmaticHandler.php	LogmaticHandler	59	pending	
+src/Monolog/Handler/LogmaticHandler.php	LogmaticHandler	59	ported	crates/monolog/src/handler/logmatic_handler.rs
 src/Monolog/Handler/MailHandler.php	MailHandler	45	pending	
 src/Monolog/Handler/MandrillHandler.php	MandrillHandler	46	pending	
 src/Monolog/Handler/MissingExtensionException.php	MissingExtensionException	5	pending	
@@ -77,17 +77,17 @@ src/Monolog/Handler/ProcessHandler.php	ProcessHandler	91	ported	crates/monolog/s
 src/Monolog/Handler/ProcessableHandlerInterface.php	ProcessableHandlerInterface	9	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/ProcessableHandlerTrait.php	ProcessableHandlerTrait	36	ported	crates/monolog/src/handler/abstract_handler.rs
 src/Monolog/Handler/PsrHandler.php	PsrHandler	44	ported	crates/monolog/src/handler/psr_handler.rs
-src/Monolog/Handler/PushoverHandler.php	PushoverHandler	141	pending	
+src/Monolog/Handler/PushoverHandler.php	PushoverHandler	141	ported	crates/monolog/src/handler/pushover_handler.rs
 src/Monolog/Handler/RedisHandler.php	RedisHandler	50	pending	
 src/Monolog/Handler/RedisPubSubHandler.php	RedisPubSubHandler	27	pending	
 src/Monolog/Handler/RollbarHandler.php	RollbarHandler	69	pending	
 src/Monolog/Handler/RotatingFileHandler.php	RotatingFileHandler	228	ported	crates/monolog/src/handler/rotating_file_handler.rs
 src/Monolog/Handler/SamplingHandler.php	SamplingHandler	59	ported	crates/monolog/src/handler/sampling_handler.rs
 src/Monolog/Handler/SendGridHandler.php	SendGridHandler	57	pending	
-src/Monolog/Handler/Slack/SlackRecord.php	SlackRecord	213	pending	
-src/Monolog/Handler/SlackHandler.php	SlackHandler	149	pending	
+src/Monolog/Handler/Slack/SlackRecord.php	SlackRecord	213	ported	crates/monolog/src/handler/slack/slack_record.rs
+src/Monolog/Handler/SlackHandler.php	SlackHandler	149	ported	crates/monolog/src/handler/slack_handler.rs
 src/Monolog/Handler/SlackWebhookHandler.php	SlackWebhookHandler	74	pending	
-src/Monolog/Handler/SocketHandler.php	SocketHandler	255	pending	
+src/Monolog/Handler/SocketHandler.php	SocketHandler	255	ported	crates/monolog/src/handler/socket_handler.rs
 src/Monolog/Handler/SqsHandler.php	SqsHandler	33	pending	
 src/Monolog/Handler/StreamHandler.php	StreamHandler	202	ported	crates/monolog/src/handler/stream_handler.rs
 src/Monolog/Handler/SymfonyMailerHandler.php	SymfonyMailerHandler	61	pending	

@@ -2,6 +2,8 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/FlowdockFormatter.php
 
+use std::any::Any;
+
 use php_value::{PhpArray, Thrown, Value, ops};
 
 use super::FormatterInterface;
@@ -68,6 +70,10 @@ impl FlowdockFormatter {
 }
 
 impl FormatterInterface for FlowdockFormatter {
+    fn as_any(&self) -> Option<&dyn Any> {
+        Some(self)
+    }
+
     fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
         self.format_message(record).map(Value::Array)
     }

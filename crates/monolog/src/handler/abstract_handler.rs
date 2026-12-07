@@ -139,10 +139,17 @@ impl AbstractHandler {
 
     /// `getFormatter()`: the formatter; the first call without one sets
     /// `default()`.
-    pub fn get_formatter(&self, default: impl FnOnce() -> SharedFormatter) -> SharedFormatter {
-        lock(&self.state)
-            .formatter
-            .get_or_insert_with(default)
-            .clone()
+    pub fn get_formatter(
+        &self,
+        default: impl FnOnce() -> Result<SharedFormatter, Thrown>,
+    ) -> Result<SharedFormatter, Thrown> {
+        let mut state = lock(&self.state);
+        if let Some(formatter) = &state.formatter {
+            return Ok(formatter.clone());
+        }
+        let formatter = default()?;
+        state.formatter = Some(formatter.clone());
+        drop(state);
+        Ok(formatter)
     }
 }

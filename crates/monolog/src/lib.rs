@@ -20,6 +20,7 @@
 #![forbid(unsafe_code)]
 
 pub mod attribute;
+mod filter_url;
 pub mod formatter;
 pub mod handler;
 mod json_serializable_date_time_immutable;
