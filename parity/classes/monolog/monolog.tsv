@@ -51,7 +51,7 @@ src/Monolog/Handler/FleepHookHandler.php	FleepHookHandler	68	ported	crates/monol
 src/Monolog/Handler/FlowdockHandler.php	FlowdockHandler	70	ported	crates/monolog/src/handler/flowdock_handler.rs
 src/Monolog/Handler/FormattableHandlerInterface.php	FormattableHandlerInterface	8	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/FormattableHandlerTrait.php	FormattableHandlerTrait	24	ported	crates/monolog/src/handler/abstract_handler.rs
-src/Monolog/Handler/FrankenPhpHandler.php	FrankenPhpHandler	44	pending	
+src/Monolog/Handler/FrankenPhpHandler.php	FrankenPhpHandler	44	ported	crates/monolog/src/handler/frankenphp_handler.rs
 src/Monolog/Handler/GelfHandler.php	GelfHandler	24	ported	crates/monolog/src/handler/gelf_handler.rs
 src/Monolog/Handler/GroupHandler.php	GroupHandler	78	ported	crates/monolog/src/handler/group_handler.rs
 src/Monolog/Handler/Handler.php	Handler	26	ported	crates/monolog/src/handler/mod.rs
@@ -68,7 +68,7 @@ src/Monolog/Handler/MandrillHandler.php	MandrillHandler	46	pending
 src/Monolog/Handler/MissingExtensionException.php	MissingExtensionException	5	pending	
 src/Monolog/Handler/MongoDBHandler.php	MongoDBHandler	41	ported	crates/monolog/src/handler/mongodb_handler.rs
 src/Monolog/Handler/NativeMailerHandler.php	NativeMailerHandler	83	ported	crates/monolog/src/handler/native_mailer_handler.rs
-src/Monolog/Handler/NewRelicHandler.php	NewRelicHandler	98	pending	
+src/Monolog/Handler/NewRelicHandler.php	NewRelicHandler	98	ported	crates/monolog/src/handler/new_relic_handler.rs
 src/Monolog/Handler/NoopHandler.php	NoopHandler	14	ported	crates/monolog/src/handler/noop_handler.rs
 src/Monolog/Handler/NullHandler.php	NullHandler	22	ported	crates/monolog/src/handler/null_handler.rs
 src/Monolog/Handler/OverflowHandler.php	OverflowHandler	62	ported	crates/monolog/src/handler/overflow_handler.rs
@@ -98,7 +98,7 @@ src/Monolog/Handler/TelegramBotHandler.php	TelegramBotHandler	252	ported	crates/
 src/Monolog/Handler/TestHandler.php	TestHandler	97	ported	crates/monolog/src/handler/test_handler.rs
 src/Monolog/Handler/WebRequestRecognizerTrait.php	WebRequestRecognizerTrait	9	ported	crates/monolog/src/handler/web_request.rs
 src/Monolog/Handler/WhatFailureGroupHandler.php	WhatFailureGroupHandler	45	ported	crates/monolog/src/handler/group_handler.rs
-src/Monolog/Handler/ZendMonitorHandler.php	ZendMonitorHandler	48	pending	
+src/Monolog/Handler/ZendMonitorHandler.php	ZendMonitorHandler	48	ported	crates/monolog/src/handler/zend_monitor_handler.rs
 src/Monolog/JsonSerializableDateTimeImmutable.php	JsonSerializableDateTimeImmutable	23	ported	crates/monolog/src/json_serializable_date_time_immutable.rs
 src/Monolog/Level.php	Level	102	ported	crates/monolog/src/level.rs
 src/Monolog/LogRecord.php	LogRecord	81	ported	crates/monolog/src/log_record.rs

@@ -29,6 +29,7 @@ mod fingers_crossed_handler;
 mod fire_php_handler;
 mod fleep_hook_handler;
 mod flowdock_handler;
+mod frankenphp_handler;
 mod gelf_handler;
 mod group_handler;
 mod handler_wrapper;
@@ -39,6 +40,7 @@ pub mod mail_handler;
 mod mongodb_handler;
 mod native_mailer_handler;
 mod nested;
+mod new_relic_handler;
 mod noop_handler;
 mod null_handler;
 mod overflow_handler;
@@ -64,6 +66,7 @@ mod syslog_udp_handler;
 mod telegram_bot_handler;
 mod test_handler;
 pub mod web_request;
+mod zend_monitor_handler;
 
 use std::any;
 
@@ -95,6 +98,10 @@ pub use self::fingers_crossed_handler::{
 pub use self::fire_php_handler::FirePHPHandler;
 pub use self::fleep_hook_handler::FleepHookHandler;
 pub use self::flowdock_handler::FlowdockHandler;
+pub use self::frankenphp_handler::{
+    FRANKENPHP_LOG_LEVEL_DEBUG, FRANKENPHP_LOG_LEVEL_ERROR, FRANKENPHP_LOG_LEVEL_INFO,
+    FRANKENPHP_LOG_LEVEL_WARN, FrankenPhpHandler, FrankenPhpLog,
+};
 pub use self::gelf_handler::GelfHandler;
 pub use self::group_handler::{FallbackGroupHandler, GroupHandler, WhatFailureGroupHandler};
 pub use self::handler_wrapper::HandlerWrapper;
@@ -104,6 +111,7 @@ pub use self::logmatic_handler::LogmaticHandler;
 pub use self::mongodb_handler::{MongoDBClient, MongoDBCollection, MongoDBHandler};
 pub use self::native_mailer_handler::{MailFunction, NativeMailerHandler};
 pub use self::nested::{HandlerFactory, Nested};
+pub use self::new_relic_handler::{NewRelicAgent, NewRelicHandler, NewRelicOptions};
 pub use self::noop_handler::NoopHandler;
 pub use self::null_handler::NullHandler;
 pub use self::overflow_handler::OverflowHandler;
@@ -130,6 +138,7 @@ pub use self::syslog_handler::SyslogHandler;
 pub use self::syslog_udp_handler::{SharedSyslogSocket, SyslogUdpHandler, SyslogUdpOptions};
 pub use self::telegram_bot_handler::{TelegramBotHandler, TelegramBotOptions};
 pub use self::test_handler::{RecordAssertions, TestHandler};
+pub use self::zend_monitor_handler::{ZendMonitor, ZendMonitorHandler, ZendMonitorSeverity};
 use crate::{LogRecord, SharedFormatter, SharedProcessor};
 
 /// A handler (`HandlerInterface`), with the defaults of the abstract

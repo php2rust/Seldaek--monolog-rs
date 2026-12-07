@@ -82,6 +82,7 @@ crates/monolog/src/handler/fingers_crossed_handler.rs	monolog/monolog	src/Monolo
 crates/monolog/src/handler/fire_php_handler.rs	monolog/monolog	src/Monolog/Handler/FirePHPHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/fleep_hook_handler.rs	monolog/monolog	src/Monolog/Handler/FleepHookHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/flowdock_handler.rs	monolog/monolog	src/Monolog/Handler/FlowdockHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/frankenphp_handler.rs	monolog/monolog	src/Monolog/Handler/FrankenPhpHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/gelf_handler.rs	monolog/monolog	src/Monolog/Handler/GelfHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/group_handler.rs	monolog/monolog	src/Monolog/Handler/GroupHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/group_handler.rs	monolog/monolog	src/Monolog/Handler/WhatFailureGroupHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -97,6 +98,7 @@ crates/monolog/src/handler/mod.rs	monolog/monolog	src/Monolog/Handler/Processabl
 crates/monolog/src/handler/mod.rs	monolog/monolog	src/Monolog/Handler/FormattableHandlerInterface.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/mongodb_handler.rs	monolog/monolog	src/Monolog/Handler/MongoDBHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/native_mailer_handler.rs	monolog/monolog	src/Monolog/Handler/NativeMailerHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/new_relic_handler.rs	monolog/monolog	src/Monolog/Handler/NewRelicHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/noop_handler.rs	monolog/monolog	src/Monolog/Handler/NoopHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/null_handler.rs	monolog/monolog	src/Monolog/Handler/NullHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/overflow_handler.rs	monolog/monolog	src/Monolog/Handler/OverflowHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -120,6 +122,7 @@ crates/monolog/src/handler/syslog_udp_handler.rs	monolog/monolog	src/Monolog/Han
 crates/monolog/src/handler/telegram_bot_handler.rs	monolog/monolog	src/Monolog/Handler/TelegramBotHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/test_handler.rs	monolog/monolog	src/Monolog/Handler/TestHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/web_request.rs	monolog/monolog	src/Monolog/Handler/WebRequestRecognizerTrait.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/zend_monitor_handler.rs	monolog/monolog	src/Monolog/Handler/ZendMonitorHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/json_serializable_date_time_immutable.rs	monolog/monolog	src/Monolog/JsonSerializableDateTimeImmutable.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/level.rs	monolog/monolog	src/Monolog/Level.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/log_record.rs	monolog/monolog	src/Monolog/LogRecord.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -181,6 +184,7 @@ crates/monolog/tests/handler/fingers_crossed_handler_test.rs	monolog/monolog	tes
 crates/monolog/tests/handler/fire_php_handler_test.rs	monolog/monolog	tests/Monolog/Handler/FirePHPHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/fleep_hook_handler_test.rs	monolog/monolog	tests/Monolog/Handler/FleepHookHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/flowdock_handler_test.rs	monolog/monolog	tests/Monolog/Handler/FlowdockHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/frankenphp_handler_test.rs	monolog/monolog	tests/Monolog/Handler/FrankenPhpHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/gelf_handler_test.rs	monolog/monolog	tests/Monolog/Handler/GelfHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/group_handler_test.rs	monolog/monolog	tests/Monolog/Handler/GroupHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/handler_wrapper_test.rs	monolog/monolog	tests/Monolog/Handler/HandlerWrapperTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -190,6 +194,7 @@ crates/monolog/tests/handler/logmatic_handler_test.rs	monolog/monolog	tests/Mono
 crates/monolog/tests/handler/mail_handler_test.rs	monolog/monolog	tests/Monolog/Handler/MailHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/mongodb_handler_test.rs	monolog/monolog	tests/Monolog/Handler/MongoDBHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/native_mailer_handler_test.rs	monolog/monolog	tests/Monolog/Handler/NativeMailerHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/new_relic_handler_test.rs	monolog/monolog	tests/Monolog/Handler/NewRelicHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/noop_handler_test.rs	monolog/monolog	tests/Monolog/Handler/NoopHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/null_handler_test.rs	monolog/monolog	tests/Monolog/Handler/NullHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/overflow_handler_test.rs	monolog/monolog	tests/Monolog/Handler/OverflowHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -213,6 +218,7 @@ crates/monolog/tests/handler/telegram_bot_handler_test.rs	monolog/monolog	tests/
 crates/monolog/tests/handler/test_handler_test.rs	monolog/monolog	tests/Monolog/Handler/TestHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/udp_socket_test.rs	monolog/monolog	tests/Monolog/Handler/UdpSocketTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/what_failure_group_handler_test.rs	monolog/monolog	tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/zend_monitor_handler_test.rs	monolog/monolog	tests/Monolog/Handler/ZendMonitorHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/logger_test.rs	monolog/monolog	tests/Monolog/LoggerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/closure_context_processor_test.rs	monolog/monolog	tests/Monolog/Processor/ClosureContextProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/git_processor_test.rs	monolog/monolog	tests/Monolog/Processor/GitProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
