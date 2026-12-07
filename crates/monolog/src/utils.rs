@@ -8,6 +8,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Utils.php
 
+use std::cmp::Reverse;
 use std::{env, str};
 
 use php_value::json::{
@@ -15,7 +16,7 @@ use php_value::json::{
     JSON_PRESERVE_ZERO_FRACTION, JSON_THROW_ON_ERROR, JSON_UNESCAPED_SLASHES,
     JSON_UNESCAPED_UNICODE, JsonError,
 };
-use php_value::{PhpArray, PhpString, Thrown, Value, numeric};
+use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value, numeric};
 
 use crate::LogRecord;
 
@@ -39,6 +40,61 @@ pub fn get_class_name(class: &str) -> &str {
     class
         .find("@anonymous\0")
         .map_or(class, |position| &class[..position + 10])
+}
+
+/// `Utils::getClass($object)`: the object's class, without the
+/// declaration site of an anonymous class.
+pub fn get_class(object: &dyn PhpObject) -> &str {
+    get_class_name(object.class())
+}
+
+/// `array_merge($a, $b)`: the elements of both arrays, in order;
+/// integer keys are numbered again from 0, and a string key of `b`
+/// replaces the same key of `a`.
+pub fn array_merge(a: &PhpArray, b: &PhpArray) -> PhpArray {
+    let mut merged = PhpArray::new();
+    let mut next = 0;
+    for (key, value) in a.iter().chain(b.iter()) {
+        match key {
+            Key::Int(_) => {
+                merged.insert(next, value.clone());
+                next += 1;
+            }
+            Key::Str(_) => merged.insert(key.clone(), value.clone()),
+        }
+    }
+    merged
+}
+
+/// `strtr($string, $replacements)`: at each position the longest key
+/// that matches is replaced, and replaced text is not searched again.
+/// Empty keys are ignored.
+pub fn strtr(string: &[u8], replacements: &[(Vec<u8>, Vec<u8>)]) -> Vec<u8> {
+    let mut pairs: Vec<&(Vec<u8>, Vec<u8>)> = replacements
+        .iter()
+        .filter(|(key, _)| !key.is_empty())
+        .collect();
+    if pairs.is_empty() {
+        return string.to_vec();
+    }
+    pairs.sort_by_key(|pair| Reverse(pair.0.len()));
+    let mut result = Vec::with_capacity(string.len());
+    let mut position = 0;
+    while position < string.len() {
+        let rest = &string[position..];
+        if let Some((key, value)) = pairs
+            .iter()
+            .map(|pair| (&pair.0, &pair.1))
+            .find(|(key, _)| rest.starts_with(key))
+        {
+            result.extend_from_slice(value);
+            position += key.len();
+        } else {
+            result.push(string[position]);
+            position += 1;
+        }
+    }
+    result
 }
 
 /// `Utils::substr($string, $start, $length)`: `mb_strcut()`, which never

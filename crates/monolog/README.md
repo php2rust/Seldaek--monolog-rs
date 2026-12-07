@@ -5,8 +5,9 @@ symfony/demo. MIT; Monolog source and tests copyright Jordi Boggiano.
 Unofficial, not affiliated with or endorsed by the Monolog project or PHP.
 
 First the core: the logger, records, levels, the three base formatters and
-the most common handlers. The other handlers, formatters and processors, and
-the ErrorHandler, are not ported yet. Each PHP file ported adds a row here;
+the most common handlers, then the processors. The other handlers and
+formatters, IntrospectionProcessor (it reads PHP's call stack) and the
+ErrorHandler are not ported yet. Each PHP file ported adds a row here;
 nothing outside this table is claimed.
 
 PHP objects are handles, so handlers, formatters and processors are shared
@@ -18,7 +19,7 @@ behind a lock. A formatter is configured before it is shared.
 | Levels: values, names, `fromName()` / `fromValue()`, comparisons, PSR-3 and RFC 5424 mapping; level names, numbers and PSR-3 levels as a level spec, with Monolog's error for an unknown one | `Level.php`, `Logger.php` (`toMonologLevel()`) | Through LoggerTest and the handler tests |
 | Log records: fields, `with()`, `toArray()`, array access | `LogRecord.php`, `JsonSerializableDateTimeImmutable.php` | Through the formatter and handler tests |
 | Logger: name and `withName()`, handler and processor stacks, `addRecord()` with bubbling, processors and the exception handler, microsecond timestamps, timezone and clock, the logging loop guard (per thread), `close()` and `reset()`, PSR-3 `LoggerInterface` | `Logger.php`, `ResettableInterface.php`, `Processor/ProcessorInterface.php` | LoggerTest (40 of 45, 3 `n/a`) |
-| JSON encoding with Monolog's flags and its retries on errors, UTF-8 cleanup, `ini` byte shorthand, `canonicalizePath()` | `Utils.php` (`jsonEncode()`, `handleJsonError()`, `detectAndCleanUtf8()`, `expandIniShorthandBytes()`, `canonicalizePath()`) | UtilsTest (4 of 9) |
+| Class names without the declaration site of anonymous classes; JSON encoding with Monolog's flags and its retries on errors, UTF-8 cleanup, `ini` byte shorthand, `canonicalizePath()` | `Utils.php` (`getClass()`, `jsonEncode()`, `handleJsonError()`, `detectAndCleanUtf8()`, `expandIniShorthandBytes()`, `canonicalizePath()`) | UtilsTest (5 of 9) |
 | NormalizerFormatter: scalars, arrays, objects, dates, exceptions with previous exceptions and traces, depth and item limits, base path, JSON output | `Formatter/NormalizerFormatter.php`, `Formatter/FormatterInterface.php` | NormalizerFormatterTest (15 of 35) |
 | LineFormatter: format strings, date formats, inline line breaks, empty context and extra, stack traces (with a parser and indentation), maximum level name length, batches | `Formatter/LineFormatter.php` | LineFormatterTest (20 of 21) |
 | JsonFormatter: batch modes (JSON, newlines), appended newline, empty context and extra, stack traces | `Formatter/JsonFormatter.php` | JsonFormatterTest (17 of 20) |
@@ -26,6 +27,11 @@ behind a lock. A formatter is configured before it is shared.
 | TestHandler: records by level, `hasRecord*()` lookups (with PCRE patterns), clear, reset | `Handler/TestHandler.php` | TestHandlerTest (3 of 3), and every test that uses it |
 | NullHandler and NoopHandler | `Handler/NullHandler.php`, `Handler/NoopHandler.php` | NullHandlerTest (2 of 3, 1 `n/a`), NoopHandlerTest (2 of 2) |
 | StreamHandler: streams from a resource or a URL, directory creation, file permissions, locking, open mode, chunk size from the memory limit, retry after a write error, close | `Handler/StreamHandler.php` | StreamHandlerTest (14 of 19, 2 `n/a`) |
+| PsrLogMessageProcessor: `{key}` placeholders from the context (scalars, `Stringable`, dates with or without a format, enum cases, objects, arrays, resources), removal of used context fields | `Processor/PsrLogMessageProcessor.php` | PsrLogMessageProcessorTest (3 of 3) |
+| ClosureContextProcessor: a context of one closure is replaced by what it returns, or by the error it throws. A `php_value` `Closure` cannot throw; another object of class `Closure` is called through `__invoke` | `Processor/ClosureContextProcessor.php` | ClosureContextProcessorTest (4 of 4) |
+| TagProcessor, UidProcessor (random ids from the system source, reset), WebProcessor (server variables from an array, or the process environment as PHP's CLI `$_SERVER`; default, listed and mapped fields) | `Processor/TagProcessor.php`, `Processor/UidProcessor.php`, `Processor/WebProcessor.php` | TagProcessorTest (2 of 2), UidProcessorTest (2 of 2), WebProcessorTest (7 of 8, 1 `n/a`) |
+| GitProcessor and MercurialProcessor (branch and commit or revision, read once per process), HostnameProcessor, ProcessIdProcessor, LoadAverageProcessor (none on Windows, as in PHP) | `Processor/GitProcessor.php`, `Processor/MercurialProcessor.php`, `Processor/HostnameProcessor.php`, `Processor/ProcessIdProcessor.php`, `Processor/LoadAverageProcessor.php` | GitProcessorTest (2 of 2), HostnameProcessorTest (1 of 1), ProcessIdProcessorTest (1 of 1), LoadAverageProcessorTest (2 of 2); MercurialProcessorTest (0 of 1: it changes the working directory, which Rust tests share) |
+| Memory processors. PHP reports its own allocator's memory; these report the physical memory of the process, and the peak is the largest value read so far | `Processor/MemoryProcessor.php`, `Processor/MemoryUsageProcessor.php`, `Processor/MemoryPeakUsageProcessor.php` | MemoryUsageProcessorTest (2 of 2), MemoryPeakUsageProcessorTest (2 of 2) |
 
 `n/a` tests check PHP-only behavior: `serialize()`, Fibers, and type errors
 that Rust rejects at compile time. The per-test status is in

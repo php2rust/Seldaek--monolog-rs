@@ -5,7 +5,8 @@
 
 use std::fmt;
 
-use php_value::{Thrown, numeric};
+use php_value::object::EnumCase;
+use php_value::{Thrown, Value, numeric};
 use psr_log::LogLevel;
 
 /// The log levels. The discriminant is the PHP enum's backing value.
@@ -35,6 +36,9 @@ pub enum Level {
 }
 
 impl Level {
+    /// The PHP class of the enum.
+    pub const CLASS: &'static str = "Monolog\\Level";
+
     /// `Level::cases()`, from the least to the most severe.
     pub const CASES: [Self; 8] = [
         Self::Debug,
@@ -102,6 +106,38 @@ impl Level {
     /// `$level->value`.
     pub const fn value(self) -> i64 {
         self as i64
+    }
+
+    /// The case as a PHP value: a `Monolog\Level` enum case, as a record's
+    /// context holds it.
+    pub fn object(self) -> Value {
+        let cases: Vec<(String, Option<Value>)> = Self::CASES
+            .iter()
+            .map(|level| {
+                (
+                    level.case_name().to_owned(),
+                    Some(Value::Int(level.value())),
+                )
+            })
+            .collect();
+        EnumCase::declare(Self::CLASS, &cases)
+            .into_iter()
+            .nth(self.index())
+            .map_or(Value::Null, |case| Value::Object(case.object()))
+    }
+
+    /// The position of the case in [`Self::CASES`].
+    const fn index(self) -> usize {
+        match self {
+            Self::Debug => 0,
+            Self::Info => 1,
+            Self::Notice => 2,
+            Self::Warning => 3,
+            Self::Error => 4,
+            Self::Critical => 5,
+            Self::Alert => 6,
+            Self::Emergency => 7,
+        }
     }
 
     /// `$level->name`, the PHP case name (`Debug`).

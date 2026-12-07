@@ -14,5 +14,6 @@
 mod formatter;
 mod handler;
 mod logger_test;
+mod processor;
 mod support;
 mod utils_test;
