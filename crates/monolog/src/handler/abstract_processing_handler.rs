@@ -72,7 +72,8 @@ where
 
 /// `HandlerInterface`, `ProcessableHandlerInterface` and
 /// `FormattableHandlerInterface` for a type that implements
-/// [`AbstractProcessingHandler`]; `reset` is the given method.
+/// [`AbstractProcessingHandler`]; `reset` is the given method, and so is
+/// `handle`, when the handler overrides `handle()`.
 macro_rules! processing_handler {
     ($type:ty,reset = $reset:ident) => {
         impl $crate::handler::HandlerInterface for $type {
@@ -82,6 +83,63 @@ macro_rules! processing_handler {
 
             fn handle(&self, record: $crate::LogRecord) -> Result<bool, php_value::Thrown> {
                 $crate::handler::handle_processing(self, record)
+            }
+
+            fn handle_batch(
+                &self,
+                records: Vec<$crate::LogRecord>,
+            ) -> Result<(), php_value::Thrown> {
+                $crate::handler::AbstractProcessingHandler::handle_batch(self, records)
+            }
+
+            fn close(&self) -> Result<(), php_value::Thrown> {
+                Self::close(self)
+            }
+
+            fn reset(&self) {
+                Self::$reset(self);
+            }
+
+            fn as_processable(&self) -> Option<&dyn $crate::handler::ProcessableHandlerInterface> {
+                Some(self)
+            }
+
+            fn as_formattable(&self) -> Option<&dyn $crate::handler::FormattableHandlerInterface> {
+                Some(self)
+            }
+        }
+
+        impl $crate::handler::ProcessableHandlerInterface for $type {
+            fn push_processor(&self, processor: $crate::SharedProcessor) {
+                $crate::handler::AbstractProcessingHandler::base(self).push_processor(processor);
+            }
+
+            fn pop_processor(&self) -> Result<$crate::SharedProcessor, php_value::Thrown> {
+                $crate::handler::AbstractProcessingHandler::base(self).pop_processor()
+            }
+        }
+
+        impl $crate::handler::FormattableHandlerInterface for $type {
+            fn set_formatter(
+                &self,
+                formatter: $crate::SharedFormatter,
+            ) -> Result<(), php_value::Thrown> {
+                $crate::handler::AbstractProcessingHandler::set_formatter(self, formatter)
+            }
+
+            fn get_formatter(&self) -> Result<$crate::SharedFormatter, php_value::Thrown> {
+                $crate::handler::AbstractProcessingHandler::get_formatter(self)
+            }
+        }
+    };
+    ($type:ty,reset = $reset:ident,handle = $handle:ident) => {
+        impl $crate::handler::HandlerInterface for $type {
+            fn is_handling(&self, record: &$crate::LogRecord) -> bool {
+                $crate::handler::AbstractProcessingHandler::base(self).is_handling(record)
+            }
+
+            fn handle(&self, record: $crate::LogRecord) -> Result<bool, php_value::Thrown> {
+                Self::$handle(self, record)
             }
 
             fn handle_batch(

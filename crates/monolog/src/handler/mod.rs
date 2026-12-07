@@ -44,6 +44,7 @@ mod new_relic_handler;
 mod noop_handler;
 mod null_handler;
 mod overflow_handler;
+mod php_console_handler;
 mod process_handler;
 mod psr_handler;
 mod pushover_handler;
@@ -115,6 +116,7 @@ pub use self::new_relic_handler::{NewRelicAgent, NewRelicHandler, NewRelicOption
 pub use self::noop_handler::NoopHandler;
 pub use self::null_handler::NullHandler;
 pub use self::overflow_handler::OverflowHandler;
+pub use self::php_console_handler::{PhpConsoleHandler, PhpConsoleOptions};
 pub use self::process_handler::ProcessHandler;
 pub use self::psr_handler::{PsrHandler, SharedLogger};
 pub use self::pushover_handler::{PushoverHandler, PushoverOptions};

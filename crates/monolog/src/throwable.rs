@@ -30,6 +30,28 @@ pub struct Frame {
     pub call_type: Option<String>,
 }
 
+impl Frame {
+    /// The frame as `getTrace()` gives it: `file`, `line`, `function`,
+    /// `class` and `type`, each only when the frame has it.
+    pub fn to_array(&self) -> PhpArray {
+        let mut array = PhpArray::new();
+        if let Some(file) = &self.file {
+            array.insert("file", file.as_str().into());
+        }
+        if let Some(line) = self.line {
+            array.insert("line", line.into());
+        }
+        array.insert("function", self.function.as_str().into());
+        if let Some(class) = &self.class {
+            array.insert("class", class.as_str().into());
+        }
+        if let Some(call_type) = &self.call_type {
+            array.insert("type", call_type.as_str().into());
+        }
+        array
+    }
+}
+
 /// A PHP exception object: `getMessage()`, `getCode()`, `getFile()`,
 /// `getLine()`, `getTrace()`, `getTraceAsString()` and `getPrevious()`.
 #[derive(Debug, Clone, PartialEq)]
@@ -195,6 +217,11 @@ impl PhpObject for ThrowableObject {
             "getcode" => self.code().into(),
             "getfile" => self.file.as_str().into(),
             "getline" => self.line.into(),
+            "gettrace" => Value::Array(PhpArray::list(
+                self.trace
+                    .iter()
+                    .map(|frame| Value::Array(frame.to_array())),
+            )),
             "gettraceasstring" => self.trace_as_string().into(),
             "getprevious" => self
                 .previous

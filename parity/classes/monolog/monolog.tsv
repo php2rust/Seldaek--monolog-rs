@@ -72,7 +72,7 @@ src/Monolog/Handler/NewRelicHandler.php	NewRelicHandler	98	ported	crates/monolog
 src/Monolog/Handler/NoopHandler.php	NoopHandler	14	ported	crates/monolog/src/handler/noop_handler.rs
 src/Monolog/Handler/NullHandler.php	NullHandler	22	ported	crates/monolog/src/handler/null_handler.rs
 src/Monolog/Handler/OverflowHandler.php	OverflowHandler	62	ported	crates/monolog/src/handler/overflow_handler.rs
-src/Monolog/Handler/PHPConsoleHandler.php	PHPConsoleHandler	178	pending	
+src/Monolog/Handler/PHPConsoleHandler.php	PHPConsoleHandler	178	ported	crates/monolog/src/handler/php_console_handler.rs
 src/Monolog/Handler/ProcessHandler.php	ProcessHandler	91	ported	crates/monolog/src/handler/process_handler.rs
 src/Monolog/Handler/ProcessableHandlerInterface.php	ProcessableHandlerInterface	9	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/ProcessableHandlerTrait.php	ProcessableHandlerTrait	36	ported	crates/monolog/src/handler/abstract_handler.rs
