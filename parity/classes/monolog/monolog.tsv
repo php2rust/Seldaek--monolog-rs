@@ -80,7 +80,7 @@ src/Monolog/Handler/PsrHandler.php	PsrHandler	44	ported	crates/monolog/src/handl
 src/Monolog/Handler/PushoverHandler.php	PushoverHandler	141	ported	crates/monolog/src/handler/pushover_handler.rs
 src/Monolog/Handler/RedisHandler.php	RedisHandler	50	ported	crates/monolog/src/handler/redis_handler.rs
 src/Monolog/Handler/RedisPubSubHandler.php	RedisPubSubHandler	27	ported	crates/monolog/src/handler/redis_pub_sub_handler.rs
-src/Monolog/Handler/RollbarHandler.php	RollbarHandler	69	pending	
+src/Monolog/Handler/RollbarHandler.php	RollbarHandler	69	ported	crates/monolog/src/handler/rollbar_handler.rs
 src/Monolog/Handler/RotatingFileHandler.php	RotatingFileHandler	228	ported	crates/monolog/src/handler/rotating_file_handler.rs
 src/Monolog/Handler/SamplingHandler.php	SamplingHandler	59	ported	crates/monolog/src/handler/sampling_handler.rs
 src/Monolog/Handler/SendGridHandler.php	SendGridHandler	57	pending	

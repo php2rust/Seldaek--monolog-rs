@@ -40,6 +40,8 @@ mod psr_handler_test;
 mod pushover_handler_test;
 mod redis_handler_test;
 mod redis_pub_sub_handler_test;
+mod rollbar_api_logger_test;
+mod rollbar_handler_test;
 mod rotating_file_handler_test;
 mod sampling_handler_test;
 mod slack;
