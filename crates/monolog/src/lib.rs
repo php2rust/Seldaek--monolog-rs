@@ -19,6 +19,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod attribute;
 pub mod formatter;
 pub mod handler;
 mod json_serializable_date_time_immutable;
@@ -26,6 +27,7 @@ mod level;
 mod log_record;
 mod logger;
 pub mod processor;
+mod registry;
 mod resettable_interface;
 mod shared;
 pub mod throwable;
@@ -35,5 +37,6 @@ pub use json_serializable_date_time_immutable::JsonSerializableDateTimeImmutable
 pub use level::{Level, LevelSpec};
 pub use log_record::LogRecord;
 pub use logger::{ClockInterface, ClockNow, ExceptionHandler, Logger};
+pub use registry::{LoggerRef, Registry, SharedMonologLogger};
 pub use resettable_interface::ResettableInterface;
 pub use shared::{SharedFormatter, SharedHandler, SharedProcessor, shared};

@@ -11,9 +11,11 @@
     reason = "test code: PHPUnit's test names, handlers shared as in PHP, and a panic is a test failure"
 )]
 
+mod attribute;
 mod formatter;
 mod handler;
 mod logger_test;
 mod processor;
+mod registry_test;
 mod support;
 mod utils_test;
