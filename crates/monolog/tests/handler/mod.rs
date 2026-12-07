@@ -15,6 +15,7 @@ mod handler_wrapper_test;
 mod noop_handler_test;
 mod null_handler_test;
 mod overflow_handler_test;
+mod rotating_file_handler_test;
 mod sampling_handler_test;
 mod stream_handler_test;
 mod test_handler_test;
