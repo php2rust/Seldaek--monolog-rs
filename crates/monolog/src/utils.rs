@@ -2,13 +2,16 @@
 //! defaults and its repair of text that is not UTF-8, `php.ini` byte
 //! sizes, and the record summary that exceptions carry.
 //!
-//! Not ported: `getSensitiveParameterNames()` (it reads PHP attributes
-//! through reflection) and `unwrapFormatter()` (no wrapping formatter is
-//! ported yet).
+//! `getSensitiveParameterNames()` reads PHP attributes through
+//! reflection; here a class declares its `#[\SensitiveParameter]`
+//! constructor parameters with [`declare_sensitive_parameters`].
 //!
 //! Upstream: monolog/monolog src/Monolog/Utils.php
 
+use std::any::Any;
 use std::cmp::Reverse;
+use std::collections::HashMap;
+use std::sync::{LazyLock, Mutex};
 use std::{env, str};
 
 use php_value::json::{
@@ -18,7 +21,9 @@ use php_value::json::{
 };
 use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value, numeric};
 
-use crate::LogRecord;
+use crate::formatter::FormatterInterface;
+use crate::shared::lock;
+use crate::{LogRecord, SharedFormatter};
 
 /// `Utils::DEFAULT_JSON_FLAGS`.
 pub const DEFAULT_JSON_FLAGS: i64 = JSON_UNESCAPED_SLASHES
@@ -395,4 +400,140 @@ fn export_string(s: &PhpString, out: &mut Vec<u8>) {
         }
     }
     out.push(b'\'');
+}
+
+/// `htmlspecialchars($string, ENT_NOQUOTES, 'UTF-8')`: `& < >` as
+/// `&amp; &lt; &gt;`, and `''` for a string that is not valid UTF-8.
+pub fn htmlspecialchars_noquotes(string: &[u8]) -> Vec<u8> {
+    if str::from_utf8(string).is_err() {
+        return Vec::new();
+    }
+    let mut out = Vec::with_capacity(string.len());
+    for &byte in string {
+        match byte {
+            b'&' => out.extend_from_slice(b"&amp;"),
+            b'<' => out.extend_from_slice(b"&lt;"),
+            b'>' => out.extend_from_slice(b"&gt;"),
+            _ => out.push(byte),
+        }
+    }
+    out
+}
+
+/// `ReflectionProperty::getValue($object)` for one property, private ones
+/// included: `None` when it is not initialized.
+pub type PropertyReader = fn(&dyn PhpObject, &str) -> Option<Value>;
+
+/// The constructor parameters a class marks `#[\SensitiveParameter]`, and
+/// how to read the properties of the same names.
+#[derive(Clone)]
+struct SensitiveParameters {
+    names: Vec<String>,
+    reader: PropertyReader,
+}
+
+/// The classes that declared sensitive parameters.
+static SENSITIVE_PARAMETERS: LazyLock<Mutex<HashMap<String, SensitiveParameters>>> =
+    LazyLock::new(|| {
+        let mut classes = HashMap::new();
+        classes.insert(
+            SensitiveParameterValue::CLASS.to_owned(),
+            SensitiveParameters {
+                names: Vec::new(),
+                reader: SensitiveParameterValue::read,
+            },
+        );
+        Mutex::new(classes)
+    });
+
+/// Declares the `#[\SensitiveParameter]` constructor parameters of
+/// `class`.
+///
+/// `names` are in order, and `reader` reads the properties of the same
+/// names. A class that inherits its constructor declares its parent's
+/// parameters.
+pub fn declare_sensitive_parameters(class: &str, names: &[&str], reader: PropertyReader) {
+    lock(&SENSITIVE_PARAMETERS).insert(
+        class.to_owned(),
+        SensitiveParameters {
+            names: names.iter().map(|&name| name.to_owned()).collect(),
+            reader,
+        },
+    );
+}
+
+/// `Utils::getSensitiveParameterNames($class)`: the names of the
+/// constructor parameters marked `#[\SensitiveParameter]`; none for a
+/// class that declared none.
+pub fn get_sensitive_parameter_names(class: &str) -> Vec<String> {
+    lock(&SENSITIVE_PARAMETERS)
+        .get(class)
+        .map_or_else(Vec::new, |parameters| parameters.names.clone())
+}
+
+/// The initialized properties of `object` that match its sensitive
+/// constructor parameters, and `value` for a `SensitiveParameterValue`.
+pub(crate) fn sensitive_property_values(object: &dyn PhpObject) -> Vec<Value> {
+    let Some(parameters) = lock(&SENSITIVE_PARAMETERS).get(object.class()).cloned() else {
+        return Vec::new();
+    };
+    let mut names = parameters.names;
+    if object.class() == SensitiveParameterValue::CLASS {
+        names.push("value".to_owned());
+    }
+    names
+        .iter()
+        .filter_map(|name| (parameters.reader)(object, name))
+        .collect()
+}
+
+/// `SensitiveParameterValue`: PHP 8.2's wrapper of the arguments it hides
+/// from stack traces. Its value is private.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SensitiveParameterValue(Value);
+
+impl SensitiveParameterValue {
+    /// The class name.
+    pub const CLASS: &str = "SensitiveParameterValue";
+
+    /// `new \SensitiveParameterValue($value)`.
+    pub fn object(value: Value) -> Value {
+        Value::new_object(Self(value))
+    }
+
+    /// The private `value` property.
+    fn read(object: &dyn PhpObject, name: &str) -> Option<Value> {
+        let object: &dyn Any = object;
+        object
+            .downcast_ref::<Self>()
+            .filter(|_| name == "value")
+            .map(|wrapper| wrapper.0.clone())
+    }
+}
+
+impl PhpObject for SensitiveParameterValue {
+    fn class(&self) -> &str {
+        Self::CLASS
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+}
+
+/// How many wrappers [`unwrap_formatter`] looks through.
+const MAX_UNWRAP: usize = 10;
+
+/// `Utils::unwrapFormatter($formatter)`: the formatter that does the
+/// work, through the decorators that wrap it (at most 10, in case one
+/// wraps itself).
+pub fn unwrap_formatter(formatter: &SharedFormatter) -> SharedFormatter {
+    let mut formatter = SharedFormatter::clone(formatter);
+    for _ in 0..MAX_UNWRAP {
+        let Some(wrapped) = FormatterInterface::get_wrapped_formatter(&*formatter) else {
+            break;
+        };
+        formatter = wrapped;
+    }
+    formatter
 }
