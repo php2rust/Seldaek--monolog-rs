@@ -4,11 +4,13 @@
 
 mod abstract_handler_test;
 mod abstract_processing_handler_test;
+mod amqp_handler_test;
 mod browser_console_handler_test;
 mod buffer_handler_test;
 mod chrome_php_handler_test;
 mod curl_support;
 mod deduplication_handler_test;
+mod dynamo_db_handler_test;
 mod error_log_handler_test;
 mod exception_test_handler;
 mod fallback_group_handler_test;

@@ -50,7 +50,7 @@ fn testHoldingMessagesBeneathThreshold() {
     let missing: Vec<i32> = (1..=4)
         .filter(|i| !test.has_record_that_contains(&format!("info {i}"), Level::Info))
         .collect();
-    assert_eq!(missing, []);
+    assert_eq!(missing, Vec::<i32>::new());
 }
 
 #[test]

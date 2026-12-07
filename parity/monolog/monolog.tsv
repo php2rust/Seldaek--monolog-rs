@@ -85,14 +85,14 @@ tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFor
 tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithExtraV1	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithExtraV1
 tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithFileAndLineV1	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithFileAndLineV1
 tests/Monolog/Formatter/LogstashFormatterTest.php	LogstashFormatterTest::testFormatWithLatin9Data	ported	crates/monolog/tests/formatter/logstash_formatter_test.rs::testFormatWithLatin9Data
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testBsonTypes	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testConstruct	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArray	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArrayInfiniteNesting	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthException	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthObjects	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testRecursiveFormat	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
-tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testSimpleFormat	n/a: needs the mongodb extension (MongoDB\BSON types), which has no Rust port	
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testBsonTypes	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testBsonTypes
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testConstruct	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testConstruct
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArray	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testFormatDepthArray
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthArrayInfiniteNesting	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testFormatDepthArray
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthException	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testFormatDepthException
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testFormatDepthObjects	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testFormatDepthArray
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testRecursiveFormat	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testRecursiveFormat
+tests/Monolog/Formatter/MongoDBFormatterTest.php	MongoDBFormatterTest::testSimpleFormat	ported	crates/monolog/tests/formatter/mongodb_formatter_test.rs::testSimpleFormat
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testBatchFormat	ported	crates/monolog/tests/formatter/normalizer_formatter_test.rs::testBatchFormat
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testCanNormalizeIncompleteObject	pending	
 tests/Monolog/Formatter/NormalizerFormatterTest.php	NormalizerFormatterTest::testCanNormalizeReferences	pending	
@@ -186,8 +186,8 @@ tests/Monolog/Handler/AbstractProcessingHandlerTest.php	AbstractProcessingHandle
 tests/Monolog/Handler/AbstractProcessingHandlerTest.php	AbstractProcessingHandlerTest::testProcessRecord	ported	crates/monolog/tests/handler/abstract_processing_handler_test.rs::testProcessRecord
 tests/Monolog/Handler/AbstractProcessingHandlerTest.php	AbstractProcessingHandlerTest::testPushPopProcessor	ported	crates/monolog/tests/handler/abstract_processing_handler_test.rs::testPushPopProcessor
 tests/Monolog/Handler/AbstractProcessingHandlerTest.php	AbstractProcessingHandlerTest::testPushProcessorWithNonCallable	n/a: the Rust type system rejects a non-callable processor at compile time	
-tests/Monolog/Handler/AmqpHandlerTest.php	AmqpHandlerTest::testHandleAmqpExt	pending	
-tests/Monolog/Handler/AmqpHandlerTest.php	AmqpHandlerTest::testHandlePhpAmqpLib	pending	
+tests/Monolog/Handler/AmqpHandlerTest.php	AmqpHandlerTest::testHandleAmqpExt	ported	crates/monolog/tests/handler/amqp_handler_test.rs::testHandleAmqpExt
+tests/Monolog/Handler/AmqpHandlerTest.php	AmqpHandlerTest::testHandlePhpAmqpLib	ported	crates/monolog/tests/handler/amqp_handler_test.rs::testHandlePhpAmqpLib
 tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testAutolabel	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testAutolabel
 tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testConcurrentHandlers	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testConcurrentHandlers
 tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testContext	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testContext
@@ -218,8 +218,8 @@ tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::tes
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushSkipsIfLogExists	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushSkipsIfLogExists
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testGcOldLogs	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testGcOldLogs
 tests/Monolog/Handler/DoctrineCouchDBHandlerTest.php	DoctrineCouchDBHandlerTest::testHandle	pending	
-tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testGetFormatter	pending	
-tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testHandle	pending	
+tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testGetFormatter	ported	crates/monolog/tests/handler/dynamo_db_handler_test.rs::testGetFormatter
+tests/Monolog/Handler/DynamoDbHandlerTest.php	DynamoDbHandlerTest::testHandle	ported	crates/monolog/tests/handler/dynamo_db_handler_test.rs::testHandle
 tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testConnectionErrors	pending	
 tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testHandle	pending	
 tests/Monolog/Handler/ElasticaHandlerTest.php	ElasticaHandlerTest::testHandleIntegrationNewESVersion	pending	
@@ -314,9 +314,9 @@ tests/Monolog/Handler/LogmaticHandlerTest.php	LogmaticHandlerTest::testWriteCont
 tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandle	ported	crates/monolog/tests/handler/mail_handler_test.rs::testHandle
 tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/mail_handler_test.rs::testHandleBatch
 tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatchNotSendsMailIfMessagesAreBelowLevel	ported	crates/monolog/tests/handler/mail_handler_test.rs::testHandleBatchNotSendsMailIfMessagesAreBelowLevel
-tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testConstructorShouldThrowExceptionForInvalidMongo	pending	
-tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testHandleWithDriverManager	pending	
-tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testHandleWithLibraryClient	pending	
+tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testConstructorShouldThrowExceptionForInvalidMongo	n/a: the Rust type system rejects a client that is not a MongoDBClient at compile time	
+tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testHandleWithDriverManager	ported	crates/monolog/tests/handler/mongodb_handler_test.rs::testHandleWithDriverManager
+tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testHandleWithLibraryClient	ported	crates/monolog/tests/handler/mongodb_handler_test.rs::testHandleWithLibraryClient
 tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testConstructorHeaderInjection	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testHeaderInjection
 tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testMail	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testMail
 tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testMessageSubjectFormatting	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testMessageSubjectFormatting
