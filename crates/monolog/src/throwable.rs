@@ -61,6 +61,7 @@ pub struct ThrowableObject {
     line: i64,
     trace: Vec<Frame>,
     previous: Option<Box<Self>>,
+    severity: Option<i64>,
 }
 
 impl ThrowableObject {
@@ -77,6 +78,7 @@ impl ThrowableObject {
             line: 0,
             trace: Vec::new(),
             previous,
+            severity: None,
         }
     }
 
@@ -110,6 +112,19 @@ impl ThrowableObject {
     pub fn with_trace(mut self, trace: Vec<Frame>) -> Self {
         self.trace = trace;
         self
+    }
+
+    /// The same exception as an `ErrorException` with `severity` as
+    /// `getSeverity()`.
+    #[must_use]
+    pub const fn with_severity(mut self, severity: i64) -> Self {
+        self.severity = Some(severity);
+        self
+    }
+
+    /// `ErrorException::getSeverity()`, for an `ErrorException`.
+    pub const fn severity(&self) -> Option<i64> {
+        self.severity
     }
 
     /// The same exception, with `previous` as `getPrevious()`.
@@ -206,6 +221,7 @@ impl PhpObject for ThrowableObject {
     fn instance_of(&self, class: &str) -> bool {
         let class = class.trim_start_matches('\\');
         class.eq_ignore_ascii_case("Throwable")
+            || class.eq_ignore_ascii_case(&self.thrown.class)
             || (class.eq_ignore_ascii_case("Exception")
                 && !self.thrown.class.eq_ignore_ascii_case("Error")
                 && !self.thrown.class.ends_with("Error"))
@@ -217,6 +233,7 @@ impl PhpObject for ThrowableObject {
             "getcode" => self.code().into(),
             "getfile" => self.file.as_str().into(),
             "getline" => self.line.into(),
+            "getseverity" if self.severity.is_some() => self.severity.unwrap_or_default().into(),
             "gettrace" => Value::Array(PhpArray::list(
                 self.trace
                     .iter()
