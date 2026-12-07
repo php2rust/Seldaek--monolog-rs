@@ -9,6 +9,7 @@
 
 mod abstract_handler;
 mod abstract_processing_handler;
+pub mod abstract_syslog_handler;
 mod buffer_handler;
 mod deduplication_handler;
 mod error_log_handler;
@@ -26,6 +27,9 @@ mod psr_handler;
 mod rotating_file_handler;
 mod sampling_handler;
 mod stream_handler;
+pub mod syslog_handler;
+pub mod syslog_udp;
+mod syslog_udp_handler;
 mod test_handler;
 
 use std::any;
@@ -52,6 +56,8 @@ pub use self::psr_handler::{PsrHandler, SharedLogger};
 pub use self::rotating_file_handler::{GlobPattern, RotatingFileHandler, RotatingFileOptions};
 pub use self::sampling_handler::SamplingHandler;
 pub use self::stream_handler::{Stream, StreamHandler, StreamHandlerOptions};
+pub use self::syslog_handler::SyslogHandler;
+pub use self::syslog_udp_handler::{SharedSyslogSocket, SyslogUdpHandler, SyslogUdpOptions};
 pub use self::test_handler::{RecordAssertions, TestHandler};
 use crate::{LogRecord, SharedFormatter, SharedProcessor};
 

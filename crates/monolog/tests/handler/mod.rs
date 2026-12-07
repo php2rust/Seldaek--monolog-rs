@@ -21,5 +21,8 @@ mod psr_handler_test;
 mod rotating_file_handler_test;
 mod sampling_handler_test;
 mod stream_handler_test;
+mod syslog_handler_test;
+mod syslog_udp_handler_test;
 mod test_handler_test;
+mod udp_socket_test;
 mod what_failure_group_handler_test;
