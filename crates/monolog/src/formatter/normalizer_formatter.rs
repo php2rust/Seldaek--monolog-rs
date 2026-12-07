@@ -7,6 +7,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/NormalizerFormatter.php
 
+use std::any::Any;
 use std::path::MAIN_SEPARATOR;
 
 use php_date::object;
@@ -165,6 +166,10 @@ impl NormalizerFormatter {
 }
 
 impl FormatterInterface for NormalizerFormatter {
+    fn as_any(&self) -> Option<&dyn Any> {
+        Some(self)
+    }
+
     fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
         Ok(Value::Array(self.normalize_record(record)?))
     }
