@@ -4,7 +4,18 @@
 
 mod abstract_handler_test;
 mod abstract_processing_handler_test;
+mod buffer_handler_test;
+mod deduplication_handler_test;
+mod exception_test_handler;
+mod fallback_group_handler_test;
+mod filter_handler_test;
+mod fingers_crossed_handler_test;
+mod group_handler_test;
+mod handler_wrapper_test;
 mod noop_handler_test;
 mod null_handler_test;
+mod overflow_handler_test;
+mod sampling_handler_test;
 mod stream_handler_test;
 mod test_handler_test;
+mod what_failure_group_handler_test;

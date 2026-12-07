@@ -3,8 +3,13 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Test/MonologTestCase.php
 
+use std::sync::Arc;
+
 use monolog::formatter::FormatterInterface;
-use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
+use monolog::handler::TestHandler;
+use monolog::{
+    JsonSerializableDateTimeImmutable, Level, LogRecord, SharedProcessor, processor, shared,
+};
 use php_value::{PhpArray, Thrown, Value};
 
 /// `getRecord()`'s arguments, with its defaults.
@@ -103,4 +108,46 @@ pub fn date(text: &str) -> JsonSerializableDateTimeImmutable {
 /// `date('Y-m-d')`.
 pub fn today() -> String {
     php_date::DateTimeImmutable::now().format("Y-m-d")
+}
+
+/// `function ($record) { $record->extra[$key] = $value; return $record; }`.
+pub fn extra_processor(key: &'static str, value: Value) -> SharedProcessor {
+    shared(processor::from_fn(move |mut record: LogRecord| {
+        record.extra.insert(key, value.clone());
+        Ok(record)
+    }))
+}
+
+/// `$record['extra'][$key]`.
+pub fn extra(record: &LogRecord, key: &str) -> Value {
+    record.extra.get(&key.into()).cloned().unwrap_or_default()
+}
+
+/// `new TestHandler()`, shared.
+pub fn test_handler() -> Arc<TestHandler> {
+    shared(TestHandler::default())
+}
+
+/// `new TestHandler($level)`, shared.
+pub fn test_handler_at(level: Level) -> Arc<TestHandler> {
+    shared(TestHandler::new(level, true).unwrap())
+}
+
+/// `getRecord($level, $message)` with a message built at run time.
+pub fn record_with(level: Level, message: &str) -> LogRecord {
+    let mut record = get_record(level, "");
+    message.clone_into(&mut record.message);
+    record
+}
+
+/// `getMultipleRecords()`: debug, info, notice, warning and error
+/// records.
+pub fn get_multiple_records() -> Vec<LogRecord> {
+    vec![
+        get_record(Level::Debug, "debug message 1"),
+        get_record(Level::Debug, "debug message 2"),
+        get_record(Level::Info, "information"),
+        get_record(Level::Warning, "warning"),
+        get_record(Level::Error, "error"),
+    ]
 }

@@ -3,7 +3,8 @@
 //!
 //! PHP reports the memory of its own allocator (`memory_get_usage()`).
 //! A Rust program has no such allocator, so these processors report the
-//! physical memory of the process (its resident set size). The peak is
+//! physical memory of the process (its resident set size, from
+//! `/proc/self/statm` on Linux). The peak is
 //! the largest value read so far in this process.
 //!
 //! Upstream: monolog/monolog src/Monolog/Processor/MemoryProcessor.php src/Monolog/Processor/MemoryUsageProcessor.php src/Monolog/Processor/MemoryPeakUsageProcessor.php
