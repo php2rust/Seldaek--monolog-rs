@@ -1,0 +1,452 @@
+[
+    [
+        "",
+        1,
+        ""
+    ],
+    [
+        "",
+        5,
+        ""
+    ],
+    [
+        "",
+        10,
+        ""
+    ],
+    [
+        "",
+        20,
+        ""
+    ],
+    [
+        "",
+        70,
+        ""
+    ],
+    [
+        "a",
+        1,
+        "a"
+    ],
+    [
+        "a",
+        5,
+        "a"
+    ],
+    [
+        "a",
+        10,
+        "a"
+    ],
+    [
+        "a",
+        20,
+        "a"
+    ],
+    [
+        "a",
+        70,
+        "a"
+    ],
+    [
+        "The quick brown fox sat over the lazy dog",
+        1,
+        "The\nquick\nbrown\nfox\nsat\nover\nthe\nlazy\ndog"
+    ],
+    [
+        "The quick brown fox sat over the lazy dog",
+        5,
+        "The\nquick\nbrown\nfox\nsat\nover\nthe\nlazy\ndog"
+    ],
+    [
+        "The quick brown fox sat over the lazy dog",
+        10,
+        "The quick\nbrown fox\nsat over\nthe lazy\ndog"
+    ],
+    [
+        "The quick brown fox sat over the lazy dog",
+        20,
+        "The quick brown fox\nsat over the lazy\ndog"
+    ],
+    [
+        "The quick brown fox sat over the lazy dog",
+        70,
+        "The quick brown fox sat over the lazy dog"
+    ],
+    [
+        "A very long woooooooooooord.",
+        1,
+        "A\nvery\nlong\nwoooooooooooord."
+    ],
+    [
+        "A very long woooooooooooord.",
+        5,
+        "A\nvery\nlong\nwoooooooooooord."
+    ],
+    [
+        "A very long woooooooooooord.",
+        10,
+        "A very\nlong\nwoooooooooooord."
+    ],
+    [
+        "A very long woooooooooooord.",
+        20,
+        "A very long\nwoooooooooooord."
+    ],
+    [
+        "A very long woooooooooooord.",
+        70,
+        "A very long woooooooooooord."
+    ],
+    [
+        "A very long woooooooooooooooooord. and something",
+        1,
+        "A\nvery\nlong\nwoooooooooooooooooord.\nand\nsomething"
+    ],
+    [
+        "A very long woooooooooooooooooord. and something",
+        5,
+        "A\nvery\nlong\nwoooooooooooooooooord.\nand\nsomething"
+    ],
+    [
+        "A very long woooooooooooooooooord. and something",
+        10,
+        "A very\nlong\nwoooooooooooooooooord.\nand\nsomething"
+    ],
+    [
+        "A very long woooooooooooooooooord. and something",
+        20,
+        "A very long\nwoooooooooooooooooord.\nand something"
+    ],
+    [
+        "A very long woooooooooooooooooord. and something",
+        70,
+        "A very long woooooooooooooooooord. and something"
+    ],
+    [
+        "line one\nline two is a bit longer than this",
+        1,
+        "line\none\nline\ntwo\nis\na\nbit\nlonger\nthan\nthis"
+    ],
+    [
+        "line one\nline two is a bit longer than this",
+        5,
+        "line\none\nline\ntwo\nis a\nbit\nlonger\nthan\nthis"
+    ],
+    [
+        "line one\nline two is a bit longer than this",
+        10,
+        "line one\nline two\nis a bit\nlonger\nthan this"
+    ],
+    [
+        "line one\nline two is a bit longer than this",
+        20,
+        "line one\nline two is a bit\nlonger than this"
+    ],
+    [
+        "line one\nline two is a bit longer than this",
+        70,
+        "line one\nline two is a bit longer than this"
+    ],
+    [
+        "Foo\nBar\r\n\r\nBaz",
+        1,
+        "Foo\nBar\r\n\r\nBaz"
+    ],
+    [
+        "Foo\nBar\r\n\r\nBaz",
+        5,
+        "Foo\nBar\r\n\r\nBaz"
+    ],
+    [
+        "Foo\nBar\r\n\r\nBaz",
+        10,
+        "Foo\nBar\r\n\r\nBaz"
+    ],
+    [
+        "Foo\nBar\r\n\r\nBaz",
+        20,
+        "Foo\nBar\r\n\r\nBaz"
+    ],
+    [
+        "Foo\nBar\r\n\r\nBaz",
+        70,
+        "Foo\nBar\r\n\r\nBaz"
+    ],
+    [
+        "two  spaces  between  words  here",
+        1,
+        "two\n spaces\n between\n words\n here"
+    ],
+    [
+        "two  spaces  between  words  here",
+        5,
+        "two \nspaces\n between\n words\n here"
+    ],
+    [
+        "two  spaces  between  words  here",
+        10,
+        "two \nspaces \nbetween \nwords \nhere"
+    ],
+    [
+        "two  spaces  between  words  here",
+        20,
+        "two  spaces  between\n words  here"
+    ],
+    [
+        "two  spaces  between  words  here",
+        70,
+        "two  spaces  between  words  here"
+    ],
+    [
+        "   leading spaces and trailing   ",
+        1,
+        " \n leading\nspaces\nand\ntrailing\n \n"
+    ],
+    [
+        "   leading spaces and trailing   ",
+        5,
+        "  \nleading\nspaces\nand\ntrailing\n  "
+    ],
+    [
+        "   leading spaces and trailing   ",
+        10,
+        "   leading\nspaces and\ntrailing  \n"
+    ],
+    [
+        "   leading spaces and trailing   ",
+        20,
+        "   leading spaces\nand trailing   "
+    ],
+    [
+        "   leading spaces and trailing   ",
+        70,
+        "   leading spaces and trailing   "
+    ],
+    [
+        "exactly ten",
+        1,
+        "exactly\nten"
+    ],
+    [
+        "exactly ten",
+        5,
+        "exactly\nten"
+    ],
+    [
+        "exactly ten",
+        10,
+        "exactly\nten"
+    ],
+    [
+        "exactly ten",
+        20,
+        "exactly ten"
+    ],
+    [
+        "exactly ten",
+        70,
+        "exactly ten"
+    ],
+    [
+        "abcdefghij abcdefghij",
+        1,
+        "abcdefghij\nabcdefghij"
+    ],
+    [
+        "abcdefghij abcdefghij",
+        5,
+        "abcdefghij\nabcdefghij"
+    ],
+    [
+        "abcdefghij abcdefghij",
+        10,
+        "abcdefghij\nabcdefghij"
+    ],
+    [
+        "abcdefghij abcdefghij",
+        20,
+        "abcdefghij\nabcdefghij"
+    ],
+    [
+        "abcdefghij abcdefghij",
+        70,
+        "abcdefghij abcdefghij"
+    ],
+    [
+        "abcdefghijk",
+        1,
+        "abcdefghijk"
+    ],
+    [
+        "abcdefghijk",
+        5,
+        "abcdefghijk"
+    ],
+    [
+        "abcdefghijk",
+        10,
+        "abcdefghijk"
+    ],
+    [
+        "abcdefghijk",
+        20,
+        "abcdefghijk"
+    ],
+    [
+        "abcdefghijk",
+        70,
+        "abcdefghijk"
+    ],
+    [
+        "x\n\n\ny z",
+        1,
+        "x\n\n\ny\nz"
+    ],
+    [
+        "x\n\n\ny z",
+        5,
+        "x\n\n\ny z"
+    ],
+    [
+        "x\n\n\ny z",
+        10,
+        "x\n\n\ny z"
+    ],
+    [
+        "x\n\n\ny z",
+        20,
+        "x\n\n\ny z"
+    ],
+    [
+        "x\n\n\ny z",
+        70,
+        "x\n\n\ny z"
+    ],
+    [
+        "word wwwwwwwwwwwwwwwwwwwwwwwwwwwwww end",
+        1,
+        "word\nwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\nend"
+    ],
+    [
+        "word wwwwwwwwwwwwwwwwwwwwwwwwwwwwww end",
+        5,
+        "word\nwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\nend"
+    ],
+    [
+        "word wwwwwwwwwwwwwwwwwwwwwwwwwwwwww end",
+        10,
+        "word\nwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\nend"
+    ],
+    [
+        "word wwwwwwwwwwwwwwwwwwwwwwwwwwwwww end",
+        20,
+        "word\nwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\nend"
+    ],
+    [
+        "word wwwwwwwwwwwwwwwwwwwwwwwwwwwwww end",
+        70,
+        "word wwwwwwwwwwwwwwwwwwwwwwwwwwwwww end"
+    ],
+    [
+        "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+        1,
+        "ab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\nab\n"
+    ],
+    [
+        "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+        5,
+        "ab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\nab ab\n"
+    ],
+    [
+        "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+        10,
+        "ab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab ab ab\nab "
+    ],
+    [
+        "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+        20,
+        "ab ab ab ab ab ab ab\nab ab ab ab ab ab ab\nab ab ab ab ab ab ab\nab ab ab ab ab ab ab\nab ab ab ab ab ab ab\nab ab ab ab ab "
+    ],
+    [
+        "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ",
+        70,
+        "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab\nab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab "
+    ],
+    [
+        "tab\tseparated\twords are not spaces",
+        1,
+        "tab\tseparated\twords\nare\nnot\nspaces"
+    ],
+    [
+        "tab\tseparated\twords are not spaces",
+        5,
+        "tab\tseparated\twords\nare\nnot\nspaces"
+    ],
+    [
+        "tab\tseparated\twords are not spaces",
+        10,
+        "tab\tseparated\twords\nare not\nspaces"
+    ],
+    [
+        "tab\tseparated\twords are not spaces",
+        20,
+        "tab\tseparated\twords\nare not spaces"
+    ],
+    [
+        "tab\tseparated\twords are not spaces",
+        70,
+        "tab\tseparated\twords are not spaces"
+    ],
+    [
+        "ünïcödé wörds are bytes here",
+        1,
+        "ünïcödé\nwörds\nare\nbytes\nhere"
+    ],
+    [
+        "ünïcödé wörds are bytes here",
+        5,
+        "ünïcödé\nwörds\nare\nbytes\nhere"
+    ],
+    [
+        "ünïcödé wörds are bytes here",
+        10,
+        "ünïcödé\nwörds are\nbytes here"
+    ],
+    [
+        "ünïcödé wörds are bytes here",
+        20,
+        "ünïcödé wörds\nare bytes here"
+    ],
+    [
+        "ünïcödé wörds are bytes here",
+        70,
+        "ünïcödé wörds are bytes here"
+    ],
+    [
+        "[2026-01-01T00:00:00.000000+00:00] test.ERROR: Foo Bar  Baz [] []\n",
+        1,
+        "[2026-01-01T00:00:00.000000+00:00]\ntest.ERROR:\nFoo\nBar\n Baz\n[]\n[]\n"
+    ],
+    [
+        "[2026-01-01T00:00:00.000000+00:00] test.ERROR: Foo Bar  Baz [] []\n",
+        5,
+        "[2026-01-01T00:00:00.000000+00:00]\ntest.ERROR:\nFoo\nBar \nBaz\n[] []\n"
+    ],
+    [
+        "[2026-01-01T00:00:00.000000+00:00] test.ERROR: Foo Bar  Baz [] []\n",
+        10,
+        "[2026-01-01T00:00:00.000000+00:00]\ntest.ERROR:\nFoo Bar \nBaz [] []\n"
+    ],
+    [
+        "[2026-01-01T00:00:00.000000+00:00] test.ERROR: Foo Bar  Baz [] []\n",
+        20,
+        "[2026-01-01T00:00:00.000000+00:00]\ntest.ERROR: Foo Bar \nBaz [] []\n"
+    ],
+    [
+        "[2026-01-01T00:00:00.000000+00:00] test.ERROR: Foo Bar  Baz [] []\n",
+        70,
+        "[2026-01-01T00:00:00.000000+00:00] test.ERROR: Foo Bar  Baz [] []\n"
+    ]
+]
