@@ -16,6 +16,7 @@ mod formatter;
 mod handler;
 mod logger_test;
 mod processor;
+mod psr_log_compat_test;
 mod registry_test;
 mod support;
 mod utils_test;

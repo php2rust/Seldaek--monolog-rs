@@ -597,13 +597,13 @@ tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorConf
 tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoNothingIfNoRequestUri	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorDoNothingIfNoRequestUri
 tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoesNotAddUniqueIdIfNotPresent	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorDoesNotAddUniqueIdIfNotPresent
 tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorReturnNullIfNoHttpReferer	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorReturnNullIfNoHttpReferer
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextCanContainAnything	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextExceptionKeyCanBeExceptionOrOtherValues	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextReplacement	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testImplements	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testLogsAtAllLevels	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testObjectCastToString	pending	
-tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testThrowsOnInvalidLevel	pending	
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextCanContainAnything	ported	crates/monolog/tests/psr_log_compat_test.rs::testContextCanContainAnything
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextExceptionKeyCanBeExceptionOrOtherValues	ported	crates/monolog/tests/psr_log_compat_test.rs::testContextExceptionKeyCanBeExceptionOrOtherValues
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextReplacement	ported	crates/monolog/tests/psr_log_compat_test.rs::testContextReplacement
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testImplements	ported	crates/monolog/tests/psr_log_compat_test.rs::testImplements
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testLogsAtAllLevels	ported	crates/monolog/tests/psr_log_compat_test.rs::testLogsAtAllLevels
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testObjectCastToString	n/a: a psr-log message is a Rust &str; a Stringable cannot be passed	
+tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testThrowsOnInvalidLevel	n/a: psr-log LogLevel is a Rust enum; an invalid level cannot be passed	
 tests/Monolog/RegistryTest.php	RegistryTest::testClearClears	ported	crates/monolog/tests/registry_test.rs::testClearClears
 tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnNonExistentLogger	ported	crates/monolog/tests/registry_test.rs::testFailsOnNonExistentLogger
 tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnUnspecifiedReplacement	ported	crates/monolog/tests/registry_test.rs::testFailsOnUnspecifiedReplacement
