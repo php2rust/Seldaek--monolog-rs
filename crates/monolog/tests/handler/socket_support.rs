@@ -41,6 +41,12 @@ impl Memory {
     pub fn contents(&self) -> String {
         String::from_utf8_lossy(&self.data.lock().unwrap()).into_owned()
     }
+
+    /// `fseek($res, 0); fread($res, 1024)`.
+    pub fn read_1024(&self) -> Vec<u8> {
+        let data = self.data.lock().unwrap();
+        data[..data.len().min(1024)].to_vec()
+    }
 }
 
 /// The mocked methods of `setMockHandler()`.

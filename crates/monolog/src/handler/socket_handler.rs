@@ -378,3 +378,41 @@ impl AbstractProcessingHandler for SocketHandler {
 }
 
 processing_handler!(SocketHandler, reset = reset_handler);
+
+/// The methods a `SocketHandler` subclass inherits, for a type with a
+/// `socket: SocketHandler` field: `handler()`, `socket()`, `close()`,
+/// `reset()` and the handler interfaces. The type implements
+/// [`AbstractProcessingHandler`] with its own `write()`
+/// (`generateDataStream()`).
+macro_rules! socket_subclass {
+    ($type:ty) => {
+        impl $type {
+            /// The level, bubbling, processors and formatter.
+            pub const fn handler(&self) -> &$crate::handler::AbstractHandler {
+                self.socket.handler()
+            }
+
+            /// The inherited `SocketHandler` methods: timeouts,
+            /// persistence, chunk size, connection string.
+            pub const fn socket(&self) -> &$crate::handler::SocketHandler {
+                &self.socket
+            }
+
+            /// `close()`.
+            pub fn close(&self) -> Result<(), php_value::Thrown> {
+                self.socket.close()
+            }
+
+            fn reset_handler(&self) {
+                self.socket.handler().reset_processors();
+            }
+        }
+
+        $crate::handler::abstract_processing_handler::processing_handler!(
+            $type,
+            reset = reset_handler
+        );
+    };
+}
+
+pub(crate) use socket_subclass;
