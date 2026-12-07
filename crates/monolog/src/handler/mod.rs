@@ -10,13 +10,16 @@
 mod abstract_handler;
 mod abstract_processing_handler;
 pub mod abstract_syslog_handler;
+mod browser_console_handler;
 mod buffer_handler;
+mod chrome_php_handler;
 pub mod curl;
 mod deduplication_handler;
 mod error_log_handler;
 mod filter_handler;
 pub mod fingers_crossed;
 mod fingers_crossed_handler;
+mod fire_php_handler;
 mod fleep_hook_handler;
 mod flowdock_handler;
 mod group_handler;
@@ -44,6 +47,7 @@ pub mod syslog_udp;
 mod syslog_udp_handler;
 mod telegram_bot_handler;
 mod test_handler;
+pub mod web_request;
 
 use std::any;
 
@@ -51,13 +55,16 @@ use php_value::Thrown;
 
 pub use self::abstract_handler::AbstractHandler;
 pub use self::abstract_processing_handler::{AbstractProcessingHandler, handle_processing};
+pub use self::browser_console_handler::BrowserConsoleHandler;
 pub use self::buffer_handler::{BufferHandler, BufferHandlerOptions};
+pub use self::chrome_php_handler::ChromePHPHandler;
 pub use self::deduplication_handler::{DeduplicationHandler, DeduplicationOptions};
 pub use self::error_log_handler::{ErrorLogHandler, ErrorLogWriter};
 pub use self::filter_handler::{AcceptedLevels, FilterHandler};
 pub use self::fingers_crossed_handler::{
     Activation, FingersCrossedHandler, FingersCrossedOptions, SharedActivationStrategy,
 };
+pub use self::fire_php_handler::FirePHPHandler;
 pub use self::fleep_hook_handler::FleepHookHandler;
 pub use self::flowdock_handler::FlowdockHandler;
 pub use self::group_handler::{FallbackGroupHandler, GroupHandler, WhatFailureGroupHandler};

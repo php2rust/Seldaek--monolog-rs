@@ -343,6 +343,7 @@ dependencies = [
 name = "monolog"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "gethostname",
  "getrandom 0.4.4",
  "md-5",

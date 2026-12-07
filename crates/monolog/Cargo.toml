@@ -13,6 +13,7 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
+base64 = { workspace = true }
 gethostname = { workspace = true }
 getrandom = { workspace = true }
 md-5 = { workspace = true }

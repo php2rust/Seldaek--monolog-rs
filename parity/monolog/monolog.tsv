@@ -188,18 +188,18 @@ tests/Monolog/Handler/AbstractProcessingHandlerTest.php	AbstractProcessingHandle
 tests/Monolog/Handler/AbstractProcessingHandlerTest.php	AbstractProcessingHandlerTest::testPushProcessorWithNonCallable	n/a: the Rust type system rejects a non-callable processor at compile time	
 tests/Monolog/Handler/AmqpHandlerTest.php	AmqpHandlerTest::testHandleAmqpExt	pending	
 tests/Monolog/Handler/AmqpHandlerTest.php	AmqpHandlerTest::testHandlePhpAmqpLib	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testAutolabel	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testConcurrentHandlers	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testContext	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesCarriageReturn	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesHtmlCommentScriptOpenInMessage	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesLineSeparators	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesScriptEndTagInContext	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesScriptEndTagInMessage	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscaping	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testGeneratedScriptContainsNoAngleBracket	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testStyling	pending	
-tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testStylingMultiple	pending	
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testAutolabel	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testAutolabel
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testConcurrentHandlers	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testConcurrentHandlers
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testContext	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testContext
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesCarriageReturn	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testStyling
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesHtmlCommentScriptOpenInMessage	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testStyling
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesLineSeparators	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testStyling
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesScriptEndTagInContext	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testContext
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscapesScriptEndTagInMessage	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testStyling
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testEscaping	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testStyling
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testGeneratedScriptContainsNoAngleBracket	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testGeneratedScriptContainsNoAngleBracket
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testStyling	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testStyling
+tests/Monolog/Handler/BrowserConsoleHandlerTest.php	BrowserConsoleHandlerTest::testStylingMultiple	ported	crates/monolog/tests/handler/browser_console_handler_test.rs::testStyling
 tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testFlush	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testFlush
 tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBufferLimit	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleBufferLimit
 tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleBufferLimitWithFlushOnOverflow	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleBufferLimitWithFlushOnOverflow
@@ -208,9 +208,9 @@ tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleLevel	p
 tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testHandleUsesProcessors	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testHandleUsesProcessors
 tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testPropagatesRecordsAtEndOfRequest	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testPropagatesRecordsAtEndOfRequest
 tests/Monolog/Handler/BufferHandlerTest.php	BufferHandlerTest::testSetHandler	ported	crates/monolog/tests/handler/buffer_handler_test.rs::testSetHandler
-tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testConcurrentHandlers	pending	
-tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeaders	pending	
-tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeadersOverflow	pending	
+tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testConcurrentHandlers	ported	crates/monolog/tests/handler/chrome_php_handler_test.rs::testConcurrentHandlers
+tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeaders	ported	crates/monolog/tests/handler/chrome_php_handler_test.rs::testHeaders
+tests/Monolog/Handler/ChromePHPHandlerTest.php	ChromePHPHandlerTest::testHeadersOverflow	ported	crates/monolog/tests/handler/chrome_php_handler_test.rs::testHeadersOverflow
 tests/Monolog/Handler/CouchDBHandlerTest.php	CouchDBHandlerTest::testHandle	pending	
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfAllRecordsUnderTrigger	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfAllRecordsUnderTrigger
 tests/Monolog/Handler/DeduplicationHandlerTest.php	DeduplicationHandlerTest::testFlushPassthruIfEmptyLog	ported	crates/monolog/tests/handler/deduplication_handler_test.rs::testFlushPassthruIfEmptyLog
@@ -269,8 +269,8 @@ tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::t
 tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testOverrideActivationStrategy	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testOverrideActivationStrategy
 tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testPassthruOnClose	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testPassthruOnClose
 tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testPsrLevelPassthruOnClose	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testPsrLevelPassthruOnClose
-tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testConcurrentHandlers	pending	
-tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testHeaders	pending	
+tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testConcurrentHandlers	ported	crates/monolog/tests/handler/fire_php_handler_test.rs::testConcurrentHandlers
+tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testHeaders	ported	crates/monolog/tests/handler/fire_php_handler_test.rs::testHeaders
 tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testConnectionStringisConstructedCorrectly	ported	crates/monolog/tests/handler/fleep_hook_handler_test.rs::testConnectionStringisConstructedCorrectly
 tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testConstructorSetsExpectedDefaults	ported	crates/monolog/tests/handler/fleep_hook_handler_test.rs::testConstructorSetsExpectedDefaults
 tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testHandlerUsesLineFormatterWhichIgnoresEmptyArrays	ported	crates/monolog/tests/handler/fleep_hook_handler_test.rs::testHandlerUsesLineFormatterWhichIgnoresEmptyArrays
