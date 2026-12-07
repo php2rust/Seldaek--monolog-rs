@@ -1,6 +1,6 @@
 # monolog/monolog at d7059e4c691d05ea1222b5124bed0f961be46e15: upstream file	classes	code lines	status	rust files
-src/Monolog/Attribute/AsMonologProcessor.php	AsMonologProcessor	13	pending	
-src/Monolog/Attribute/WithMonologChannel.php	WithMonologChannel	10	pending	
+src/Monolog/Attribute/AsMonologProcessor.php	AsMonologProcessor	13	ported	crates/monolog/src/attribute/as_monolog_processor.rs
+src/Monolog/Attribute/WithMonologChannel.php	WithMonologChannel	10	ported	crates/monolog/src/attribute/with_monolog_channel.rs
 src/Monolog/DateTimeImmutable.php	DateTimeImmutable	8	pending	
 src/Monolog/ErrorHandler.php	ErrorHandler	209	pending	
 src/Monolog/Formatter/ChromePHPFormatter.php	ChromePHPFormatter	52	ported	crates/monolog/src/formatter/chrome_php_formatter.rs
@@ -118,7 +118,7 @@ src/Monolog/Processor/PsrLogMessageProcessor.php	PsrLogMessageProcessor	50	porte
 src/Monolog/Processor/TagProcessor.php	TagProcessor	26	ported	crates/monolog/src/processor/tag_processor.rs
 src/Monolog/Processor/UidProcessor.php	UidProcessor	32	ported	crates/monolog/src/processor/uid_processor.rs
 src/Monolog/Processor/WebProcessor.php	WebProcessor	61	ported	crates/monolog/src/processor/web_processor.rs
-src/Monolog/Registry.php	Registry	48	pending	
+src/Monolog/Registry.php	Registry	48	ported	crates/monolog/src/registry.rs
 src/Monolog/ResettableInterface.php	ResettableInterface	6	ported	crates/monolog/src/resettable_interface.rs
 src/Monolog/SignalHandler.php	SignalHandler	70	pending	
 src/Monolog/Test/MonologTestCase.php	MonologTestCase	42	ported	crates/monolog/tests/support.rs
