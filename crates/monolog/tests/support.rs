@@ -10,7 +10,7 @@ use monolog::handler::TestHandler;
 use monolog::{
     JsonSerializableDateTimeImmutable, Level, LogRecord, SharedProcessor, processor, shared,
 };
-use php_value::{PhpArray, Thrown, Value};
+use php_value::{PhpArray, Thrown, Value, json};
 
 /// `getRecord()`'s arguments, with its defaults.
 pub struct Record {
@@ -150,4 +150,22 @@ pub fn get_multiple_records() -> Vec<LogRecord> {
         get_record(Level::Warning, "warning"),
         get_record(Level::Error, "error"),
     ]
+}
+
+/// `json_decode($json, true)`.
+pub fn json_decode(json: &str) -> PhpArray {
+    match json::decode_assoc(json.as_bytes(), 512, false).unwrap() {
+        Value::Array(array) => array,
+        other => panic!("not an array: {other:?}"),
+    }
+}
+
+/// `$array[$key]`.
+pub fn get(array: &PhpArray, key: &str) -> Value {
+    array.get(&key.into()).cloned().unwrap_or_default()
+}
+
+/// `new \DateTimeImmutable("@0")`, as a record date.
+pub fn epoch() -> JsonSerializableDateTimeImmutable {
+    date("@0")
 }

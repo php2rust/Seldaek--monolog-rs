@@ -6,15 +6,28 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/FormatterInterface.php
 
+mod fluentd_formatter;
+mod google_cloud_logging_formatter;
 mod json_formatter;
+mod json_subclass;
 mod line_formatter;
+mod loggly_formatter;
+mod logmatic_formatter;
+mod logstash_formatter;
 mod normalizer_formatter;
+mod scalar_formatter;
 
 use php_value::{Thrown, Value};
 
+pub use self::fluentd_formatter::FluentdFormatter;
+pub use self::google_cloud_logging_formatter::GoogleCloudLoggingFormatter;
 pub use self::json_formatter::{BatchMode, JsonFormatter};
 pub use self::line_formatter::{LineFormatter, StacktracesParser};
+pub use self::loggly_formatter::LogglyFormatter;
+pub use self::logmatic_formatter::LogmaticFormatter;
+pub use self::logstash_formatter::LogstashFormatter;
 pub use self::normalizer_formatter::NormalizerFormatter;
+pub use self::scalar_formatter::ScalarFormatter;
 use crate::LogRecord;
 
 /// Formats records (`FormatterInterface`).
