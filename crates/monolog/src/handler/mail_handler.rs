@@ -1,0 +1,81 @@
+//! `MailHandler`: the base of the handlers that send records by mail.
+//! A batch goes out as one mail.
+//!
+//! PHP's abstract class is the [`MailHandler`] trait. A mailer
+//! implements [`AbstractProcessingHandler`] with this module's
+//! [`handle_batch`], [`write`] and [`default_formatter`].
+//!
+//! Upstream: monolog/monolog src/Monolog/Handler/MailHandler.php
+
+use php_value::{Thrown, ops};
+
+use super::AbstractProcessingHandler;
+use crate::formatter::HtmlFormatter;
+use crate::{LogRecord, SharedFormatter, shared};
+
+/// `MailHandler`'s abstract method.
+pub trait MailHandler: AbstractProcessingHandler {
+    /// `send($content, $records)`: sends a mail with `content` for
+    /// `records`.
+    fn send(&self, content: &[u8], records: &[LogRecord]) -> Result<(), Thrown>;
+}
+
+/// `handleBatch($records)`: the records at or above the handler's
+/// level, processed, formatted together and sent as one mail.
+pub fn handle_batch<H>(handler: &H, records: Vec<LogRecord>) -> Result<(), Thrown>
+where
+    H: MailHandler + ?Sized,
+{
+    let base = handler.base();
+    let mut messages = Vec::new();
+    for record in records {
+        if record.level.is_lower_than(base.get_level()) {
+            continue;
+        }
+        let record = if base.has_processors() {
+            base.process_record(record)?
+        } else {
+            record
+        };
+        messages.push(record);
+    }
+    if !messages.is_empty() {
+        let content = ops::to_string(&handler.get_formatter()?.format_batch(&messages)?)?;
+        handler.send(content.as_bytes(), &messages)?;
+    }
+    Ok(())
+}
+
+/// `write($record)`: one mail for the record.
+pub fn write<H>(handler: &H, record: LogRecord) -> Result<(), Thrown>
+where
+    H: MailHandler + ?Sized,
+{
+    let content = ops::to_string(&record.formatted)?;
+    handler.send(content.as_bytes(), &[record])
+}
+
+/// `getHighestRecord($records)`: the first record of the highest level.
+pub fn get_highest_record(records: &[LogRecord]) -> Option<&LogRecord> {
+    let mut highest: Option<&LogRecord> = None;
+    for record in records {
+        if highest.is_none_or(|h| record.level.is_higher_than(h.level)) {
+            highest = Some(record);
+        }
+    }
+    highest
+}
+
+/// `isHtmlBody($body)`: the body starts with `<`.
+pub fn is_html_body(body: &[u8]) -> bool {
+    body.first() == Some(&b'<')
+}
+
+/// `getDefaultFormatter()`: an [`HtmlFormatter`].
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "the getDefaultFormatter() signature"
+)]
+pub fn default_formatter() -> Result<SharedFormatter, Thrown> {
+    Ok(shared(HtmlFormatter::new(None)))
+}
