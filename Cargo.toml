@@ -18,7 +18,9 @@ base64 = "0.23.1"
 gethostname = "1.1.0"
 getrandom = "0.4.4"
 lettre = { version = "0.11.25", default-features = false, features = ["builder"] }
+bson = "3.1.0"
 md-5 = "0.11.0"
+mongodb = { version = "3.10.2", default-features = false, features = ["bson-3", "compat-3-0-0", "dns-resolver", "rustls-tls", "sync"] }
 redis = { version = "1.8.4", default-features = false }
 redis-test = { version = "1.0.4", default-features = false }
 memory-stats = { version = "1.2.0", features = ["always_use_statm"] }

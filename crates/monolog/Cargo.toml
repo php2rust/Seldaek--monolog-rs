@@ -14,11 +14,13 @@ path = "tests/main.rs"
 
 [dependencies]
 base64 = { workspace = true }
+bson = { workspace = true }
 gethostname = { workspace = true }
 getrandom = { workspace = true }
 lettre = { workspace = true }
 md-5 = { workspace = true }
 memory-stats = { workspace = true }
+mongodb = { workspace = true, optional = true }
 redis = { workspace = true }
 php-date = { workspace = true }
 php-regex = { workspace = true }
@@ -28,6 +30,10 @@ rustls = { workspace = true }
 sysinfo = { workspace = true }
 ureq = { workspace = true }
 webpki-roots = { workspace = true }
+
+[features]
+# Adapters from the handlers' client traits to real clients.
+mongodb = ["dep:mongodb"]
 
 [dev-dependencies]
 redis-test = { workspace = true }
