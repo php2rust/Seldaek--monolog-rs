@@ -271,11 +271,11 @@ tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::t
 tests/Monolog/Handler/FingersCrossedHandlerTest.php	FingersCrossedHandlerTest::testPsrLevelPassthruOnClose	ported	crates/monolog/tests/handler/fingers_crossed_handler_test.rs::testPsrLevelPassthruOnClose
 tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testConcurrentHandlers	pending	
 tests/Monolog/Handler/FirePHPHandlerTest.php	FirePHPHandlerTest::testHeaders	pending	
-tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testConnectionStringisConstructedCorrectly	pending	
-tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testConstructorSetsExpectedDefaults	pending	
-tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testHandlerUsesLineFormatterWhichIgnoresEmptyArrays	pending	
-tests/Monolog/Handler/FlowdockHandlerTest.php	FlowdockHandlerTest::testWriteContent	pending	
-tests/Monolog/Handler/FlowdockHandlerTest.php	FlowdockHandlerTest::testWriteHeader	pending	
+tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testConnectionStringisConstructedCorrectly	ported	crates/monolog/tests/handler/fleep_hook_handler_test.rs::testConnectionStringisConstructedCorrectly
+tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testConstructorSetsExpectedDefaults	ported	crates/monolog/tests/handler/fleep_hook_handler_test.rs::testConstructorSetsExpectedDefaults
+tests/Monolog/Handler/FleepHookHandlerTest.php	FleepHookHandlerTest::testHandlerUsesLineFormatterWhichIgnoresEmptyArrays	ported	crates/monolog/tests/handler/fleep_hook_handler_test.rs::testHandlerUsesLineFormatterWhichIgnoresEmptyArrays
+tests/Monolog/Handler/FlowdockHandlerTest.php	FlowdockHandlerTest::testWriteContent	ported	crates/monolog/tests/handler/flowdock_handler_test.rs::testWriteContent
+tests/Monolog/Handler/FlowdockHandlerTest.php	FlowdockHandlerTest::testWriteHeader	ported	crates/monolog/tests/handler/flowdock_handler_test.rs::testWriteHeader
 tests/Monolog/Handler/FrankenPhpHandlerE2ETest.php	FrankenPhpHandlerE2ETest::testFrankenPhpLogHandlerWritesStructuredLogs	pending	
 tests/Monolog/Handler/FrankenPhpHandlerTest.php	FrankenPhpHandlerTest::testConstructorThrowsWhenFrankenPhpIsNotAvailable	pending	
 tests/Monolog/Handler/FrankenPhpHandlerTest.php	FrankenPhpHandlerTest::testGetDefaultFormatterReturnsNormalizerFormatter	pending	
@@ -296,10 +296,10 @@ tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testProcessorsDoNot
 tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testHandle	ported	crates/monolog/tests/handler/handler_wrapper_test.rs::testHandle
 tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testHandleBatch	ported	crates/monolog/tests/handler/handler_wrapper_test.rs::testHandleBatch
 tests/Monolog/Handler/HandlerWrapperTest.php	HandlerWrapperTest::testIsHandling	ported	crates/monolog/tests/handler/handler_wrapper_test.rs::testIsHandling
-tests/Monolog/Handler/InsightOpsHandlerTest.php	InsightOpsHandlerTest::testWriteBatchContent	pending	
-tests/Monolog/Handler/InsightOpsHandlerTest.php	InsightOpsHandlerTest::testWriteContent	pending	
-tests/Monolog/Handler/LogEntriesHandlerTest.php	LogEntriesHandlerTest::testWriteBatchContent	pending	
-tests/Monolog/Handler/LogEntriesHandlerTest.php	LogEntriesHandlerTest::testWriteContent	pending	
+tests/Monolog/Handler/InsightOpsHandlerTest.php	InsightOpsHandlerTest::testWriteBatchContent	ported	crates/monolog/tests/handler/insight_ops_handler_test.rs::testWriteBatchContent
+tests/Monolog/Handler/InsightOpsHandlerTest.php	InsightOpsHandlerTest::testWriteContent	ported	crates/monolog/tests/handler/insight_ops_handler_test.rs::testWriteContent
+tests/Monolog/Handler/LogEntriesHandlerTest.php	LogEntriesHandlerTest::testWriteBatchContent	ported	crates/monolog/tests/handler/log_entries_handler_test.rs::testWriteBatchContent
+tests/Monolog/Handler/LogEntriesHandlerTest.php	LogEntriesHandlerTest::testWriteContent	ported	crates/monolog/tests/handler/log_entries_handler_test.rs::testWriteContent
 tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testAngerLevelIsConfigurable	pending	
 tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testComplaintUsesConfiguredChannel	pending	
 tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testHungryMonsterGetsAngryOnClose	pending	
@@ -309,8 +309,8 @@ tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testReset
 tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testWantsContextChipsIgnoresPlainRecords	pending	
 tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testWantsContextChipsIsSatisfiedByRecordsWithContext	pending	
 tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testWellFedMonsterStaysQuiet	pending	
-tests/Monolog/Handler/LogmaticHandlerTest.php	LogmaticHandlerTest::testWriteBatchContent	pending	
-tests/Monolog/Handler/LogmaticHandlerTest.php	LogmaticHandlerTest::testWriteContent	pending	
+tests/Monolog/Handler/LogmaticHandlerTest.php	LogmaticHandlerTest::testWriteBatchContent	ported	crates/monolog/tests/handler/logmatic_handler_test.rs::testWriteBatchContent
+tests/Monolog/Handler/LogmaticHandlerTest.php	LogmaticHandlerTest::testWriteContent	ported	crates/monolog/tests/handler/logmatic_handler_test.rs::testWriteContent
 tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandle	pending	
 tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatch	pending	
 tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatchNotSendsMailIfMessagesAreBelowLevel	pending	
@@ -373,14 +373,14 @@ tests/Monolog/Handler/ProcessHandlerTest.php	ProcessHandlerTest::testWritingWith
 tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testFormatter	ported	crates/monolog/tests/handler/psr_handler_test.rs::testFormatter
 tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testHandlesAllLevels	ported	crates/monolog/tests/handler/psr_handler_test.rs::testHandlesAllLevels
 tests/Monolog/Handler/PsrHandlerTest.php	PsrHandlerTest::testIncludeExtra	ported	crates/monolog/tests/handler/psr_handler_test.rs::testIncludeExtra
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteContent	pending	
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteHeader	pending	
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteToMultipleUsers	pending	
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithComplexMessage	pending	
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithComplexTitle	pending	
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithEmergencyPriority	pending	
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithHighPriority	pending	
-tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithTooLongMessage	pending	
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteContent	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteContent
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteHeader	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteHeader
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteToMultipleUsers	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteToMultipleUsers
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithComplexMessage	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithComplexMessage
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithComplexTitle	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithComplexTitle
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithEmergencyPriority	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithEmergencyPriority
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithHighPriority	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithHighPriority
+tests/Monolog/Handler/PushoverHandlerTest.php	PushoverHandlerTest::testWriteWithTooLongMessage	ported	crates/monolog/tests/handler/pushover_handler_test.rs::testWriteWithTooLongMessage
 tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testConstructorShouldWorkWithPredis	pending	
 tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testConstructorShouldWorkWithRedis	pending	
 tests/Monolog/Handler/RedisHandlerTest.php	RedisHandlerTest::testPredisHandle	pending	
@@ -407,58 +407,58 @@ tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testR
 tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testRotationWithFolderByDate	ported	crates/monolog/tests/handler/rotating_file_handler_test.rs::testRotationWithFolderByDate
 tests/Monolog/Handler/RotatingFileHandlerTest.php	RotatingFileHandlerTest::testWritesThroughAStreamWrapperWithoutASubdirectory	n/a: PHP stream wrappers (stream_wrapper_register) have no Rust equivalent	
 tests/Monolog/Handler/SamplingHandlerTest.php	SamplingHandlerTest::testHandle	ported	crates/monolog/tests/handler/sampling_handler_test.rs::testHandle
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsChannel	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsCustomUsername	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsFallbackAndTextToAttachment	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsIcon	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsLongAttachmentWithContextAndExtra	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsLongAttachmentWithoutContextAndExtra	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsOneAttachment	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsShortAttachmentWithContextAndExtra	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsShortAttachmentWithoutContextAndExtra	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsTimestampToAttachment	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAttachmentsNotPresentIfNoAttachment	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testContextHasException	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testExcludeExtraAndContextFields	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testGetAttachmentColor	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testMapsLevelToColorAttachmentColor	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testNoIcon	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testNoUsernameByDefault	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testStringify	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testTextEqualsFormatterOutput	pending	
-tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testTextEqualsMessageIfNoAttachment	pending	
-tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContent	pending	
-tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentUsesFormatterIfProvided	pending	
-tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithColors	pending	
-tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithEmoji	pending	
-tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithPlainTextMessage	pending	
-tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteHeader	pending	
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsChannel	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsChannel
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsCustomUsername	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsCustomUsername
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsFallbackAndTextToAttachment	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsFallbackAndTextToAttachment
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsIcon	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsIcon
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsLongAttachmentWithContextAndExtra	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsLongAttachmentWithContextAndExtra
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsLongAttachmentWithoutContextAndExtra	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsLongAttachmentWithoutContextAndExtra
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsOneAttachment	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsOneAttachment
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsShortAttachmentWithContextAndExtra	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsShortAttachmentWithContextAndExtra
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsShortAttachmentWithoutContextAndExtra	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsShortAttachmentWithoutContextAndExtra
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAddsTimestampToAttachment	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAddsTimestampToAttachment
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testAttachmentsNotPresentIfNoAttachment	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testAttachmentsNotPresentIfNoAttachment
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testContextHasException	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testContextHasException
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testExcludeExtraAndContextFields	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testExcludeExtraAndContextFields
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testGetAttachmentColor	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testGetAttachmentColor
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testMapsLevelToColorAttachmentColor	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testMapsLevelToColorAttachmentColor
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testNoIcon	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testNoIcon
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testNoUsernameByDefault	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testNoUsernameByDefault
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testStringify	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testStringify
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testTextEqualsFormatterOutput	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testTextEqualsFormatterOutput
+tests/Monolog/Handler/Slack/SlackRecordTest.php	SlackRecordTest::testTextEqualsMessageIfNoAttachment	ported	crates/monolog/tests/handler/slack/slack_record_test.rs::testTextEqualsMessageIfNoAttachment
+tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContent	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteContent
+tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentUsesFormatterIfProvided	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteContentUsesFormatterIfProvided
+tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithColors	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteContentWithColors
+tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithEmoji	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteContentWithEmoji
+tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteContentWithPlainTextMessage	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteContentWithPlainTextMessage
+tests/Monolog/Handler/SlackHandlerTest.php	SlackHandlerTest::testWriteHeader	ported	crates/monolog/tests/handler/slack_handler_test.rs::testWriteHeader
 tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorFull	pending	
 tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorFullWithAttachment	pending	
 tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testConstructorMinimal	pending	
 tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testGetFormatter	pending	
 tests/Monolog/Handler/SlackWebhookHandlerTest.php	SlackWebhookHandlerTest::testSetFormatter	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testAvoidInfiniteLoopWhenNoDataIsWrittenForAWritingTimeoutSeconds	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testBadConnectionTimeout	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testBadTimeout	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testClose	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testCloseDoesNotClosePersistentSocket	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownIfCannotSetChunkSize	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownIfCannotSetTimeout	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownOnFsockopenError	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownOnPfsockopenError	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testInvalidHostname	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetChunkSize	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetConnectionString	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetConnectionTimeout	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetTimeout	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetWritingTimeout	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteFailsIfStreamTimesOut	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteFailsOnIfFwriteReturnsFalse	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteFailsOnIncompleteWrite	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteWithMemoryFile	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteWithMock	pending	
-tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWritingTimeoutIsActuallyWaitedOutBeforeThrowing	pending	
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testAvoidInfiniteLoopWhenNoDataIsWrittenForAWritingTimeoutSeconds	ported	crates/monolog/tests/handler/socket_handler_test.rs::testAvoidInfiniteLoopWhenNoDataIsWrittenForAWritingTimeoutSeconds
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testBadConnectionTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testBadConnectionTimeout
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testBadTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testBadTimeout
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testClose	ported	crates/monolog/tests/handler/socket_handler_test.rs::testClose
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testCloseDoesNotClosePersistentSocket	ported	crates/monolog/tests/handler/socket_handler_test.rs::testCloseDoesNotClosePersistentSocket
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownIfCannotSetChunkSize	ported	crates/monolog/tests/handler/socket_handler_test.rs::testExceptionIsThrownIfCannotSetChunkSize
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownIfCannotSetTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testExceptionIsThrownIfCannotSetTimeout
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownOnFsockopenError	ported	crates/monolog/tests/handler/socket_handler_test.rs::testExceptionIsThrownOnFsockopenError
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testExceptionIsThrownOnPfsockopenError	ported	crates/monolog/tests/handler/socket_handler_test.rs::testExceptionIsThrownOnPfsockopenError
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testInvalidHostname	ported	crates/monolog/tests/handler/socket_handler_test.rs::testInvalidHostname
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetChunkSize	ported	crates/monolog/tests/handler/socket_handler_test.rs::testSetChunkSize
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetConnectionString	ported	crates/monolog/tests/handler/socket_handler_test.rs::testSetConnectionString
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetConnectionTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testSetConnectionTimeout
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testSetTimeout
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testSetWritingTimeout	ported	crates/monolog/tests/handler/socket_handler_test.rs::testSetWritingTimeout
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteFailsIfStreamTimesOut	ported	crates/monolog/tests/handler/socket_handler_test.rs::testWriteFailsIfStreamTimesOut
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteFailsOnIfFwriteReturnsFalse	ported	crates/monolog/tests/handler/socket_handler_test.rs::testWriteFailsOnIfFwriteReturnsFalse
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteFailsOnIncompleteWrite	ported	crates/monolog/tests/handler/socket_handler_test.rs::testWriteFailsOnIncompleteWrite
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteWithMemoryFile	ported	crates/monolog/tests/handler/socket_handler_test.rs::testWriteWithMemoryFile
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteWithMock	ported	crates/monolog/tests/handler/socket_handler_test.rs::testWriteWithMock
+tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWritingTimeoutIsActuallyWaitedOutBeforeThrowing	ported	crates/monolog/tests/handler/socket_handler_test.rs::testWritingTimeoutIsActuallyWaitedOutBeforeThrowing
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testClose	ported	crates/monolog/tests/handler/stream_handler_test.rs::testClose
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testCloseKeepsExternalHandlersOpen	ported	crates/monolog/tests/handler/stream_handler_test.rs::testCloseKeepsExternalHandlersOpen
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testNonBlockingStreamDoesNotTruncateWrites	pending	
