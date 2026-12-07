@@ -23,6 +23,7 @@ mod fingers_crossed_handler_test;
 mod fire_php_handler_test;
 mod fleep_hook_handler_test;
 mod flowdock_handler_test;
+mod gelf_handler_test;
 mod group_handler_test;
 mod handler_wrapper_test;
 mod insight_ops_handler_test;

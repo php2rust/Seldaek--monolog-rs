@@ -9,7 +9,7 @@ src/Monolog/Formatter/ElasticsearchFormatter.php	ElasticsearchFormatter	34	porte
 src/Monolog/Formatter/FlowdockFormatter.php	FlowdockFormatter	64	ported	crates/monolog/src/formatter/flowdock_formatter.rs
 src/Monolog/Formatter/FluentdFormatter.php	FluentdFormatter	41	ported	crates/monolog/src/formatter/fluentd_formatter.rs
 src/Monolog/Formatter/FormatterInterface.php	FormatterInterface	8	ported	crates/monolog/src/formatter/mod.rs
-src/Monolog/Formatter/GelfMessageFormatter.php	GelfMessageFormatter	90	pending	
+src/Monolog/Formatter/GelfMessageFormatter.php	GelfMessageFormatter	90	ported	crates/monolog/src/formatter/gelf_message_formatter.rs
 src/Monolog/Formatter/GoogleCloudLoggingFormatter.php	GoogleCloudLoggingFormatter	15	ported	crates/monolog/src/formatter/google_cloud_logging_formatter.rs
 src/Monolog/Formatter/HtmlFormatter.php	HtmlFormatter	79	ported	crates/monolog/src/formatter/html_formatter.rs
 src/Monolog/Formatter/JsonFormatter.php	JsonFormatter	131	ported	crates/monolog/src/formatter/json_formatter.rs crates/monolog/src/formatter/json_subclass.rs
@@ -52,7 +52,7 @@ src/Monolog/Handler/FlowdockHandler.php	FlowdockHandler	70	ported	crates/monolog
 src/Monolog/Handler/FormattableHandlerInterface.php	FormattableHandlerInterface	8	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/FormattableHandlerTrait.php	FormattableHandlerTrait	24	ported	crates/monolog/src/handler/abstract_handler.rs
 src/Monolog/Handler/FrankenPhpHandler.php	FrankenPhpHandler	44	pending	
-src/Monolog/Handler/GelfHandler.php	GelfHandler	24	pending	
+src/Monolog/Handler/GelfHandler.php	GelfHandler	24	ported	crates/monolog/src/handler/gelf_handler.rs
 src/Monolog/Handler/GroupHandler.php	GroupHandler	78	ported	crates/monolog/src/handler/group_handler.rs
 src/Monolog/Handler/Handler.php	Handler	26	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/HandlerInterface.php	HandlerInterface	10	ported	crates/monolog/src/handler/mod.rs

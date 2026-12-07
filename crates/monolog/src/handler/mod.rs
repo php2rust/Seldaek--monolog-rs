@@ -29,6 +29,7 @@ mod fingers_crossed_handler;
 mod fire_php_handler;
 mod fleep_hook_handler;
 mod flowdock_handler;
+mod gelf_handler;
 mod group_handler;
 mod handler_wrapper;
 mod insight_ops_handler;
@@ -92,6 +93,7 @@ pub use self::fingers_crossed_handler::{
 pub use self::fire_php_handler::FirePHPHandler;
 pub use self::fleep_hook_handler::FleepHookHandler;
 pub use self::flowdock_handler::FlowdockHandler;
+pub use self::gelf_handler::GelfHandler;
 pub use self::group_handler::{FallbackGroupHandler, GroupHandler, WhatFailureGroupHandler};
 pub use self::handler_wrapper::HandlerWrapper;
 pub use self::insight_ops_handler::InsightOpsHandler;
