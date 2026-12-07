@@ -561,42 +561,42 @@ tests/Monolog/LoggerTest.php	LoggerTest::testTimezoneIsRespectedInOtherTimezone	
 tests/Monolog/LoggerTest.php	LoggerTest::testTimezoneIsRespectedInUTC	ported	crates/monolog/tests/logger_test.rs::testTimezoneIsRespectedInUTC
 tests/Monolog/LoggerTest.php	LoggerTest::testUseMicrosecondTimestamps	ported	crates/monolog/tests/logger_test.rs::testUseMicrosecondTimestamps
 tests/Monolog/LoggerTest.php	LoggerTest::testWithName	ported	crates/monolog/tests/logger_test.rs::testWithName
-tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testClosureReturnsNotArray	pending	
-tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testClosureThrows	pending	
-tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testReplace	pending	
-tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testSkip	pending	
-tests/Monolog/Processor/GitProcessorTest.php	GitProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/GitProcessorTest.php	GitProcessorTest::testProcessorWithLevel	pending	
-tests/Monolog/Processor/HostnameProcessorTest.php	HostnameProcessorTest::testProcessor	pending	
+tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testClosureReturnsNotArray	ported	crates/monolog/tests/processor/closure_context_processor_test.rs::testClosureReturnsNotArray
+tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testClosureThrows	ported	crates/monolog/tests/processor/closure_context_processor_test.rs::testClosureThrows
+tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testReplace	ported	crates/monolog/tests/processor/closure_context_processor_test.rs::testReplace
+tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorTest::testSkip	ported	crates/monolog/tests/processor/closure_context_processor_test.rs::testSkip
+tests/Monolog/Processor/GitProcessorTest.php	GitProcessorTest::testProcessor	ported	crates/monolog/tests/processor/git_processor_test.rs::testProcessor
+tests/Monolog/Processor/GitProcessorTest.php	GitProcessorTest::testProcessorWithLevel	ported	crates/monolog/tests/processor/git_processor_test.rs::testProcessorWithLevel
+tests/Monolog/Processor/HostnameProcessorTest.php	HostnameProcessorTest::testProcessor	ported	crates/monolog/tests/processor/hostname_processor_test.rs::testProcessor
 tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelEqual	pending	
 tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelHigher	pending	
 tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelTooLow	pending	
 tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testProcessorFromClass	pending	
 tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testProcessorFromFunc	pending	
 tests/Monolog/Processor/IntrospectionProcessorTest.php	Tester::test	pending	
-tests/Monolog/Processor/LoadAverageProcessorTest.php	LoadAverageProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/LoadAverageProcessorTest.php	LoadAverageProcessorTest::testProcessorWithInvalidAvgSystemLoad	pending	
-tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	MemoryPeakUsageProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	MemoryPeakUsageProcessorTest::testProcessorWithoutFormatting	pending	
-tests/Monolog/Processor/MemoryUsageProcessorTest.php	MemoryUsageProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/MemoryUsageProcessorTest.php	MemoryUsageProcessorTest::testProcessorWithoutFormatting	pending	
+tests/Monolog/Processor/LoadAverageProcessorTest.php	LoadAverageProcessorTest::testProcessor	ported	crates/monolog/tests/processor/load_average_processor_test.rs::testProcessor
+tests/Monolog/Processor/LoadAverageProcessorTest.php	LoadAverageProcessorTest::testProcessorWithInvalidAvgSystemLoad	ported	crates/monolog/tests/processor/load_average_processor_test.rs::testProcessorWithInvalidAvgSystemLoad
+tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	MemoryPeakUsageProcessorTest::testProcessor	ported	crates/monolog/tests/processor/memory_peak_usage_processor_test.rs::testProcessor
+tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	MemoryPeakUsageProcessorTest::testProcessorWithoutFormatting	ported	crates/monolog/tests/processor/memory_peak_usage_processor_test.rs::testProcessorWithoutFormatting
+tests/Monolog/Processor/MemoryUsageProcessorTest.php	MemoryUsageProcessorTest::testProcessor	ported	crates/monolog/tests/processor/memory_usage_processor_test.rs::testProcessor
+tests/Monolog/Processor/MemoryUsageProcessorTest.php	MemoryUsageProcessorTest::testProcessorWithoutFormatting	ported	crates/monolog/tests/processor/memory_usage_processor_test.rs::testProcessorWithoutFormatting
 tests/Monolog/Processor/MercurialProcessorTest.php	MercurialProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/ProcessIdProcessorTest.php	ProcessIdProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testCustomDateFormat	pending	
-tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testReplacement	pending	
-tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testReplacementWithContextRemoval	pending	
-tests/Monolog/Processor/TagProcessorTest.php	TagProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/TagProcessorTest.php	TagProcessorTest::testProcessorTagModification	pending	
-tests/Monolog/Processor/UidProcessorTest.php	UidProcessorTest::testGetUid	pending	
-tests/Monolog/Processor/UidProcessorTest.php	UidProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testInvalidData	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessor	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorAddsOnlyRequestedExtraFields	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorAddsOnlyRequestedExtraFieldsIncludingOptionalFields	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorConfiguringOfExtraFields	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoNothingIfNoRequestUri	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoesNotAddUniqueIdIfNotPresent	pending	
-tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorReturnNullIfNoHttpReferer	pending	
+tests/Monolog/Processor/ProcessIdProcessorTest.php	ProcessIdProcessorTest::testProcessor	ported	crates/monolog/tests/processor/process_id_processor_test.rs::testProcessor
+tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testCustomDateFormat	ported	crates/monolog/tests/processor/psr_log_message_processor_test.rs::testCustomDateFormat
+tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testReplacement	ported	crates/monolog/tests/processor/psr_log_message_processor_test.rs::testReplacement
+tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testReplacementWithContextRemoval	ported	crates/monolog/tests/processor/psr_log_message_processor_test.rs::testReplacementWithContextRemoval
+tests/Monolog/Processor/TagProcessorTest.php	TagProcessorTest::testProcessor	ported	crates/monolog/tests/processor/tag_processor_test.rs::testProcessor
+tests/Monolog/Processor/TagProcessorTest.php	TagProcessorTest::testProcessorTagModification	ported	crates/monolog/tests/processor/tag_processor_test.rs::testProcessorTagModification
+tests/Monolog/Processor/UidProcessorTest.php	UidProcessorTest::testGetUid	ported	crates/monolog/tests/processor/uid_processor_test.rs::testGetUid
+tests/Monolog/Processor/UidProcessorTest.php	UidProcessorTest::testProcessor	ported	crates/monolog/tests/processor/uid_processor_test.rs::testProcessor
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testInvalidData	n/a: the Rust type system rejects server data that is not an array at compile time	
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessor	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessor
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorAddsOnlyRequestedExtraFields	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorAddsOnlyRequestedExtraFields
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorAddsOnlyRequestedExtraFieldsIncludingOptionalFields	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorAddsOnlyRequestedExtraFieldsIncludingOptionalFields
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorConfiguringOfExtraFields	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorConfiguringOfExtraFields
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoNothingIfNoRequestUri	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorDoNothingIfNoRequestUri
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorDoesNotAddUniqueIdIfNotPresent	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorDoesNotAddUniqueIdIfNotPresent
+tests/Monolog/Processor/WebProcessorTest.php	WebProcessorTest::testProcessorReturnNullIfNoHttpReferer	ported	crates/monolog/tests/processor/web_processor_test.rs::testProcessorReturnNullIfNoHttpReferer
 tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextCanContainAnything	pending	
 tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextExceptionKeyCanBeExceptionOrOtherValues	pending	
 tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testContextReplacement	pending	
@@ -620,7 +620,7 @@ tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterSyscallRestar
 tests/Monolog/UtilsTest.php	UtilsTest::testCanonicalizePath	ported	crates/monolog/tests/utils_test.rs::testCanonicalizePath
 tests/Monolog/UtilsTest.php	UtilsTest::testDetectAndCleanUtf8	ported	crates/monolog/tests/utils_test.rs::testDetectAndCleanUtf8
 tests/Monolog/UtilsTest.php	UtilsTest::testExpandIniShorthandBytes	ported	crates/monolog/tests/utils_test.rs::testExpandIniShorthandBytes
-tests/Monolog/UtilsTest.php	UtilsTest::testGetClass	pending	
+tests/Monolog/UtilsTest.php	UtilsTest::testGetClass	ported	crates/monolog/tests/utils_test.rs::testGetClass
 tests/Monolog/UtilsTest.php	UtilsTest::testGetSensitiveParameterNames	pending	
 tests/Monolog/UtilsTest.php	UtilsTest::testHandleJsonErrorFailure	ported	crates/monolog/tests/utils_test.rs::testHandleJsonErrorFailure
 tests/Monolog/UtilsTest.php	UtilsTest::testUnwrapFormatterResolvesNestedWrappers	pending	

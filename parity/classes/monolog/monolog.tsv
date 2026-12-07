@@ -103,21 +103,21 @@ src/Monolog/JsonSerializableDateTimeImmutable.php	JsonSerializableDateTimeImmuta
 src/Monolog/Level.php	Level	102	ported	crates/monolog/src/level.rs
 src/Monolog/LogRecord.php	LogRecord	81	ported	crates/monolog/src/log_record.rs
 src/Monolog/Logger.php	Logger	368	ported	crates/monolog/src/logger.rs
-src/Monolog/Processor/ClosureContextProcessor.php	ClosureContextProcessor	25	pending	
-src/Monolog/Processor/GitProcessor.php	GitProcessor	37	pending	
-src/Monolog/Processor/HostnameProcessor.php	HostnameProcessor	16	pending	
+src/Monolog/Processor/ClosureContextProcessor.php	ClosureContextProcessor	25	ported	crates/monolog/src/processor/closure_context_processor.rs
+src/Monolog/Processor/GitProcessor.php	GitProcessor	37	ported	crates/monolog/src/processor/git_processor.rs
+src/Monolog/Processor/HostnameProcessor.php	HostnameProcessor	16	ported	crates/monolog/src/processor/hostname_processor.rs
 src/Monolog/Processor/IntrospectionProcessor.php	IntrospectionProcessor	68	pending	
-src/Monolog/Processor/LoadAverageProcessor.php	LoadAverageProcessor	34	pending	
-src/Monolog/Processor/MemoryPeakUsageProcessor.php	MemoryPeakUsageProcessor	15	pending	
-src/Monolog/Processor/MemoryProcessor.php	MemoryProcessor	24	pending	
-src/Monolog/Processor/MemoryUsageProcessor.php	MemoryUsageProcessor	15	pending	
-src/Monolog/Processor/MercurialProcessor.php	MercurialProcessor	43	pending	
-src/Monolog/Processor/ProcessIdProcessor.php	ProcessIdProcessor	11	pending	
-src/Monolog/Processor/ProcessorInterface.php	ProcessorInterface	7	ported	crates/monolog/src/processor.rs
-src/Monolog/Processor/PsrLogMessageProcessor.php	PsrLogMessageProcessor	50	pending	
-src/Monolog/Processor/TagProcessor.php	TagProcessor	26	pending	
-src/Monolog/Processor/UidProcessor.php	UidProcessor	32	pending	
-src/Monolog/Processor/WebProcessor.php	WebProcessor	61	pending	
+src/Monolog/Processor/LoadAverageProcessor.php	LoadAverageProcessor	34	ported	crates/monolog/src/processor/load_average_processor.rs
+src/Monolog/Processor/MemoryPeakUsageProcessor.php	MemoryPeakUsageProcessor	15	ported	crates/monolog/src/processor/memory_processor.rs
+src/Monolog/Processor/MemoryProcessor.php	MemoryProcessor	24	ported	crates/monolog/src/processor/memory_processor.rs
+src/Monolog/Processor/MemoryUsageProcessor.php	MemoryUsageProcessor	15	ported	crates/monolog/src/processor/memory_processor.rs
+src/Monolog/Processor/MercurialProcessor.php	MercurialProcessor	43	ported	crates/monolog/src/processor/mercurial_processor.rs
+src/Monolog/Processor/ProcessIdProcessor.php	ProcessIdProcessor	11	ported	crates/monolog/src/processor/process_id_processor.rs
+src/Monolog/Processor/ProcessorInterface.php	ProcessorInterface	7	ported	crates/monolog/src/processor/mod.rs
+src/Monolog/Processor/PsrLogMessageProcessor.php	PsrLogMessageProcessor	50	ported	crates/monolog/src/processor/psr_log_message_processor.rs
+src/Monolog/Processor/TagProcessor.php	TagProcessor	26	ported	crates/monolog/src/processor/tag_processor.rs
+src/Monolog/Processor/UidProcessor.php	UidProcessor	32	ported	crates/monolog/src/processor/uid_processor.rs
+src/Monolog/Processor/WebProcessor.php	WebProcessor	61	ported	crates/monolog/src/processor/web_processor.rs
 src/Monolog/Registry.php	Registry	48	pending	
 src/Monolog/ResettableInterface.php	ResettableInterface	6	ported	crates/monolog/src/resettable_interface.rs
 src/Monolog/SignalHandler.php	SignalHandler	70	pending	
