@@ -1,1 +1,6 @@
-# No non-Composer upstream sources.
+# Other upstream sources, at a tag or a commit, checked out at
+# upstream/<name> by scripts/fetch-upstream.sh.
+# graylog2/gelf-php 2.0.2: the GELF library behind GelfHandler, ported in
+# crates/gelf (no Rust crate does the same job).
+# name	repository	tag or commit
+graylog2/gelf-php	https://github.com/bzikarsky/gelf-php.git	d592ca54e81f1d678470e100788e87e319bd923b
