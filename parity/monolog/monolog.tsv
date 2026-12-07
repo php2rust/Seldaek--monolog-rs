@@ -25,14 +25,14 @@ tests/Monolog/Formatter/FlowdockFormatterTest.php	FlowdockFormatterTest::testFor
 tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testConstruct	ported	crates/monolog/tests/formatter/fluentd_formatter_test.rs::testConstruct
 tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testFormat	ported	crates/monolog/tests/formatter/fluentd_formatter_test.rs::testFormat
 tests/Monolog/Formatter/FluentdFormatterTest.php	FluentdFormatterTest::testFormatWithTag	ported	crates/monolog/tests/formatter/fluentd_formatter_test.rs::testFormatWithTag
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testDefaultFormatter	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContext	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContextContainingException	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithExtra	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithFileAndLine	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeCyrillicData	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeData	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
-tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithUnlimitedLength	n/a: needs graylog2/gelf-php (Gelf\Message), which has no Rust port	
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testDefaultFormatter	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testDefaultFormatter
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContext	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testFormatWithContext
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithContextContainingException	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testFormatWithContextContainingException
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithExtra	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testFormatWithExtra
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithFileAndLine	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testFormatWithFileAndLine
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeCyrillicData	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testFormatWithLargeCyrillicData
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithLargeData	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testFormatWithLargeData
+tests/Monolog/Formatter/GelfMessageFormatterTest.php	GelfMessageFormatterTest::testFormatWithUnlimitedLength	ported	crates/monolog/tests/formatter/gelf_message_formatter_test.rs::testFormatWithUnlimitedLength
 tests/Monolog/Formatter/GoogleCloudLoggingFormatterTest.php	GoogleCloudLoggingFormatterTest::formatIntroducesLogSeverity	ported	crates/monolog/tests/formatter/google_cloud_logging_formatter_test.rs::formatIntroducesLogSeverity
 tests/Monolog/Formatter/GoogleCloudLoggingFormatterTest.php	GoogleCloudLoggingFormatterTest::formatProvidesRfc3339Timestamps	ported	crates/monolog/tests/formatter/google_cloud_logging_formatter_test.rs::formatProvidesRfc3339Timestamps
 tests/Monolog/Formatter/JsonFormatterTest.php	JsonFormatterTest::testBasePathWithException	ported	crates/monolog/tests/formatter/json_formatter_test.rs::testBasePathWithException
@@ -281,10 +281,10 @@ tests/Monolog/Handler/FrankenPhpHandlerTest.php	FrankenPhpHandlerTest::testConst
 tests/Monolog/Handler/FrankenPhpHandlerTest.php	FrankenPhpHandlerTest::testGetDefaultFormatterReturnsNormalizerFormatter	pending	
 tests/Monolog/Handler/FrankenPhpHandlerTest.php	FrankenPhpHandlerTest::testToFrankenPhpLevel	pending	
 tests/Monolog/Handler/FrankenPhpHandlerTest.php	FrankenPhpHandlerTest::testWrite	pending	
-tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testConstruct	pending	
-tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testDebug	pending	
-tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testInjectedGelfMessageFormatter	pending	
-tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testWarning	pending	
+tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testConstruct	ported	crates/monolog/tests/handler/gelf_handler_test.rs::testConstruct
+tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testDebug	ported	crates/monolog/tests/handler/gelf_handler_test.rs::testDebug
+tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testInjectedGelfMessageFormatter	ported	crates/monolog/tests/handler/gelf_handler_test.rs::testInjectedGelfMessageFormatter
+tests/Monolog/Handler/GelfHandlerTest.php	GelfHandlerTest::testWarning	ported	crates/monolog/tests/handler/gelf_handler_test.rs::testWarning
 tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testConstructorOnlyTakesHandler	n/a: the Rust type system rejects a group element that is not a handler at compile time	
 tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandle	ported	crates/monolog/tests/handler/group_handler_test.rs::testHandle
 tests/Monolog/Handler/GroupHandlerTest.php	GroupHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/group_handler_test.rs::testHandleBatch

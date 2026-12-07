@@ -21,6 +21,8 @@ documented scope.
 
 An unofficial partial Rust port of [monolog/monolog](https://github.com/Seldaek/monolog). The upstream revisions are recorded in `parity/packages.tsv`; the current scope is in the [crate README](crates/monolog/README.md).
 
+`crates/gelf` (`graylog-gelf`) ports [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php), the GELF library behind GelfHandler; its scope is in [its README](crates/gelf/README.md).
+
 ## Checks
 
 There is no hosted CI. Run every gate locally, from any directory:

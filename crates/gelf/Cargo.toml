@@ -1,0 +1,34 @@
+[package]
+name = "graylog-gelf"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of graylog2/gelf-php"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[lib]
+name = "gelf"
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+base64 = { workspace = true }
+flate2 = { workspace = true }
+gethostname = { workspace = true }
+getrandom = { workspace = true }
+php-date = { workspace = true }
+php-regex = { workspace = true }
+php-value = { workspace = true }
+rustls = { workspace = true }
+socket2 = { workspace = true }
+webpki-roots = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/gelf",
     "crates/monolog",
 ]
 resolver = "3"
@@ -16,9 +17,11 @@ php-regex = { package = "php2rust-regex", git = "https://github.com/php2rust/com
 psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "1049c05dd431c53dfb1fa7fc688f2f3e66260bbf" }
 aws-sdk-dynamodb = "1.141.0"
 base64 = "0.23.1"
+flate2 = "1.1.11"
 futures-lite = "2.7.0"
 gethostname = "1.1.0"
 getrandom = "0.4.4"
+graylog-gelf = { path = "crates/gelf" }
 lapin = "4.13.0"
 lettre = { version = "0.11.25", default-features = false, features = ["builder"] }
 bson = "3.1.0"
@@ -29,6 +32,7 @@ redis-test = { version = "1.0.4", default-features = false }
 memory-stats = { version = "1.2.0", features = ["always_use_statm"] }
 rstest = { version = "0.28.0", default-features = false }
 rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+socket2 = { version = "0.6.5", features = ["all"] }
 sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
 tempfile = "3"
 tokio = { version = "1.54.1", default-features = false, features = ["rt"] }

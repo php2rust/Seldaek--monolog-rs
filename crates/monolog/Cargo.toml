@@ -18,6 +18,7 @@ base64 = { workspace = true }
 bson = { workspace = true }
 futures-lite = { workspace = true, optional = true }
 gethostname = { workspace = true }
+graylog-gelf = { workspace = true }
 getrandom = { workspace = true }
 lapin = { workspace = true, optional = true }
 lettre = { workspace = true }
