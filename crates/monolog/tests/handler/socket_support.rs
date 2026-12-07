@@ -97,6 +97,9 @@ impl SocketTransport for MockTransport {
         _timeout: f64,
     ) -> Result<Box<dyn SocketStream>, SocketError> {
         self.opens.fetch_add(1, Ordering::SeqCst);
+        // PHPUnit's mocked `closeSocket()` leaves `$this->res` open, so
+        // each open goes on writing to it.
+        self.memory.closed.store(false, Ordering::SeqCst);
         if (persistent && self.pfsockopen_fails) || (!persistent && self.fsockopen_fails) {
             return Err(SocketError {
                 errno: 0,

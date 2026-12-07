@@ -23,6 +23,7 @@ mod null_handler_test;
 mod overflow_handler_test;
 mod process_handler_test;
 mod psr_handler_test;
+mod pushover_handler_test;
 mod rotating_file_handler_test;
 mod sampling_handler_test;
 mod socket_handler_test;
