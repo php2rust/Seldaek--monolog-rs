@@ -27,6 +27,8 @@ mod handler_wrapper;
 mod insight_ops_handler;
 mod log_entries_handler;
 mod logmatic_handler;
+pub mod mail_handler;
+mod native_mailer_handler;
 mod nested;
 mod noop_handler;
 mod null_handler;
@@ -42,6 +44,7 @@ mod slack_webhook_handler;
 pub mod socket;
 pub(crate) mod socket_handler;
 mod stream_handler;
+mod symfony_mailer_handler;
 pub mod syslog_handler;
 pub mod syslog_udp;
 mod syslog_udp_handler;
@@ -72,6 +75,7 @@ pub use self::handler_wrapper::HandlerWrapper;
 pub use self::insight_ops_handler::InsightOpsHandler;
 pub use self::log_entries_handler::LogEntriesHandler;
 pub use self::logmatic_handler::LogmaticHandler;
+pub use self::native_mailer_handler::{MailFunction, NativeMailerHandler};
 pub use self::nested::{HandlerFactory, Nested};
 pub use self::noop_handler::NoopHandler;
 pub use self::null_handler::NullHandler;
@@ -85,6 +89,10 @@ pub use self::slack_handler::{SlackHandler, SlackOptions};
 pub use self::slack_webhook_handler::SlackWebhookHandler;
 pub use self::socket_handler::{SocketHandler, SocketHandlerOptions};
 pub use self::stream_handler::{Stream, StreamHandler, StreamHandlerOptions};
+pub use self::symfony_mailer_handler::{
+    Email, EmailBody, EmailCallback, EmailTemplate, LettreMailer, MailerInterface, SharedMailer,
+    SymfonyMailerHandler,
+};
 pub use self::syslog_handler::SyslogHandler;
 pub use self::syslog_udp_handler::{SharedSyslogSocket, SyslogUdpHandler, SyslogUdpOptions};
 pub use self::telegram_bot_handler::{TelegramBotHandler, TelegramBotOptions};

@@ -17,6 +17,7 @@ psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "1049c05d
 base64 = "0.23.1"
 gethostname = "1.1.0"
 getrandom = "0.4.4"
+lettre = { version = "0.11.25", default-features = false, features = ["builder"] }
 md-5 = "0.11.0"
 memory-stats = { version = "1.2.0", features = ["always_use_statm"] }
 rstest = { version = "0.28.0", default-features = false }

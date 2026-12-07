@@ -63,11 +63,11 @@ src/Monolog/Handler/LogEntriesHandler.php	LogEntriesHandler	40	ported	crates/mon
 src/Monolog/Handler/LogMonsterHandler.php	LogMonsterHandler	97	pending	
 src/Monolog/Handler/LogglyHandler.php	LogglyHandler	86	pending	
 src/Monolog/Handler/LogmaticHandler.php	LogmaticHandler	59	ported	crates/monolog/src/handler/logmatic_handler.rs
-src/Monolog/Handler/MailHandler.php	MailHandler	45	pending	
+src/Monolog/Handler/MailHandler.php	MailHandler	45	ported	crates/monolog/src/handler/mail_handler.rs
 src/Monolog/Handler/MandrillHandler.php	MandrillHandler	46	pending	
 src/Monolog/Handler/MissingExtensionException.php	MissingExtensionException	5	pending	
 src/Monolog/Handler/MongoDBHandler.php	MongoDBHandler	41	pending	
-src/Monolog/Handler/NativeMailerHandler.php	NativeMailerHandler	83	pending	
+src/Monolog/Handler/NativeMailerHandler.php	NativeMailerHandler	83	ported	crates/monolog/src/handler/native_mailer_handler.rs
 src/Monolog/Handler/NewRelicHandler.php	NewRelicHandler	98	pending	
 src/Monolog/Handler/NoopHandler.php	NoopHandler	14	ported	crates/monolog/src/handler/noop_handler.rs
 src/Monolog/Handler/NullHandler.php	NullHandler	22	ported	crates/monolog/src/handler/null_handler.rs
@@ -90,7 +90,7 @@ src/Monolog/Handler/SlackWebhookHandler.php	SlackWebhookHandler	74	ported	crates
 src/Monolog/Handler/SocketHandler.php	SocketHandler	255	ported	crates/monolog/src/handler/socket_handler.rs
 src/Monolog/Handler/SqsHandler.php	SqsHandler	33	pending	
 src/Monolog/Handler/StreamHandler.php	StreamHandler	202	ported	crates/monolog/src/handler/stream_handler.rs
-src/Monolog/Handler/SymfonyMailerHandler.php	SymfonyMailerHandler	61	pending	
+src/Monolog/Handler/SymfonyMailerHandler.php	SymfonyMailerHandler	61	ported	crates/monolog/src/handler/symfony_mailer_handler.rs
 src/Monolog/Handler/SyslogHandler.php	SyslogHandler	24	ported	crates/monolog/src/handler/syslog_handler.rs
 src/Monolog/Handler/SyslogUdp/UdpSocket.php	UdpSocket	55	ported	crates/monolog/src/handler/syslog_udp/udp_socket.rs
 src/Monolog/Handler/SyslogUdpHandler.php	SyslogUdpHandler	86	ported	crates/monolog/src/handler/syslog_udp_handler.rs
