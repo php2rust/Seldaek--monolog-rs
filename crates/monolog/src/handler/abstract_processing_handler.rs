@@ -33,6 +33,15 @@ pub trait AbstractProcessingHandler: Send + Sync {
         self.base().get_formatter(|| self.get_default_formatter())
     }
 
+    /// `handleBatch($records)`: each record through `handle()`; a
+    /// handler may send them together.
+    fn handle_batch(&self, records: Vec<LogRecord>) -> Result<(), Thrown> {
+        for record in records {
+            handle_processing(self, record)?;
+        }
+        Ok(())
+    }
+
     /// `setFormatter($formatter)`: a handler may check the formatter.
     fn set_formatter(&self, formatter: SharedFormatter) -> Result<(), Thrown> {
         self.base().set_formatter(formatter);
@@ -73,6 +82,13 @@ macro_rules! processing_handler {
 
             fn handle(&self, record: $crate::LogRecord) -> Result<bool, php_value::Thrown> {
                 $crate::handler::handle_processing(self, record)
+            }
+
+            fn handle_batch(
+                &self,
+                records: Vec<$crate::LogRecord>,
+            ) -> Result<(), php_value::Thrown> {
+                $crate::handler::AbstractProcessingHandler::handle_batch(self, records)
             }
 
             fn close(&self) -> Result<(), php_value::Thrown> {

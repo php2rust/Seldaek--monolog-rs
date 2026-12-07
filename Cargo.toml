@@ -22,6 +22,7 @@ rstest = { version = "0.28.0", default-features = false }
 rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
 sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
 tempfile = "3"
+ureq = { version = "3.6.0", default-features = false, features = ["rustls"] }
 webpki-roots = "1.0.12"
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
