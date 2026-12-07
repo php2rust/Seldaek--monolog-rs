@@ -21,7 +21,9 @@ php-date = { workspace = true }
 php-regex = { workspace = true }
 php-value = { workspace = true }
 psr-log = { workspace = true }
+rustls = { workspace = true }
 sysinfo = { workspace = true }
+webpki-roots = { workspace = true }
 
 [dev-dependencies]
 rstest = { workspace = true }
