@@ -1,0 +1,31 @@
+[package]
+name = "php-console"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of php-console/php-console"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[lib]
+name = "php_console"
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+base64 = { workspace = true }
+encoding_rs = { workspace = true }
+getrandom = { workspace = true }
+php-value = { workspace = true }
+psr-log = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

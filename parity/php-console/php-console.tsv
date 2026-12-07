@@ -1,0 +1,141 @@
+# php-console/php-console at aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff: upstream test	method	status	rust test
+test/Test/ConnectorTest.php	ConnectorTest::testIsSingleton	ported	crates/php-console/tests/connector_test.rs::testIsSingleton
+test/Test/ConnectorTest.php	ConnectorTest::testIsNotActiveClientByDefault	ported	crates/php-console/tests/connector_test.rs::testIsNotActiveClientByDefault
+test/Test/ConnectorTest.php	ConnectorTest::testIsNotAuthorizedByDefault	ported	crates/php-console/tests/connector_test.rs::testIsNotAuthorizedByDefault
+test/Test/ConnectorTest.php	ConnectorTest::testGetDebugDispatcher	ported	crates/php-console/tests/connector_test.rs::testGetDebugDispatcher
+test/Test/ConnectorTest.php	ConnectorTest::testSetDebugDispatcher	ported	crates/php-console/tests/connector_test.rs::testSetDebugDispatcher
+test/Test/ConnectorTest.php	ConnectorTest::testGetErrorsDispatcher	ported	crates/php-console/tests/connector_test.rs::testGetErrorsDispatcher
+test/Test/ConnectorTest.php	ConnectorTest::testSetErrorsDispatcher	ported	crates/php-console/tests/connector_test.rs::testSetErrorsDispatcher
+test/Test/ConnectorTest.php	ConnectorTest::testSetEvalDispatcher	n/a: the Evaluate dispatcher runs PHP code with eval; the port never runs code	
+test/Test/ConnectorTest.php	ConnectorTest::testGetEvalDispatcher	n/a: the Evaluate dispatcher runs PHP code with eval; the port never runs code	
+test/Test/Dispatcher/DebugTest.php	DebugTest::testDispatchMessageIsSent	ported	crates/php-console/tests/dispatcher/debug_test.rs::testDispatchMessageIsSent
+test/Test/Dispatcher/DebugTest.php	DebugTest::testDispatchIgnoredOnNotActiveClient	ported	crates/php-console/tests/dispatcher/debug_test.rs::testDispatchIgnoredOnNotActiveClient
+test/Test/Dispatcher/DebugTest.php	DebugTest::testDispatchDebugTagsAndData	ported	crates/php-console/tests/dispatcher/debug_test.rs::testDispatchDebugTagsAndData
+test/Test/Dispatcher/DebugTest.php	DebugTest::testDispatchDataIsDumped	ported	crates/php-console/tests/dispatcher/debug_test.rs::testDispatchDataIsDumped
+test/Test/Dispatcher/DebugTest.php	DebugTest::testTraceAndSourceDetectionDisabledByDefault	ported	crates/php-console/tests/dispatcher/debug_test.rs::testTraceAndSourceDetectionDisabledByDefault
+test/Test/Dispatcher/DebugTest.php	DebugTest::testSourceAndTraceDetection	ported	crates/php-console/tests/dispatcher/debug_test.rs::testSourceAndTraceDetection
+test/Test/Dispatcher/DebugTest.php	DebugTest::testIgnoreCallsByNumber	ported	crates/php-console/tests/dispatcher/debug_test.rs::testIgnoreCallsByNumber
+test/Test/Dispatcher/DebugTest.php	DebugTest::testIgnoreCallsByClassNames	ported	crates/php-console/tests/dispatcher/debug_test.rs::testIgnoreCallsByClassNames
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchErrorMessageData	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchErrorMessageData
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchErrorMessageIsDumped	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchErrorMessageIsDumped
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchErrorActualTrace	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchErrorActualTrace
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchExceptionMessageData	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchExceptionMessageData
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchExceptionMessageIsDumped	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchExceptionMessageIsDumped
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchExceptionActualTrace	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchExceptionActualTrace
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDisableDispatchPreviousExceptions	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDisableDispatchPreviousExceptions
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchErrorIgnoreRepeatedSource	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchErrorIgnoreRepeatedSource
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchErrorNotIgnoreRepeatedSourceDifferentClass	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchErrorNotIgnoreRepeatedSourceDifferentClass
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchErrorWithDisabledIgnoreRepeatedSource	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchErrorWithDisabledIgnoreRepeatedSource
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchExceptionIgnoreRepeatedSource	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchExceptionIgnoreRepeatedSource
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchExceptionNotIgnoreRepeatedSourceDifferentClass	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchExceptionNotIgnoreRepeatedSourceDifferentClass
+test/Test/Dispatcher/ErrorsTest.php	ErrorsTest::testDispatchExceptionWithDisabledIgnoreRepeatedSource	ported	crates/php-console/tests/dispatcher/errors_test.rs::testDispatchExceptionWithDisabledIgnoreRepeatedSource
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testDispatchMessageIsSent	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testDispatchIgnoredOnNotActiveClient	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testDispatchMessageData	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testDispatchDataIsDumped	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testGetEvalProvider	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testSetEvalProvider	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testEvalErrorIsDispatched	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Dispatcher/EvaluateTest.php	EvaluateTest::testEvalExceptionIsDispatched	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/DumperTest.php	DumperTest::testScalarItemSizeLimit	ported	crates/php-console/tests/dumper_test.rs::testScalarItemSizeLimit
+test/Test/DumperTest.php	DumperTest::testScalarDumpSizeLimit	ported	crates/php-console/tests/dumper_test.rs::testScalarDumpSizeLimit
+test/Test/DumperTest.php	DumperTest::testItemsCountLimit	ported	crates/php-console/tests/dumper_test.rs::testItemsCountLimit
+test/Test/DumperTest.php	DumperTest::testLevelLimit	ported	crates/php-console/tests/dumper_test.rs::testLevelLimit
+test/Test/DumperTest.php	DumperTest::testMixedDataLimits	ported	crates/php-console/tests/dumper_test.rs::testMixedDataLimits
+test/Test/DumperTest.php	DumperTest::testDumpBinaryData	ported	crates/php-console/tests/dumper_test.rs::testDumpBinaryData
+test/Test/DumperTest.php	DumperTest::testObjectProtectedPrivateProperties	ported	crates/php-console/tests/dumper_test.rs::testObjectProtectedPrivateProperties
+test/Test/DumperTest.php	DumperTest::testObjectsRecursion	ported	crates/php-console/tests/dumper_test.rs::testObjectsRecursion
+test/Test/DumperTest.php	DumperTest::testFunctionDump	ported	crates/php-console/tests/dumper_test.rs::testFunctionDump
+test/Test/DumperTest.php	DumperTest::testCallbacksDump	n/a: a class-name callback needs the PHP class table; crates/php-console/tests/dumper_test.rs::callbacks_dump_of_an_object checks the object case	
+test/Test/DumperTest.php	DumperTest::testDumpSizeLimit	ported	crates/php-console/tests/dumper_test.rs::testDumpSizeLimit
+test/Test/EvalProviderTest.php	EvalProviderTest::testEvaluate	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testEvalExecuteMethodIsStatic	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testTimeInResult	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testSharedVarOverwritesGlobal	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testGlobalVarsBackup	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testAddSharedVar	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testAddSameSharedVarThrowsException	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testAddSharedVarReference	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testAddSameSharedVarReferenceThrowsException	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testAddCodeHandler	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testAddNotCallableCodeHandlerThrowsException	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/EvalProviderTest.php	EvalProviderTest::testThrowedInCodeExceptionIsCaught	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/HandlerTest.php	HandlerTest::testGetConnector	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testIsSingleton	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testSetHandleErrorsBeforeStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testSetHandleExceptionsBeforeStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testInitErrorsHandler	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testInitExceptionsHandler	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testDoubleStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testNoStartNoErrorsHandling	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testNoStartNoExceptionsHandling	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testOldErrorsHandlerIsCalledByDefault	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testOldErrorsHandlerCallDisable	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testOldExceptionsHandlerIsCalledByDefault	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testOldExceptionsHandlerCallDisable	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testHandleErrorData	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testHandleExceptionData	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testHandleDebug	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testRecursiveErrorsHandlingLimit	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testRecursiveExceptionsHandlingLimit	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testSetErrorsHandlerLevelBeforeStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testSetErrorsHandlerLevel	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HelperTest.php	HelperTest::testCallNotRegisteredDebugNotDispatcher	ported	crates/php-console/tests/helper_test.rs::testCallNotRegisteredDebugNotDispatcher
+test/Test/HelperTest.php	HelperTest::testGetConnectorBeforeRegisterThrowsException	ported	crates/php-console/tests/helper_test.rs::testGetConnectorBeforeRegisterThrowsException
+test/Test/HelperTest.php	HelperTest::testGetHandlerBeforeRegisterThrowsException	n/a: Handler (PHP error and exception handlers) is not ported	
+test/Test/HelperTest.php	HelperTest::testDoubleRegisterThrowsException	ported	crates/php-console/tests/helper_test.rs::testDoubleRegisterThrowsException
+test/Test/HelperTest.php	HelperTest::testGetDefaultConnector	ported	crates/php-console/tests/helper_test.rs::testGetDefaultConnector
+test/Test/HelperTest.php	HelperTest::testIsRegisteredReturnsFalse	ported	crates/php-console/tests/helper_test.rs::testIsRegisteredReturnsFalse
+test/Test/HelperTest.php	HelperTest::testIsRegisteredReturnsTrue	ported	crates/php-console/tests/helper_test.rs::testIsRegisteredReturnsTrue
+test/Test/HelperTest.php	HelperTest::testGetCustomConnector	ported	crates/php-console/tests/helper_test.rs::testGetCustomConnector
+test/Test/HelperTest.php	HelperTest::testGetDefaultHandler	n/a: Handler (PHP error and exception handlers) is not ported	
+test/Test/HelperTest.php	HelperTest::testGetCustomHandler	n/a: Handler (PHP error and exception handlers) is not ported	
+test/Test/HelperTest.php	HelperTest::testDebug	ported	crates/php-console/tests/helper_test.rs::testDebug
+test/Test/HelperTest.php	HelperTest::testCallStaticDebug	ported	crates/php-console/tests/helper_test.rs::testCallStaticDebug
+test/Test/HelperTest.php	HelperTest::testShortHelperLoaded	n/a: the global PC class alias has no Rust equivalent	
+test/Test/HelperTest.php	HelperTest::testConstructDisabled	n/a: Rust has no constructors; Helper is a unit struct with static functions only	
+test/Test/PsrLoggerTest.php	PsrLogger::testContextDataIsDumped	ported	crates/php-console/tests/psr_logger_test.rs::testContextDataIsDumped
+test/Test/PsrLoggerTest.php	PsrLogger::testExceptionContextVarIsDispatched	ported	crates/php-console/tests/psr_logger_test.rs::testExceptionContextVarIsDispatched
+test/Test/PsrLoggerTest.php	PsrLogger::testContextExceptionKeyCanBeExceptionOrOtherValues	n/a: skipped upstream (markTestSkipped)	
+test/Test/Remote/AuthTest.php	AuthTest::testAuthExistInResponsePackage	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/AuthTest.php	AuthTest::testNoMessagesInFailedAuth	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/AuthTest.php	AuthTest::testAuthFailsOnWrongToken	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/AuthTest.php	AuthTest::testAuthFailsOnWrongPublicKey	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/AuthTest.php	AuthTest::testAuthFailsOnWrongIp	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/AuthTest.php	AuthTest::testAuthSuccessOnNotPublicKeyByIpWithWrongIp	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/AuthTest.php	AuthTest::testSuccessAuth	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/AuthTest.php	AuthTest::testAuthWithPasswordInCustomServerEncoding	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testServerCookieSet	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testServerWorksWithDifferentClientVersions	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testNotPostponeIfHeadersLimitNotExceeded	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testPostponeIfHeadersLimitExceeded	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testStringEncoding	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testArrayStringEncodingConvert	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testSourcesBasePathInResponse	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testGetBackDataInResponse	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testDocRootInResponse	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testIsLocalInResponse	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testSslOnlyNoDataByHttp	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testSslOnlyDataByHttps	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/ConnectorTest.php	ConnectorTest::testSetAllowedIpMasks	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testIsEvalNotEnabledInResponse	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testIsEvalEnabledInResponse	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testEnableEvalInNotAuthModeThrowsException	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testEvalResultInResponse	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testFlushDebugMessagesEnabled	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testFlushDebugMessagesDisabled	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testExitOnEvalDisabled	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testNoEvalIfAuthFails	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testEvalErrorIsHandled	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testEvalExceptionIsHandled	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testDisableFileAccessByOpenBaseDir	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/EvaluateTest.php	EvaluateTest::testEvalWithCustomServerEncoding	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
+test/Test/Remote/HandlerTest.php	HandlerTest::testNotFatalErrorsHandling	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/HandlerTest.php	HandlerTest::testFatalErrorsHandling	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/HandlerTest.php	HandlerTest::testMaxExecutionErrorHandling	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Remote/HandlerTest.php	HandlerTest::testUncaughtExceptionHandling	n/a: needs a PHP web server and the PHP client emulator	
+test/Test/Storage/FileTest.php	FileTest::testPathUnderDocRootThrowsException	ported	crates/php-console/tests/storage/file_test.rs::testPathUnderDocRootThrowsException
+test/Test/Storage/FileTest.php	FileTest::testPathNotUnderDocRoot	ported	crates/php-console/tests/storage/file_test.rs::testPathNotUnderDocRoot
+test/Test/Storage/Test.php	Test::testPush	ported	crates/php-console/tests/storage/test.rs::testPush
+test/Test/Storage/Test.php	Test::testPop	ported	crates/php-console/tests/storage/test.rs::testPop
+test/Test/Storage/Test.php	Test::testSetKeyLifetime	ported	crates/php-console/tests/storage/test.rs::testSetKeyLifetime
