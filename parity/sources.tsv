@@ -26,6 +26,7 @@ crates/monolog/src/handler/abstract_handler.rs	monolog/monolog	src/Monolog/Handl
 crates/monolog/src/handler/abstract_processing_handler.rs	monolog/monolog	src/Monolog/Handler/AbstractProcessingHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/abstract_syslog_handler.rs	monolog/monolog	src/Monolog/Handler/AbstractSyslogHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/buffer_handler.rs	monolog/monolog	src/Monolog/Handler/BufferHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/curl/util.rs	monolog/monolog	src/Monolog/Handler/Curl/Util.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/deduplication_handler.rs	monolog/monolog	src/Monolog/Handler/DeduplicationHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/error_log_handler.rs	monolog/monolog	src/Monolog/Handler/ErrorLogHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/filter_handler.rs	monolog/monolog	src/Monolog/Handler/FilterHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -56,11 +57,13 @@ crates/monolog/src/handler/rotating_file_handler.rs	monolog/monolog	src/Monolog/
 crates/monolog/src/handler/sampling_handler.rs	monolog/monolog	src/Monolog/Handler/SamplingHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/slack/slack_record.rs	monolog/monolog	src/Monolog/Handler/Slack/SlackRecord.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/slack_handler.rs	monolog/monolog	src/Monolog/Handler/SlackHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/slack_webhook_handler.rs	monolog/monolog	src/Monolog/Handler/SlackWebhookHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/socket_handler.rs	monolog/monolog	src/Monolog/Handler/SocketHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/stream_handler.rs	monolog/monolog	src/Monolog/Handler/StreamHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/syslog_handler.rs	monolog/monolog	src/Monolog/Handler/SyslogHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/syslog_udp/udp_socket.rs	monolog/monolog	src/Monolog/Handler/SyslogUdp/UdpSocket.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/syslog_udp_handler.rs	monolog/monolog	src/Monolog/Handler/SyslogUdpHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/telegram_bot_handler.rs	monolog/monolog	src/Monolog/Handler/TelegramBotHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/test_handler.rs	monolog/monolog	src/Monolog/Handler/TestHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/json_serializable_date_time_immutable.rs	monolog/monolog	src/Monolog/JsonSerializableDateTimeImmutable.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/level.rs	monolog/monolog	src/Monolog/Level.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -126,10 +129,12 @@ crates/monolog/tests/handler/rotating_file_handler_test.rs	monolog/monolog	tests
 crates/monolog/tests/handler/sampling_handler_test.rs	monolog/monolog	tests/Monolog/Handler/SamplingHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/slack/slack_record_test.rs	monolog/monolog	tests/Monolog/Handler/Slack/SlackRecordTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/slack_handler_test.rs	monolog/monolog	tests/Monolog/Handler/SlackHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/slack_webhook_handler_test.rs	monolog/monolog	tests/Monolog/Handler/SlackWebhookHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/socket_handler_test.rs	monolog/monolog	tests/Monolog/Handler/SocketHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/stream_handler_test.rs	monolog/monolog	tests/Monolog/Handler/StreamHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/syslog_handler_test.rs	monolog/monolog	tests/Monolog/Handler/SyslogHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/syslog_udp_handler_test.rs	monolog/monolog	tests/Monolog/Handler/SyslogUdpHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/telegram_bot_handler_test.rs	monolog/monolog	tests/Monolog/Handler/TelegramBotHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/test_handler_test.rs	monolog/monolog	tests/Monolog/Handler/TestHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/udp_socket_test.rs	monolog/monolog	tests/Monolog/Handler/UdpSocketTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/what_failure_group_handler_test.rs	monolog/monolog	tests/Monolog/Handler/WhatFailureGroupHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -145,6 +150,7 @@ crates/monolog/tests/processor/psr_log_message_processor_test.rs	monolog/monolog
 crates/monolog/tests/processor/tag_processor_test.rs	monolog/monolog	tests/Monolog/Processor/TagProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/uid_processor_test.rs	monolog/monolog	tests/Monolog/Processor/UidProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/web_processor_test.rs	monolog/monolog	tests/Monolog/Processor/WebProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/psr_log_compat_test.rs	monolog/monolog	tests/Monolog/PsrLogCompatTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/registry_test.rs	monolog/monolog	tests/Monolog/RegistryTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/support.rs	monolog/monolog	src/Monolog/Test/MonologTestCase.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/utils_test.rs	monolog/monolog	tests/Monolog/UtilsTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15

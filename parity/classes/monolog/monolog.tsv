@@ -33,7 +33,7 @@ src/Monolog/Handler/BufferHandler.php	BufferHandler	96	ported	crates/monolog/src
 src/Monolog/Handler/ChromePHPHandler.php	ChromePHPHandler	102	pending	
 src/Monolog/Handler/CouchDBHandler.php	CouchDBHandler	45	pending	
 src/Monolog/Handler/CubeHandler.php	CubeHandler	102	pending	
-src/Monolog/Handler/Curl/Util.php	Util	32	pending	
+src/Monolog/Handler/Curl/Util.php	Util	32	ported	crates/monolog/src/handler/curl/util.rs
 src/Monolog/Handler/DeduplicationHandler.php	DeduplicationHandler	105	ported	crates/monolog/src/handler/deduplication_handler.rs
 src/Monolog/Handler/DoctrineCouchDBHandler.php	DoctrineCouchDBHandler	24	pending	
 src/Monolog/Handler/DynamoDbHandler.php	DynamoDbHandler	42	pending	
@@ -86,7 +86,7 @@ src/Monolog/Handler/SamplingHandler.php	SamplingHandler	59	ported	crates/monolog
 src/Monolog/Handler/SendGridHandler.php	SendGridHandler	57	pending	
 src/Monolog/Handler/Slack/SlackRecord.php	SlackRecord	213	ported	crates/monolog/src/handler/slack/slack_record.rs
 src/Monolog/Handler/SlackHandler.php	SlackHandler	149	ported	crates/monolog/src/handler/slack_handler.rs
-src/Monolog/Handler/SlackWebhookHandler.php	SlackWebhookHandler	74	pending	
+src/Monolog/Handler/SlackWebhookHandler.php	SlackWebhookHandler	74	ported	crates/monolog/src/handler/slack_webhook_handler.rs
 src/Monolog/Handler/SocketHandler.php	SocketHandler	255	ported	crates/monolog/src/handler/socket_handler.rs
 src/Monolog/Handler/SqsHandler.php	SqsHandler	33	pending	
 src/Monolog/Handler/StreamHandler.php	StreamHandler	202	ported	crates/monolog/src/handler/stream_handler.rs
@@ -94,7 +94,7 @@ src/Monolog/Handler/SymfonyMailerHandler.php	SymfonyMailerHandler	61	pending
 src/Monolog/Handler/SyslogHandler.php	SyslogHandler	24	ported	crates/monolog/src/handler/syslog_handler.rs
 src/Monolog/Handler/SyslogUdp/UdpSocket.php	UdpSocket	55	ported	crates/monolog/src/handler/syslog_udp/udp_socket.rs
 src/Monolog/Handler/SyslogUdpHandler.php	SyslogUdpHandler	86	ported	crates/monolog/src/handler/syslog_udp_handler.rs
-src/Monolog/Handler/TelegramBotHandler.php	TelegramBotHandler	252	pending	
+src/Monolog/Handler/TelegramBotHandler.php	TelegramBotHandler	252	ported	crates/monolog/src/handler/telegram_bot_handler.rs
 src/Monolog/Handler/TestHandler.php	TestHandler	97	ported	crates/monolog/src/handler/test_handler.rs
 src/Monolog/Handler/WebRequestRecognizerTrait.php	WebRequestRecognizerTrait	9	pending	
 src/Monolog/Handler/WhatFailureGroupHandler.php	WhatFailureGroupHandler	45	ported	crates/monolog/src/handler/group_handler.rs

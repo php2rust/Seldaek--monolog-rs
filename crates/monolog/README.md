@@ -52,6 +52,8 @@ behind a lock. A formatter is configured before it is shared.
 | SocketHandler: `tcp://` (or no scheme), `udp://`, `ssl://` and `tls://` (rustls), `unix://` and `udg://` connections; connection, stream and writing timeouts, persistence (`close()` keeps the socket; no reuse between processes), chunk size, retry of partial writes, PHP's errors. PHP's protected stream methods are a replaceable `SocketTransport` and `SocketStream` | `Handler/SocketHandler.php` | SocketHandlerTest (21 of 21), and a write to a local TCP listener |
 | Socket handlers: LogEntriesHandler, InsightOpsHandler, LogmaticHandler (token and line), FlowdockHandler (only a FlowdockFormatter), FleepHookHandler, PushoverHandler (priorities, retry and expire, sounds, one post per user), SlackHandler. The OpenSSL check cannot fail here | `Handler/LogEntriesHandler.php`, `Handler/InsightOpsHandler.php`, `Handler/LogmaticHandler.php`, `Handler/FlowdockHandler.php`, `Handler/FleepHookHandler.php`, `Handler/PushoverHandler.php`, `Handler/SlackHandler.php` | LogEntriesHandlerTest (2 of 2), InsightOpsHandlerTest (2 of 2), LogmaticHandlerTest (2 of 2), FlowdockHandlerTest (2 of 2), FleepHookHandlerTest (3 of 3), PushoverHandlerTest (8 of 8), SlackHandlerTest (6 of 6) |
 | SlackRecord: the Slack payload, attachments and fields, colors, icons (URL or emoji, with PHP's `FILTER_VALIDATE_URL`, recorded from PHP 8.3 in `tests/data/filter_validate_url.json`), excluded fields | `Handler/Slack/SlackRecord.php` | SlackRecordTest (20 of 20) |
+| PSR-3 compatibility: the logger as `psr_log::LoggerInterface`, every level, context replacement, any context value, an `exception` entry of any kind | `Logger.php` | PsrLogCompatTest (5 of 7, 2 `n/a`: an invalid level or a `Stringable` message cannot be passed to the Rust trait) |
+| HTTP handlers: `Curl\Util::execute()` (retries of the same curl error codes; ureq errors are mapped to curl codes, the texts are ureq's), SlackWebhookHandler (JSON post), TelegramBotHandler (parse modes, cut or split long messages with balanced HTML tags, API answer checks, batches as one message). The client is a replaceable `CurlClient` | `Handler/Curl/Util.php`, `Handler/SlackWebhookHandler.php`, `Handler/TelegramBotHandler.php` | SlackWebhookHandlerTest (5 of 5), TelegramBotHandlerTest (7 of 7) |
 | Syslog handlers: facility names and values, levels to syslog priorities; SyslogHandler (`openlog()` options, writes to `/dev/log` on Unix), SyslogUdpHandler (RFC 3164 and RFC 5424 headers, one datagram per line, a replaceable socket), UdpSocket (datagrams cut at the maximum length, UDP or a Unix socket for port 0, reopened after close) | `Handler/AbstractSyslogHandler.php`, `Handler/SyslogHandler.php`, `Handler/SyslogUdpHandler.php`, `Handler/SyslogUdp/UdpSocket.php` | SyslogHandlerTest (2 of 2), SyslogUdpHandlerTest (6 of 6), UdpSocketTest (6 of 6) |
 
 `n/a` tests check PHP-only behavior: `serialize()`, Fibers, type errors
@@ -63,7 +65,7 @@ libraries with no Rust port.
 Rust crates used for PHP libraries and extensions: `rustls` with its
 default `aws-lc-rs` provider and `webpki-roots` (Mozilla's root
 certificates) for `ssl://` and `tls://` sockets, the crate rustls
-recommends; `gethostname`, `getrandom`, `md-5`, `memory-stats` and
+recommends; `ureq` (on the same rustls) for PHP's curl extension; `gethostname`, `getrandom`, `md-5`, `memory-stats` and
 `sysinfo` for PHP's functions of the same purpose.
 
 A handler's `setFormatter()` and `getFormatter()` return a `Result`: a
