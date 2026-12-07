@@ -75,7 +75,7 @@ impl AbstractProcessingHandler for LogmaticHandler {
 
     /// `getDefaultFormatter()`: a [`LogmaticFormatter`] with the
     /// hostname and app name.
-    fn get_default_formatter(&self) -> SharedFormatter {
+    fn get_default_formatter(&self) -> Result<SharedFormatter, Thrown> {
         let mut formatter = LogmaticFormatter::default();
         if !self.hostname.is_empty() {
             formatter.set_hostname(&self.hostname);
@@ -83,7 +83,7 @@ impl AbstractProcessingHandler for LogmaticHandler {
         if !self.app_name.is_empty() {
             formatter.set_app_name(&self.app_name);
         }
-        shared(formatter)
+        Ok(shared(formatter))
     }
 
     /// `generateDataStream($record)`: the token, a space and the

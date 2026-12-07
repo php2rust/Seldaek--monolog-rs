@@ -140,11 +140,11 @@ impl AbstractProcessingHandler for ErrorLogHandler {
         &self.base
     }
 
-    fn get_default_formatter(&self) -> SharedFormatter {
-        shared(LineFormatter::new(
+    fn get_default_formatter(&self) -> Result<SharedFormatter, Thrown> {
+        Ok(shared(LineFormatter::new(
             Some("[%datetime%] %channel%.%level_name%: %message% %context% %extra%"),
             None,
-        ))
+        )))
     }
 
     fn write(&self, record: LogRecord) -> Result<(), Thrown> {

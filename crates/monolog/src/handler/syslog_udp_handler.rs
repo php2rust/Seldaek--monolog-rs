@@ -202,8 +202,8 @@ impl AbstractProcessingHandler for SyslogUdpHandler {
         &self.base
     }
 
-    fn get_default_formatter(&self) -> SharedFormatter {
-        default_formatter()
+    fn get_default_formatter(&self) -> Result<SharedFormatter, Thrown> {
+        Ok(default_formatter())
     }
 
     fn write(&self, record: LogRecord) -> Result<(), Thrown> {

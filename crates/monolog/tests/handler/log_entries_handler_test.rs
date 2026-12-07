@@ -39,7 +39,7 @@ fn testWriteContent() {
         .handle(get_record(Level::Critical, "Critical write test"))
         .unwrap();
     assert!(matches(
-        br#"/testToken \[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}\+00:00\] test.CRITICAL: Critical write test/"#,
+        br"/testToken \[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}\+00:00\] test.CRITICAL: Critical write test/",
         &transport.memory.read_1024()
     ));
 }
@@ -52,7 +52,7 @@ fn testWriteBatchContent() {
         .handle_batch(vec![record(), record(), record()])
         .unwrap();
     assert!(matches(
-        br#"/(testToken \[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}\+00:00\] .* \[\] \[\]\n){3}/"#,
+        br"/(testToken \[\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}\+00:00\] .* \[\] \[\]\n){3}/",
         &transport.memory.read_1024()
     ));
 }

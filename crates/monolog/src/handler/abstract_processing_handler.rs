@@ -19,8 +19,8 @@ pub trait AbstractProcessingHandler: Send + Sync {
     fn write(&self, record: LogRecord) -> Result<(), Thrown>;
 
     /// `getDefaultFormatter()`: a [`LineFormatter`].
-    fn get_default_formatter(&self) -> SharedFormatter {
-        shared(LineFormatter::default())
+    fn get_default_formatter(&self) -> Result<SharedFormatter, Thrown> {
+        Ok(shared(LineFormatter::default()))
     }
 
     /// `getBubble()`: a handler may override it.
@@ -29,8 +29,14 @@ pub trait AbstractProcessingHandler: Send + Sync {
     }
 
     /// `getFormatter()`.
-    fn get_formatter(&self) -> SharedFormatter {
+    fn get_formatter(&self) -> Result<SharedFormatter, Thrown> {
         self.base().get_formatter(|| self.get_default_formatter())
+    }
+
+    /// `setFormatter($formatter)`: a handler may check the formatter.
+    fn set_formatter(&self, formatter: SharedFormatter) -> Result<(), Thrown> {
+        self.base().set_formatter(formatter);
+        Ok(())
     }
 }
 
@@ -50,7 +56,7 @@ where
     } else {
         record
     };
-    record.formatted = handler.get_formatter().format(&record)?;
+    record.formatted = handler.get_formatter()?.format(&record)?;
     handler.write(record)?;
     Ok(!handler.get_bubble())
 }
@@ -101,14 +107,11 @@ macro_rules! processing_handler {
                 &self,
                 formatter: $crate::SharedFormatter,
             ) -> Result<(), php_value::Thrown> {
-                $crate::handler::AbstractProcessingHandler::base(self).set_formatter(formatter);
-                Ok(())
+                $crate::handler::AbstractProcessingHandler::set_formatter(self, formatter)
             }
 
             fn get_formatter(&self) -> Result<$crate::SharedFormatter, php_value::Thrown> {
-                Ok($crate::handler::AbstractProcessingHandler::get_formatter(
-                    self,
-                ))
+                $crate::handler::AbstractProcessingHandler::get_formatter(self)
             }
         }
     };
