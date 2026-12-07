@@ -1,0 +1,39 @@
+//! Port of monolog/monolog 3.12.1: the `Logger`, its records and levels,
+//! the handler and formatter contracts, and the first handlers and
+//! formatters. See README.md for the contract; nothing outside it is
+//! claimed.
+//!
+//! PHP values in a record's context and extra are php-value [`Value`]s
+//! and [`PhpArray`]s. PHP objects are handles, so handlers, formatters and
+//! processors are shared ([`SharedHandler`], [`SharedFormatter`],
+//! [`SharedProcessor`]) and change their state through `&self`. What PHP
+//! throws is a php-value [`Thrown`].
+//!
+//! monolog/monolog copyright (c) Jordi Boggiano; MIT.
+//!
+//! Upstream: none
+//!
+//! [`Value`]: php_value::Value
+//! [`PhpArray`]: php_value::PhpArray
+//! [`Thrown`]: php_value::Thrown
+
+#![forbid(unsafe_code)]
+
+pub mod formatter;
+pub mod handler;
+mod json_serializable_date_time_immutable;
+mod level;
+mod log_record;
+mod logger;
+pub mod processor;
+mod resettable_interface;
+mod shared;
+pub mod throwable;
+pub mod utils;
+
+pub use json_serializable_date_time_immutable::JsonSerializableDateTimeImmutable;
+pub use level::{Level, LevelSpec};
+pub use log_record::LogRecord;
+pub use logger::{ClockInterface, ClockNow, ExceptionHandler, Logger};
+pub use resettable_interface::ResettableInterface;
+pub use shared::{SharedFormatter, SharedHandler, SharedProcessor, shared};

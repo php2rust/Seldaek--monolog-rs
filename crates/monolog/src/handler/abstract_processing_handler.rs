@@ -1,0 +1,111 @@
+//! `AbstractProcessingHandler`: a handler that processes and formats
+//! each record, then writes it.
+//!
+//! Upstream: monolog/monolog src/Monolog/Handler/AbstractProcessingHandler.php
+
+use php_value::Thrown;
+
+use super::AbstractHandler;
+use crate::formatter::LineFormatter;
+use crate::{LogRecord, SharedFormatter, shared};
+
+/// The abstract methods of `AbstractProcessingHandler`. A handler that
+/// implements them gets `handle()` from [`handle_processing`].
+pub trait AbstractProcessingHandler: Send + Sync {
+    /// The level, bubbling, processors and formatter.
+    fn base(&self) -> &AbstractHandler;
+
+    /// `write($record)`: writes the record; `$record->formatted` is set.
+    fn write(&self, record: LogRecord) -> Result<(), Thrown>;
+
+    /// `getDefaultFormatter()`: a [`LineFormatter`].
+    fn get_default_formatter(&self) -> SharedFormatter {
+        shared(LineFormatter::default())
+    }
+
+    /// `getBubble()`: a handler may override it.
+    fn get_bubble(&self) -> bool {
+        self.base().get_bubble()
+    }
+
+    /// `getFormatter()`.
+    fn get_formatter(&self) -> SharedFormatter {
+        self.base().get_formatter(|| self.get_default_formatter())
+    }
+}
+
+/// `AbstractProcessingHandler::handle($record)`: a record the handler
+/// takes is processed, formatted and written; the answer is
+/// `!getBubble()`.
+pub fn handle_processing<H>(handler: &H, record: LogRecord) -> Result<bool, Thrown>
+where
+    H: AbstractProcessingHandler + ?Sized,
+{
+    let base = handler.base();
+    if !base.is_handling(&record) {
+        return Ok(false);
+    }
+    let mut record = if base.has_processors() {
+        base.process_record(record)?
+    } else {
+        record
+    };
+    record.formatted = handler.get_formatter().format(&record)?;
+    handler.write(record)?;
+    Ok(!handler.get_bubble())
+}
+
+/// `HandlerInterface`, `ProcessableHandlerInterface` and
+/// `FormattableHandlerInterface` for a type that implements
+/// [`AbstractProcessingHandler`]; `reset` is the given method.
+macro_rules! processing_handler {
+    ($type:ty,reset = $reset:ident) => {
+        impl $crate::handler::HandlerInterface for $type {
+            fn is_handling(&self, record: &$crate::LogRecord) -> bool {
+                $crate::handler::AbstractProcessingHandler::base(self).is_handling(record)
+            }
+
+            fn handle(&self, record: $crate::LogRecord) -> Result<bool, php_value::Thrown> {
+                $crate::handler::handle_processing(self, record)
+            }
+
+            fn close(&self) -> Result<(), php_value::Thrown> {
+                Self::close(self)
+            }
+
+            fn reset(&self) {
+                Self::$reset(self);
+            }
+
+            fn as_processable(&self) -> Option<&dyn $crate::handler::ProcessableHandlerInterface> {
+                Some(self)
+            }
+
+            fn as_formattable(&self) -> Option<&dyn $crate::handler::FormattableHandlerInterface> {
+                Some(self)
+            }
+        }
+
+        impl $crate::handler::ProcessableHandlerInterface for $type {
+            fn push_processor(&self, processor: $crate::SharedProcessor) {
+                $crate::handler::AbstractProcessingHandler::base(self).push_processor(processor);
+            }
+
+            fn pop_processor(&self) -> Result<$crate::SharedProcessor, php_value::Thrown> {
+                $crate::handler::AbstractProcessingHandler::base(self).pop_processor()
+            }
+        }
+
+        impl $crate::handler::FormattableHandlerInterface for $type {
+            fn set_formatter(&self, formatter: $crate::SharedFormatter) {
+                $crate::handler::AbstractProcessingHandler::base(self).set_formatter(formatter);
+            }
+
+            fn get_formatter(&self) -> $crate::SharedFormatter {
+                $crate::handler::AbstractProcessingHandler::get_formatter(self)
+            }
+        }
+    };
+}
+
+pub(crate) use processing_handler;

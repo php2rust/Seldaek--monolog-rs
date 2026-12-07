@@ -1,0 +1,407 @@
+//! `NormalizerFormatter`: turns a record into plain arrays and scalars
+//! that any output can take.
+//!
+//! Not ported: `__PHP_Incomplete_Class` objects and `SoapFault`'s extra
+//! fields (neither exists in a Rust context); anonymous classes are
+//! named without their parent class (see [`utils::get_class_name`]).
+//!
+//! Upstream: monolog/monolog src/Monolog/Formatter/NormalizerFormatter.php
+
+use std::path::MAIN_SEPARATOR;
+
+use php_date::object;
+use php_value::json::{self, JSON_PRETTY_PRINT};
+use php_value::{PhpArray, Thrown, Value, stream};
+
+use super::FormatterInterface;
+use crate::throwable::ThrowableObject;
+use crate::{JsonSerializableDateTimeImmutable, LogRecord, utils};
+
+/// `NormalizerFormatter`: dates as strings, objects as
+/// `[class => data]`, exceptions as arrays, with depth and size limits.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NormalizerFormatter {
+    date_format: String,
+    max_normalize_depth: i64,
+    max_normalize_item_count: i64,
+    max_trace_length: Option<i64>,
+    json_encode_options: i64,
+    base_path: String,
+}
+
+impl Default for NormalizerFormatter {
+    fn default() -> Self {
+        Self::new(None)
+    }
+}
+
+impl NormalizerFormatter {
+    /// `NormalizerFormatter::SIMPLE_DATE`.
+    pub const SIMPLE_DATE: &'static str = "Y-m-d\\TH:i:sP";
+
+    /// `new NormalizerFormatter($dateFormat)`; `None` is
+    /// [`Self::SIMPLE_DATE`].
+    pub fn new(date_format: Option<&str>) -> Self {
+        Self {
+            date_format: date_format.unwrap_or(Self::SIMPLE_DATE).to_owned(),
+            max_normalize_depth: 9,
+            max_normalize_item_count: 1000,
+            max_trace_length: None,
+            json_encode_options: utils::DEFAULT_JSON_FLAGS,
+            base_path: String::new(),
+        }
+    }
+
+    /// `getDateFormat()`.
+    pub fn get_date_format(&self) -> &str {
+        &self.date_format
+    }
+
+    /// `setDateFormat($dateFormat)`.
+    pub fn set_date_format(&mut self, date_format: &str) -> &mut Self {
+        date_format.clone_into(&mut self.date_format);
+        self
+    }
+
+    /// `getMaxNormalizeDepth()`.
+    pub const fn get_max_normalize_depth(&self) -> i64 {
+        self.max_normalize_depth
+    }
+
+    /// `setMaxNormalizeDepth($maxNormalizeDepth)`: the deepest level that
+    /// is normalized.
+    pub const fn set_max_normalize_depth(&mut self, depth: i64) -> &mut Self {
+        self.max_normalize_depth = depth;
+        self
+    }
+
+    /// `getMaxNormalizeItemCount()`.
+    pub const fn get_max_normalize_item_count(&self) -> i64 {
+        self.max_normalize_item_count
+    }
+
+    /// `setMaxNormalizeItemCount($maxNormalizeItemCount)`: the most items
+    /// of one array that are normalized.
+    pub const fn set_max_normalize_item_count(&mut self, count: i64) -> &mut Self {
+        self.max_normalize_item_count = count;
+        self
+    }
+
+    /// `getMaxTraceLength()`.
+    pub const fn get_max_trace_length(&self) -> Option<i64> {
+        self.max_trace_length
+    }
+
+    /// `setMaxTraceLength($maxTraceLength)`: the most trace frames of an
+    /// exception; `None` keeps all of them.
+    pub const fn set_max_trace_length(&mut self, length: Option<i64>) -> &mut Self {
+        self.max_trace_length = length;
+        self
+    }
+
+    /// `setJsonPrettyPrint($enable)`.
+    pub const fn set_json_pretty_print(&mut self, enable: bool) -> &mut Self {
+        if enable {
+            self.json_encode_options |= JSON_PRETTY_PRINT;
+        } else {
+            self.json_encode_options &= !JSON_PRETTY_PRINT;
+        }
+        self
+    }
+
+    /// `setBasePath($path)`: a prefix removed from exception file paths.
+    pub fn set_base_path(&mut self, path: &str) -> &mut Self {
+        self.base_path = with_separator(path);
+        self
+    }
+
+    /// `addJsonEncodeOption($option)`.
+    pub const fn add_json_encode_option(&mut self, option: i64) -> &mut Self {
+        self.json_encode_options |= option;
+        self
+    }
+
+    /// `removeJsonEncodeOption($option)`.
+    pub const fn remove_json_encode_option(&mut self, option: i64) -> &mut Self {
+        self.json_encode_options &= !option;
+        self
+    }
+
+    /// `normalizeValue($data)`: one value, normalized.
+    pub fn normalize_value(&self, data: &Value) -> Result<Value, Thrown> {
+        self.normalize(data, 0)
+    }
+
+    /// `normalizeRecord($record)`: the record's array, normalized.
+    pub fn normalize_record(&self, record: &LogRecord) -> Result<PhpArray, Thrown> {
+        normalize_record(self, record)
+    }
+
+    /// `toJson($data, $ignoreErrors)`.
+    pub fn to_json(&self, data: &Value, ignore_errors: bool) -> Result<String, Thrown> {
+        utils::json_encode(data, Some(self.json_encode_options), ignore_errors)
+    }
+
+    /// The prefix [`Self::set_base_path`] set, with its separator.
+    pub fn base_path(&self) -> &str {
+        &self.base_path
+    }
+
+    /// `formatDate($date)`: `(string) $date` for Monolog's own date with
+    /// the default format, else `format()` with the formatter's format.
+    pub fn format_date(&self, data: &Value) -> Option<String> {
+        if let Some(date) = JsonSerializableDateTimeImmutable::of(data) {
+            if self.date_format == Self::SIMPLE_DATE {
+                return Some(date.to_string());
+            }
+            return Some(date.format(&self.date_format));
+        }
+        object::date_of(data).map(|date| date.format(&self.date_format))
+    }
+
+    fn normalize(&self, data: &Value, depth: i64) -> Result<Value, Thrown> {
+        normalize(self, data, depth)
+    }
+}
+
+impl FormatterInterface for NormalizerFormatter {
+    fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
+        Ok(Value::Array(self.normalize_record(record)?))
+    }
+
+    fn format_batch(&self, records: &[LogRecord]) -> Result<Value, Thrown> {
+        let mut formatted = PhpArray::new();
+        for (index, record) in (0_i64..).zip(records) {
+            formatted.insert(index, self.format(record)?);
+        }
+        Ok(Value::Array(formatted))
+    }
+}
+
+/// `rtrim($path, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR`, for a
+/// path that is not empty.
+pub fn with_separator(path: &str) -> String {
+    if path.is_empty() {
+        return String::new();
+    }
+    format!("{}{MAIN_SEPARATOR}", path.trim_end_matches(MAIN_SEPARATOR))
+}
+
+/// The overridable steps of normalization: `normalize()` and
+/// `normalizeException()`, as the subclasses change them.
+pub trait Normalize {
+    /// The normalizer settings.
+    fn normalizer(&self) -> &NormalizerFormatter;
+
+    /// `normalize($data, $depth)`.
+    fn normalize(&self, data: &Value, depth: i64) -> Result<Value, Thrown>;
+
+    /// `normalizeException($e, $depth)`.
+    fn normalize_exception(&self, e: &ThrowableObject, depth: i64) -> Result<Value, Thrown>;
+}
+
+impl Normalize for NormalizerFormatter {
+    fn normalizer(&self) -> &NormalizerFormatter {
+        self
+    }
+
+    fn normalize(&self, data: &Value, depth: i64) -> Result<Value, Thrown> {
+        normalize(self, data, depth)
+    }
+
+    fn normalize_exception(&self, e: &ThrowableObject, depth: i64) -> Result<Value, Thrown> {
+        normalize_exception(self, e, depth).map(Value::Array)
+    }
+}
+
+/// `normalizeRecord($record)` through `this`'s steps.
+pub fn normalize_record(this: &impl Normalize, record: &LogRecord) -> Result<PhpArray, Thrown> {
+    match this.normalize(&Value::Array(record.to_array()), 0)? {
+        Value::Array(array) => Ok(array),
+        _ => Ok(PhpArray::new()),
+    }
+}
+
+/// `'Over N levels deep, aborting normalization'`.
+pub fn over_depth(this: &impl Normalize) -> String {
+    format!(
+        "Over {} levels deep, aborting normalization",
+        this.normalizer().max_normalize_depth
+    )
+}
+
+/// The array loop of `normalize()`: at most `maxNormalizeItemCount`
+/// items, then a `...` entry.
+pub fn normalize_array(
+    this: &impl Normalize,
+    array: &PhpArray,
+    depth: i64,
+) -> Result<Value, Thrown> {
+    let max = this.normalizer().max_normalize_item_count;
+    let mut normalized = PhpArray::new();
+    for (count, (key, value)) in (1_i64..).zip(array.iter()) {
+        if count > max {
+            normalized.insert(
+                "...",
+                format!(
+                    "Over {max} items ({} total), aborting normalization",
+                    array.len()
+                )
+                .into(),
+            );
+            break;
+        }
+        normalized.insert(key.clone(), this.normalize(value, depth + 1)?);
+    }
+    Ok(Value::Array(normalized))
+}
+
+/// `NormalizerFormatter::normalize()`.
+pub fn normalize(this: &impl Normalize, data: &Value, depth: i64) -> Result<Value, Thrown> {
+    match data {
+        Value::Float(f) if f.is_infinite() => {
+            return Ok(if *f > 0.0 { "INF" } else { "-INF" }.into());
+        }
+        Value::Float(f) if f.is_nan() => return Ok("NaN".into()),
+        Value::Null | Value::Bool(_) | Value::Int(_) | Value::Float(_) | Value::String(_) => {
+            return Ok(data.clone());
+        }
+        _ => {}
+    }
+    if depth > this.normalizer().max_normalize_depth {
+        return Ok(over_depth(this).into());
+    }
+    match data {
+        Value::Array(array) => normalize_array(this, array, depth),
+        Value::Object(object) => {
+            if let Some(date) = this.normalizer().format_date(data) {
+                return Ok(date.into());
+            }
+            if let Some(e) = ThrowableObject::of(data) {
+                return this.normalize_exception(e, depth);
+            }
+            let value = if let Some(serialized) = object.json_serialize() {
+                serialized?
+            } else if let Some(string) = object.to_php_string() {
+                Value::String(string)
+            } else {
+                object_as_array(this.normalizer(), data)?
+            };
+            let mut normalized = PhpArray::new();
+            normalized.insert(utils::get_class_name(object.class()), value);
+            Ok(Value::Array(normalized))
+        }
+        Value::Resource(resource) => {
+            Ok(format!("[resource({})]", stream::get_resource_type(resource)).into())
+        }
+        _ => Ok(data.clone()),
+    }
+}
+
+/// `json_decode($this->toJson($data, true), true)`.
+fn object_as_array(formatter: &NormalizerFormatter, data: &Value) -> Result<Value, Thrown> {
+    let json = formatter.to_json(data, true)?;
+    Ok(json::decode_assoc(json.as_bytes(), 512, false).unwrap_or_default())
+}
+
+/// `NormalizerFormatter::normalizeException()`.
+pub fn normalize_exception(
+    this: &impl Normalize,
+    e: &ThrowableObject,
+    depth: i64,
+) -> Result<PhpArray, Thrown> {
+    let normalizer = this.normalizer();
+    if depth > normalizer.max_normalize_depth {
+        return Ok(PhpArray::list([over_depth(this).into()]));
+    }
+    let base_path = normalizer.base_path();
+    let file = strip_prefix(e.file(), base_path);
+    let mut data = PhpArray::new();
+    data.insert("class", utils::get_class_name(e.class()).into());
+    data.insert("message", Value::String(e.thrown().message.clone()));
+    data.insert("code", e.code().into());
+    data.insert("file", format!("{file}:{}", e.line()).into());
+
+    let frames = e.trace();
+    let length = match normalizer.max_trace_length {
+        None => frames.len(),
+        Some(length) if length >= 0 => usize::try_from(length).unwrap_or(usize::MAX),
+        // array_slice() with a negative length leaves that many off the end.
+        Some(length) => frames
+            .len()
+            .saturating_sub(usize::try_from(length.unsigned_abs()).unwrap_or(usize::MAX)),
+    };
+    let mut trace = Vec::new();
+    for frame in frames.iter().take(length) {
+        if let Some(file) = &frame.file {
+            let file = strip_prefix(file, base_path);
+            trace.push(Value::from(format!("{file}:{}", frame.line.unwrap_or(0))));
+        } else {
+            let mut call = frame.function.clone();
+            if let Some(class) = &frame.class
+                && !call.starts_with("{closure:")
+            {
+                if call.ends_with("\\{closure}") {
+                    "{closure}".clone_into(&mut call);
+                }
+                call = format!(
+                    "{}{}{call}",
+                    utils::get_class_name(class),
+                    frame.call_type.as_deref().unwrap_or("::")
+                );
+            }
+            let mut call = strip_anonymous_site(&call);
+            if !base_path.is_empty() {
+                call = call.replacen(base_path, "", 1);
+            }
+            trace.push(Value::from(format!("internal[{call}]:0")));
+        }
+    }
+    if !trace.is_empty() {
+        data.insert("trace", Value::Array(PhpArray::list(trace)));
+    }
+    if let Some(previous) = e.previous() {
+        data.insert("previous", this.normalize_exception(previous, depth + 1)?);
+    }
+    Ok(data)
+}
+
+/// `preg_replace('{^'.preg_quote($basePath).'}', '', $file)`.
+pub fn strip_prefix<'a>(file: &'a str, base_path: &str) -> &'a str {
+    if base_path.is_empty() {
+        return file;
+    }
+    file.strip_prefix(base_path).unwrap_or(file)
+}
+
+/// `preg_replace('{@anonymous\x00.*?\$[0-9a-f]++(?=::|$)}s', '@anonymous',
+/// $call)`: an anonymous class name without its declaration site.
+fn strip_anonymous_site(call: &str) -> String {
+    let mut out = String::with_capacity(call.len());
+    let mut rest = call;
+    while let Some(start) = rest.find("@anonymous\0") {
+        let after = &rest[start + "@anonymous\0".len()..];
+        // The shortest `.*?\$[0-9a-f]+` that ends before `::` or the end.
+        let mut found = None;
+        for (dollar, _) in after.match_indices('$') {
+            let hex = &after[dollar + 1..];
+            let digits = hex
+                .find(|c: char| !matches!(c, '0'..='9' | 'a'..='f'))
+                .unwrap_or(hex.len());
+            if digits > 0 && (hex[digits..].is_empty() || hex[digits..].starts_with("::")) {
+                found = Some(dollar + 1 + digits);
+                break;
+            }
+        }
+        if let Some(end) = found {
+            out.push_str(&rest[..start]);
+            out.push_str("@anonymous");
+            rest = &after[end..];
+        } else {
+            out.push_str(&rest[..start + "@anonymous\0".len()]);
+            rest = after;
+        }
+    }
+    out.push_str(rest);
+    out
+}
