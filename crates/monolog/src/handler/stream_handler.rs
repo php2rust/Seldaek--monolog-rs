@@ -121,7 +121,8 @@ struct State {
 #[derive(Debug)]
 pub struct StreamHandler {
     base: AbstractHandler,
-    url: Option<String>,
+    /// `$url`; a subclass (`RotatingFileHandler`) changes it.
+    url: Mutex<Option<String>>,
     stream_chunk_size: i64,
     file_permission: Option<u32>,
     use_locking: bool,
@@ -155,7 +156,7 @@ impl StreamHandler {
         };
         Ok(Self {
             base,
-            url,
+            url: Mutex::new(url),
             stream_chunk_size,
             file_permission: options.file_permission,
             use_locking: options.use_locking,
@@ -182,8 +183,13 @@ impl StreamHandler {
     }
 
     /// `getUrl()`.
-    pub fn get_url(&self) -> Option<&str> {
-        self.url.as_deref()
+    pub fn get_url(&self) -> Option<String> {
+        lock(&self.url).clone()
+    }
+
+    /// `$this->url = $url`, for a subclass: the next write opens it.
+    pub(crate) fn set_url(&self, url: Option<String>) {
+        *lock(&self.url) = url;
     }
 
     /// `getStreamChunkSize()`.
@@ -204,7 +210,7 @@ impl StreamHandler {
             state.dir_created = false;
             state.stream.take()
         };
-        if self.url.is_some()
+        if self.get_url().is_some()
             && let Some(Sink::Resource(resource)) = stream
             && resource.is_open()
         {
@@ -217,14 +223,15 @@ impl StreamHandler {
     /// `php://memory`) is closed.
     fn reset_handler(&self) {
         self.base.reset_processors();
-        if self.url.as_deref().is_some_and(|url| url != "php://memory") {
+        if self.get_url().is_some_and(|url| url != "php://memory") {
             // reset() cannot fail in PHP either: a close error is dropped
             // as `fclose()`'s warning would be.
             let _ = self.close();
         }
     }
 
-    fn write_record(&self, record: &LogRecord) -> Result<(), Thrown> {
+    /// `write($record)`: the formatted record to the stream.
+    pub(crate) fn write_record(&self, record: &LogRecord) -> Result<(), Thrown> {
         if self.has_url_inode_changed() {
             self.close()?;
             return self.write_record(record);
@@ -236,7 +243,7 @@ impl StreamHandler {
             let retry = {
                 let mut state = lock(&self.state);
                 let retry =
-                    !state.retrying && self.url.as_deref().is_some_and(|url| url != "php://memory");
+                    !state.retrying && self.get_url().is_some_and(|url| url != "php://memory");
                 if retry {
                     state.retrying = true;
                 }
@@ -266,7 +273,8 @@ impl StreamHandler {
         {
             return Ok(sink.clone());
         }
-        let url = match self.url.as_deref() {
+        let url = self.get_url();
+        let url = match url.as_deref() {
             None | Some("") => {
                 return Err(Thrown::new(
                     "LogicException",
@@ -352,11 +360,11 @@ impl StreamHandler {
 
     /// `getInodeFromUrl()`.
     fn inode_from_url(&self) -> Option<u64> {
-        let url = self.url.as_deref()?;
+        let url = self.get_url()?;
         if url.starts_with("php://") {
             return None;
         }
-        inode(url.strip_prefix("file://").unwrap_or(url))
+        inode(url.strip_prefix("file://").unwrap_or(&url))
     }
 
     /// `hasUrlInodeWasChanged()`: the file was removed or replaced since

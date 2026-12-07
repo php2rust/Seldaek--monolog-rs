@@ -26,7 +26,7 @@ src/Monolog/Formatter/WildfireFormatter.php	WildfireFormatter	83	ported	crates/m
 src/Monolog/Formatter/WrappingFormatterInterface.php	WrappingFormatterInterface	6	ported	crates/monolog/src/formatter/mod.rs
 src/Monolog/Handler/AbstractHandler.php	AbstractHandler	42	ported	crates/monolog/src/handler/abstract_handler.rs
 src/Monolog/Handler/AbstractProcessingHandler.php	AbstractProcessingHandler	26	ported	crates/monolog/src/handler/abstract_processing_handler.rs
-src/Monolog/Handler/AbstractSyslogHandler.php	AbstractSyslogHandler	59	pending	
+src/Monolog/Handler/AbstractSyslogHandler.php	AbstractSyslogHandler	59	ported	crates/monolog/src/handler/abstract_syslog_handler.rs
 src/Monolog/Handler/AmqpHandler.php	AmqpHandler	107	pending	
 src/Monolog/Handler/BrowserConsoleHandler.php	BrowserConsoleHandler	180	pending	
 src/Monolog/Handler/BufferHandler.php	BufferHandler	96	ported	crates/monolog/src/handler/buffer_handler.rs
@@ -39,7 +39,7 @@ src/Monolog/Handler/DoctrineCouchDBHandler.php	DoctrineCouchDBHandler	24	pending
 src/Monolog/Handler/DynamoDbHandler.php	DynamoDbHandler	42	pending	
 src/Monolog/Handler/ElasticaHandler.php	ElasticaHandler	63	pending	
 src/Monolog/Handler/ElasticsearchHandler.php	ElasticsearchHandler	119	pending	
-src/Monolog/Handler/ErrorLogHandler.php	ErrorLogHandler	49	pending	
+src/Monolog/Handler/ErrorLogHandler.php	ErrorLogHandler	49	ported	crates/monolog/src/handler/error_log_handler.rs
 src/Monolog/Handler/FallbackGroupHandler.php	FallbackGroupHandler	38	ported	crates/monolog/src/handler/group_handler.rs
 src/Monolog/Handler/FilterHandler.php	FilterHandler	103	ported	crates/monolog/src/handler/filter_handler.rs
 src/Monolog/Handler/FingersCrossed/ActivationStrategyInterface.php	ActivationStrategyInterface	7	ported	crates/monolog/src/handler/fingers_crossed/mod.rs
@@ -73,15 +73,15 @@ src/Monolog/Handler/NoopHandler.php	NoopHandler	14	ported	crates/monolog/src/han
 src/Monolog/Handler/NullHandler.php	NullHandler	22	ported	crates/monolog/src/handler/null_handler.rs
 src/Monolog/Handler/OverflowHandler.php	OverflowHandler	62	ported	crates/monolog/src/handler/overflow_handler.rs
 src/Monolog/Handler/PHPConsoleHandler.php	PHPConsoleHandler	178	pending	
-src/Monolog/Handler/ProcessHandler.php	ProcessHandler	91	pending	
+src/Monolog/Handler/ProcessHandler.php	ProcessHandler	91	ported	crates/monolog/src/handler/process_handler.rs
 src/Monolog/Handler/ProcessableHandlerInterface.php	ProcessableHandlerInterface	9	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/ProcessableHandlerTrait.php	ProcessableHandlerTrait	36	ported	crates/monolog/src/handler/abstract_handler.rs
-src/Monolog/Handler/PsrHandler.php	PsrHandler	44	pending	
+src/Monolog/Handler/PsrHandler.php	PsrHandler	44	ported	crates/monolog/src/handler/psr_handler.rs
 src/Monolog/Handler/PushoverHandler.php	PushoverHandler	141	pending	
 src/Monolog/Handler/RedisHandler.php	RedisHandler	50	pending	
 src/Monolog/Handler/RedisPubSubHandler.php	RedisPubSubHandler	27	pending	
 src/Monolog/Handler/RollbarHandler.php	RollbarHandler	69	pending	
-src/Monolog/Handler/RotatingFileHandler.php	RotatingFileHandler	228	pending	
+src/Monolog/Handler/RotatingFileHandler.php	RotatingFileHandler	228	ported	crates/monolog/src/handler/rotating_file_handler.rs
 src/Monolog/Handler/SamplingHandler.php	SamplingHandler	59	ported	crates/monolog/src/handler/sampling_handler.rs
 src/Monolog/Handler/SendGridHandler.php	SendGridHandler	57	pending	
 src/Monolog/Handler/Slack/SlackRecord.php	SlackRecord	213	pending	
@@ -91,9 +91,9 @@ src/Monolog/Handler/SocketHandler.php	SocketHandler	255	pending
 src/Monolog/Handler/SqsHandler.php	SqsHandler	33	pending	
 src/Monolog/Handler/StreamHandler.php	StreamHandler	202	ported	crates/monolog/src/handler/stream_handler.rs
 src/Monolog/Handler/SymfonyMailerHandler.php	SymfonyMailerHandler	61	pending	
-src/Monolog/Handler/SyslogHandler.php	SyslogHandler	24	pending	
-src/Monolog/Handler/SyslogUdp/UdpSocket.php	UdpSocket	55	pending	
-src/Monolog/Handler/SyslogUdpHandler.php	SyslogUdpHandler	86	pending	
+src/Monolog/Handler/SyslogHandler.php	SyslogHandler	24	ported	crates/monolog/src/handler/syslog_handler.rs
+src/Monolog/Handler/SyslogUdp/UdpSocket.php	UdpSocket	55	ported	crates/monolog/src/handler/syslog_udp/udp_socket.rs
+src/Monolog/Handler/SyslogUdpHandler.php	SyslogUdpHandler	86	ported	crates/monolog/src/handler/syslog_udp_handler.rs
 src/Monolog/Handler/TelegramBotHandler.php	TelegramBotHandler	252	pending	
 src/Monolog/Handler/TestHandler.php	TestHandler	97	ported	crates/monolog/src/handler/test_handler.rs
 src/Monolog/Handler/WebRequestRecognizerTrait.php	WebRequestRecognizerTrait	9	pending	

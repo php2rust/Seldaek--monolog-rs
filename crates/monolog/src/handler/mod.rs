@@ -9,8 +9,10 @@
 
 mod abstract_handler;
 mod abstract_processing_handler;
+pub mod abstract_syslog_handler;
 mod buffer_handler;
 mod deduplication_handler;
+mod error_log_handler;
 mod filter_handler;
 pub mod fingers_crossed;
 mod fingers_crossed_handler;
@@ -20,8 +22,14 @@ mod nested;
 mod noop_handler;
 mod null_handler;
 mod overflow_handler;
+mod process_handler;
+mod psr_handler;
+mod rotating_file_handler;
 mod sampling_handler;
 mod stream_handler;
+pub mod syslog_handler;
+pub mod syslog_udp;
+mod syslog_udp_handler;
 mod test_handler;
 
 use std::any;
@@ -32,6 +40,7 @@ pub use self::abstract_handler::AbstractHandler;
 pub use self::abstract_processing_handler::{AbstractProcessingHandler, handle_processing};
 pub use self::buffer_handler::{BufferHandler, BufferHandlerOptions};
 pub use self::deduplication_handler::{DeduplicationHandler, DeduplicationOptions};
+pub use self::error_log_handler::{ErrorLogHandler, ErrorLogWriter};
 pub use self::filter_handler::{AcceptedLevels, FilterHandler};
 pub use self::fingers_crossed_handler::{
     Activation, FingersCrossedHandler, FingersCrossedOptions, SharedActivationStrategy,
@@ -42,8 +51,13 @@ pub use self::nested::{HandlerFactory, Nested};
 pub use self::noop_handler::NoopHandler;
 pub use self::null_handler::NullHandler;
 pub use self::overflow_handler::OverflowHandler;
+pub use self::process_handler::ProcessHandler;
+pub use self::psr_handler::{PsrHandler, SharedLogger};
+pub use self::rotating_file_handler::{GlobPattern, RotatingFileHandler, RotatingFileOptions};
 pub use self::sampling_handler::SamplingHandler;
 pub use self::stream_handler::{Stream, StreamHandler, StreamHandlerOptions};
+pub use self::syslog_handler::SyslogHandler;
+pub use self::syslog_udp_handler::{SharedSyslogSocket, SyslogUdpHandler, SyslogUdpOptions};
 pub use self::test_handler::{RecordAssertions, TestHandler};
 use crate::{LogRecord, SharedFormatter, SharedProcessor};
 
