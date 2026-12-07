@@ -1,4 +1,6 @@
 # rust file	package	upstream path	reference
+crates/monolog/src/attribute/as_monolog_processor.rs	monolog/monolog	src/Monolog/Attribute/AsMonologProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/attribute/with_monolog_channel.rs	monolog/monolog	src/Monolog/Attribute/WithMonologChannel.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/formatter/chrome_php_formatter.rs	monolog/monolog	src/Monolog/Formatter/ChromePHPFormatter.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/formatter/elasticsearch_formatter.rs	monolog/monolog	src/Monolog/Formatter/ElasticsearchFormatter.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/formatter/flowdock_formatter.rs	monolog/monolog	src/Monolog/Formatter/FlowdockFormatter.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -69,8 +71,11 @@ crates/monolog/src/processor/psr_log_message_processor.rs	monolog/monolog	src/Mo
 crates/monolog/src/processor/tag_processor.rs	monolog/monolog	src/Monolog/Processor/TagProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/processor/uid_processor.rs	monolog/monolog	src/Monolog/Processor/UidProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/processor/web_processor.rs	monolog/monolog	src/Monolog/Processor/WebProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/registry.rs	monolog/monolog	src/Monolog/Registry.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/resettable_interface.rs	monolog/monolog	src/Monolog/ResettableInterface.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/utils.rs	monolog/monolog	src/Monolog/Utils.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/attribute/as_monolog_processor_test.rs	monolog/monolog	tests/Monolog/Attribute/AsMonologProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/attribute/with_monolog_channel_test.rs	monolog/monolog	tests/Monolog/Attribute/WithMonologChannelTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/formatter/chrome_php_formatter_test.rs	monolog/monolog	tests/Monolog/Formatter/ChromePHPFormatterTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/formatter/elasticsearch_formatter_test.rs	monolog/monolog	tests/Monolog/Formatter/ElasticsearchFormatterTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/formatter/flowdock_formatter_test.rs	monolog/monolog	tests/Monolog/Formatter/FlowdockFormatterTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -122,5 +127,6 @@ crates/monolog/tests/processor/psr_log_message_processor_test.rs	monolog/monolog
 crates/monolog/tests/processor/tag_processor_test.rs	monolog/monolog	tests/Monolog/Processor/TagProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/uid_processor_test.rs	monolog/monolog	tests/Monolog/Processor/UidProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/web_processor_test.rs	monolog/monolog	tests/Monolog/Processor/WebProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/registry_test.rs	monolog/monolog	tests/Monolog/RegistryTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/support.rs	monolog/monolog	src/Monolog/Test/MonologTestCase.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/utils_test.rs	monolog/monolog	tests/Monolog/UtilsTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15

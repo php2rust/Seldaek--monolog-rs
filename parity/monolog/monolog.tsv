@@ -1,7 +1,7 @@
 # monolog/monolog at d7059e4c691d05ea1222b5124bed0f961be46e15: upstream test	method	status	rust test
-tests/Monolog/Attribute/AsMonologProcessorTest.php	AsMonologProcessorTest::test	pending	
-tests/Monolog/Attribute/WithMonologChannelTest.php	WithMonologChannelTest::test	pending	
-tests/Monolog/Attribute/WithMonologChannelTest.php	WithMonologChannelTest::testOnConstructorParameter	pending	
+tests/Monolog/Attribute/AsMonologProcessorTest.php	AsMonologProcessorTest::test	ported	crates/monolog/tests/attribute/as_monolog_processor_test.rs::test
+tests/Monolog/Attribute/WithMonologChannelTest.php	WithMonologChannelTest::test	ported	crates/monolog/tests/attribute/with_monolog_channel_test.rs::test
+tests/Monolog/Attribute/WithMonologChannelTest.php	WithMonologChannelTest::testOnConstructorParameter	n/a: reads a PHP attribute from a constructor parameter through reflection	
 tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTraces	pending	
 tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTracesAreRenderedByFormatters	pending	
 tests/Monolog/ErrorHandlerTest.php	ErrorHandlerTest::testCaptureStackTracesOnlyForGivenErrorTypes	pending	
@@ -604,13 +604,13 @@ tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testImplements	pending
 tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testLogsAtAllLevels	pending	
 tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testObjectCastToString	pending	
 tests/Monolog/PsrLogCompatTest.php	PsrLogCompatTest::testThrowsOnInvalidLevel	pending	
-tests/Monolog/RegistryTest.php	RegistryTest::testClearClears	pending	
-tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnNonExistentLogger	pending	
-tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnUnspecifiedReplacement	pending	
-tests/Monolog/RegistryTest.php	RegistryTest::testGetsSameLogger	pending	
-tests/Monolog/RegistryTest.php	RegistryTest::testHasLogger	pending	
-tests/Monolog/RegistryTest.php	RegistryTest::testRemovesLogger	pending	
-tests/Monolog/RegistryTest.php	RegistryTest::testReplacesLogger	pending	
+tests/Monolog/RegistryTest.php	RegistryTest::testClearClears	ported	crates/monolog/tests/registry_test.rs::testClearClears
+tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnNonExistentLogger	ported	crates/monolog/tests/registry_test.rs::testFailsOnNonExistentLogger
+tests/Monolog/RegistryTest.php	RegistryTest::testFailsOnUnspecifiedReplacement	ported	crates/monolog/tests/registry_test.rs::testFailsOnUnspecifiedReplacement
+tests/Monolog/RegistryTest.php	RegistryTest::testGetsSameLogger	ported	crates/monolog/tests/registry_test.rs::testGetsSameLogger
+tests/Monolog/RegistryTest.php	RegistryTest::testHasLogger	ported	crates/monolog/tests/registry_test.rs::testHasLogger
+tests/Monolog/RegistryTest.php	RegistryTest::testRemovesLogger	ported	crates/monolog/tests/registry_test.rs::testRemovesLogger
+tests/Monolog/RegistryTest.php	RegistryTest::testReplacesLogger	ported	crates/monolog/tests/registry_test.rs::testReplacesLogger
 tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testHandleSignal	pending	
 tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterAsyncSignalHandler	pending	
 tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterCallablePreviousSignalHandler	pending	
