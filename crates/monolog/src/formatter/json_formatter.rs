@@ -88,17 +88,12 @@ impl JsonFormatter {
     }
 
     fn format_with(&self, record: &LogRecord, append_newline: bool) -> Result<String, Thrown> {
-        let normalized = self.normalize_json_record(record)?;
-        let mut json = self.normalizer.to_json(&Value::Array(normalized), true)?;
-        if append_newline {
-            json.push('\n');
-        }
-        Ok(json)
+        format_with(self, record, append_newline)
     }
 
-    /// `normalizeRecord($record)`: an empty context or extra becomes
-    /// `{}` (an empty `stdClass`), or is left out.
-    fn normalize_json_record(&self, record: &LogRecord) -> Result<PhpArray, Thrown> {
+    /// `JsonFormatter::normalizeRecord($record)`: an empty context or
+    /// extra becomes `{}` (an empty `stdClass`), or is left out.
+    pub(super) fn normalize_json_record(&self, record: &LogRecord) -> Result<PhpArray, Thrown> {
         let mut normalized = normalizer_formatter::normalize_record(self, record)?;
         for section in ["context", "extra"] {
             let empty = matches!(
@@ -167,29 +162,75 @@ impl Normalize for JsonFormatter {
     }
 }
 
+/// A `JsonFormatter` and its `normalizeRecord()`, which the subclasses
+/// (`LogglyFormatter`, `LogmaticFormatter`, ...) change.
+pub(super) trait JsonRecord {
+    /// The `JsonFormatter` settings.
+    fn json(&self) -> &JsonFormatter;
+
+    /// `normalizeRecord($record)`.
+    fn normalize_json(&self, record: &LogRecord) -> Result<PhpArray, Thrown>;
+}
+
+impl JsonRecord for JsonFormatter {
+    fn json(&self) -> &JsonFormatter {
+        self
+    }
+
+    fn normalize_json(&self, record: &LogRecord) -> Result<PhpArray, Thrown> {
+        self.normalize_json_record(record)
+    }
+}
+
+/// `JsonFormatter::format($record)` through `this`'s `normalizeRecord()`.
+pub(super) fn format_with(
+    this: &impl JsonRecord,
+    record: &LogRecord,
+    append_newline: bool,
+) -> Result<String, Thrown> {
+    let normalized = this.normalize_json(record)?;
+    let mut json = this
+        .json()
+        .normalizer
+        .to_json(&Value::Array(normalized), true)?;
+    if append_newline {
+        json.push('\n');
+    }
+    Ok(json)
+}
+
+/// `JsonFormatter::formatBatch($records)` through `this`'s
+/// `normalizeRecord()`.
+pub(super) fn format_batch_with(
+    this: &impl JsonRecord,
+    records: &[LogRecord],
+) -> Result<String, Thrown> {
+    match this.json().batch_mode {
+        BatchMode::Newlines => {
+            let mut lines = Vec::with_capacity(records.len());
+            for record in records {
+                lines.push(format_with(this, record, false)?);
+            }
+            Ok(lines.join("\n"))
+        }
+        BatchMode::Json => {
+            let mut formatted = Vec::with_capacity(records.len());
+            for record in records {
+                formatted.push(Value::Array(this.normalize_json(record)?));
+            }
+            this.json()
+                .normalizer
+                .to_json(&Value::Array(PhpArray::list(formatted)), true)
+        }
+    }
+}
+
 impl FormatterInterface for JsonFormatter {
     fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
         self.format_json(record).map(Value::from)
     }
 
     fn format_batch(&self, records: &[LogRecord]) -> Result<Value, Thrown> {
-        match self.batch_mode {
-            BatchMode::Newlines => {
-                let mut lines = Vec::with_capacity(records.len());
-                for record in records {
-                    lines.push(self.format_with(record, false)?);
-                }
-                Ok(lines.join("\n").into())
-            }
-            BatchMode::Json => {
-                let mut formatted = Vec::with_capacity(records.len());
-                for record in records {
-                    formatted.push(Value::Array(self.normalize_json_record(record)?));
-                }
-                self.normalizer
-                    .to_json(&Value::Array(PhpArray::list(formatted)), true)
-                    .map(Value::from)
-            }
-        }
+        format_batch_with(self, records).map(Value::from)
     }
 }

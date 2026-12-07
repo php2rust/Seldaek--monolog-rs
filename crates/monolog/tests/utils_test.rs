@@ -1,15 +1,17 @@
-//! UtilsTest.php at monolog/monolog d7059e4c (the tests that need no
-//! reflection or wrapping formatters). Names and assertions are
-//! PHPUnit's.
+//! UtilsTest.php at monolog/monolog d7059e4c. Names and assertions are
+//! PHPUnit's; the classes with `#[\SensitiveParameter]` parameters
+//! declare them with `utils::declare_sensitive_parameters`.
 //!
 //! Upstream: monolog/monolog tests/Monolog/UtilsTest.php
 
 use std::env;
+use std::sync::{Arc, Weak};
 
-use monolog::utils;
+use monolog::formatter::{FormatterInterface, LineFormatter, RedactingFormatter, RedactingOptions};
+use monolog::{LogRecord, SharedFormatter, shared, utils};
 use php_value::json::JsonError;
 use php_value::object::{GenericObject, StdClass};
-use php_value::{PhpArray, Value};
+use php_value::{PhpArray, PhpObject, Thrown, Value};
 use rstest::rstest;
 
 /// `new class {}` in a file: PHP names the class after its parent (or
@@ -109,4 +111,97 @@ fn testDetectAndCleanUtf8(#[case] input: Value, #[case] expect: Value) {
 #[case::minus(Some("-"), None)]
 fn testExpandIniShorthandBytes(#[case] input: Option<&str>, #[case] expected: Option<i64>) {
     assert_eq!(expected, utils::expand_ini_shorthand_bytes(input));
+}
+
+#[test]
+fn testUnwrapFormatterReturnsPlainFormattersAsIs() {
+    let formatter: SharedFormatter = shared(LineFormatter::default());
+    assert!(Arc::ptr_eq(
+        &formatter,
+        &utils::unwrap_formatter(&formatter)
+    ));
+}
+
+fn redacting(formatter: SharedFormatter) -> SharedFormatter {
+    shared(RedactingFormatter::new(formatter, RedactingOptions::default()).unwrap())
+}
+
+#[test]
+fn testUnwrapFormatterResolvesNestedWrappers() {
+    let inner: SharedFormatter = shared(LineFormatter::default());
+    let wrapped = redacting(redacting(SharedFormatter::clone(&inner)));
+    assert!(Arc::ptr_eq(&inner, &utils::unwrap_formatter(&wrapped)));
+}
+
+/// A `WrappingFormatterInterface` that wraps itself.
+struct SelfWrappingFormatter(Weak<Self>);
+
+impl FormatterInterface for SelfWrappingFormatter {
+    fn format(&self, _record: &LogRecord) -> Result<Value, Thrown> {
+        Ok("".into())
+    }
+
+    fn format_batch(&self, _records: &[LogRecord]) -> Result<Value, Thrown> {
+        Ok("".into())
+    }
+
+    fn get_wrapped_formatter(&self) -> Option<SharedFormatter> {
+        self.0.upgrade().map(|this| this as SharedFormatter)
+    }
+}
+
+#[test]
+fn testUnwrapFormatterTerminatesOnASelfWrappingFormatter() {
+    let formatter: SharedFormatter = Arc::new_cyclic(|this| SelfWrappingFormatter(this.clone()));
+    assert!(Arc::ptr_eq(
+        &formatter,
+        &utils::unwrap_formatter(&formatter)
+    ));
+}
+
+/// `ReflectionProperty::getValue()` for the classes below: their
+/// properties are not read here.
+fn no_reader(_object: &dyn PhpObject, _name: &str) -> Option<Value> {
+    None
+}
+
+/// The test classes of `provideClassesWithSensitiveParameters()`.
+fn declare_test_classes() {
+    utils::declare_sensitive_parameters(
+        "Monolog\\SensitiveParams",
+        &["pub", "prot", "priv"],
+        no_reader,
+    );
+    utils::declare_sensitive_parameters(
+        "Monolog\\SensitiveNonPromotedParam",
+        &["notPromoted"],
+        no_reader,
+    );
+    utils::declare_sensitive_parameters("Monolog\\UnmarkedParams", &[], no_reader);
+    // the inherited constructor
+    utils::declare_sensitive_parameters(
+        "Monolog\\ExtendsSensitiveParams",
+        &["pub", "prot", "priv"],
+        no_reader,
+    );
+}
+
+#[rstest]
+#[case::promoted_any_visibility(&["pub", "prot", "priv"], "Monolog\\SensitiveParams")]
+#[case::non_promoted(&["notPromoted"], "Monolog\\SensitiveNonPromotedParam")]
+#[case::unmarked_parameters_only(&[], "Monolog\\UnmarkedParams")]
+#[case::no_constructor(&[], "stdClass")]
+#[case::inherited_constructor(&["pub", "prot", "priv"], "Monolog\\ExtendsSensitiveParams")]
+#[case::unknown_class(&[], "Monolog\\ThisClassDoesNotExist")]
+fn testGetSensitiveParameterNames(#[case] expected: &[&str], #[case] class: &str) {
+    declare_test_classes();
+    // twice, to make sure the cache returns the same thing
+    let expected: Vec<String> = expected.iter().map(|&name| name.to_owned()).collect();
+    assert_eq!(
+        (expected.clone(), expected),
+        (
+            utils::get_sensitive_parameter_names(class),
+            utils::get_sensitive_parameter_names(class),
+        )
+    );
 }
