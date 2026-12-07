@@ -16,6 +16,8 @@ mod error_log_handler;
 mod filter_handler;
 pub mod fingers_crossed;
 mod fingers_crossed_handler;
+mod fleep_hook_handler;
+mod flowdock_handler;
 mod group_handler;
 mod handler_wrapper;
 mod insight_ops_handler;
@@ -50,6 +52,8 @@ pub use self::filter_handler::{AcceptedLevels, FilterHandler};
 pub use self::fingers_crossed_handler::{
     Activation, FingersCrossedHandler, FingersCrossedOptions, SharedActivationStrategy,
 };
+pub use self::fleep_hook_handler::FleepHookHandler;
+pub use self::flowdock_handler::FlowdockHandler;
 pub use self::group_handler::{FallbackGroupHandler, GroupHandler, WhatFailureGroupHandler};
 pub use self::handler_wrapper::HandlerWrapper;
 pub use self::insight_ops_handler::InsightOpsHandler;

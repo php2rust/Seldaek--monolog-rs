@@ -24,6 +24,8 @@ mod scalar_formatter;
 mod syslog_formatter;
 mod wildfire_formatter;
 
+use std::any::Any;
+
 use php_value::{Thrown, Value};
 
 pub use self::chrome_php_formatter::ChromePHPFormatter;
@@ -57,6 +59,12 @@ pub trait FormatterInterface: Send + Sync {
     /// this one delegates the actual formatting to; `None` for a
     /// formatter that wraps none.
     fn get_wrapped_formatter(&self) -> Option<SharedFormatter> {
+        None
+    }
+
+    /// The formatter as [`Any`], for PHP's `instanceof` checks on a
+    /// formatter class; `None` for a formatter that no check names.
+    fn as_any(&self) -> Option<&dyn Any> {
         None
     }
 }

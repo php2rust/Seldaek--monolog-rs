@@ -11,6 +11,8 @@ mod exception_test_handler;
 mod fallback_group_handler_test;
 mod filter_handler_test;
 mod fingers_crossed_handler_test;
+mod fleep_hook_handler_test;
+mod flowdock_handler_test;
 mod group_handler_test;
 mod handler_wrapper_test;
 mod insight_ops_handler_test;
