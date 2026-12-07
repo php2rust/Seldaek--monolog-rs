@@ -16,6 +16,7 @@ path = "tests/main.rs"
 base64 = { workspace = true }
 gethostname = { workspace = true }
 getrandom = { workspace = true }
+lettre = { workspace = true }
 md-5 = { workspace = true }
 memory-stats = { workspace = true }
 php-date = { workspace = true }

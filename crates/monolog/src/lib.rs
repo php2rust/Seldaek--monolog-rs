@@ -33,6 +33,7 @@ mod resettable_interface;
 mod shared;
 pub mod throwable;
 pub mod utils;
+mod wordwrap;
 
 pub use json_serializable_date_time_immutable::JsonSerializableDateTimeImmutable;
 pub use level::{Level, LevelSpec};

@@ -311,20 +311,20 @@ tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testWants
 tests/Monolog/Handler/LogMonsterHandlerTest.php	LogMonsterHandlerTest::testWellFedMonsterStaysQuiet	pending	
 tests/Monolog/Handler/LogmaticHandlerTest.php	LogmaticHandlerTest::testWriteBatchContent	ported	crates/monolog/tests/handler/logmatic_handler_test.rs::testWriteBatchContent
 tests/Monolog/Handler/LogmaticHandlerTest.php	LogmaticHandlerTest::testWriteContent	ported	crates/monolog/tests/handler/logmatic_handler_test.rs::testWriteContent
-tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandle	pending	
-tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatch	pending	
-tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatchNotSendsMailIfMessagesAreBelowLevel	pending	
+tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandle	ported	crates/monolog/tests/handler/mail_handler_test.rs::testHandle
+tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatch	ported	crates/monolog/tests/handler/mail_handler_test.rs::testHandleBatch
+tests/Monolog/Handler/MailHandlerTest.php	MailHandlerTest::testHandleBatchNotSendsMailIfMessagesAreBelowLevel	ported	crates/monolog/tests/handler/mail_handler_test.rs::testHandleBatchNotSendsMailIfMessagesAreBelowLevel
 tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testConstructorShouldThrowExceptionForInvalidMongo	pending	
 tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testHandleWithDriverManager	pending	
 tests/Monolog/Handler/MongoDBHandlerTest.php	MongoDBHandlerTest::testHandleWithLibraryClient	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testConstructorHeaderInjection	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testMail	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testMessageSubjectFormatting	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSend	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterArrayHeaderInjection	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterContentTypeInjection	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterEncodingInjection	pending	
-tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterHeaderInjection	pending	
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testConstructorHeaderInjection	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testHeaderInjection
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testMail	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testMail
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testMessageSubjectFormatting	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testMessageSubjectFormatting
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSend	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testSend
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterArrayHeaderInjection	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testHeaderInjection
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterContentTypeInjection	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testHeaderInjection
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterEncodingInjection	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testHeaderInjection
+tests/Monolog/Handler/NativeMailerHandlerTest.php	NativeMailerHandlerTest::testSetterHeaderInjection	ported	crates/monolog/tests/handler/native_mailer_handler_test.rs::testHeaderInjection
 tests/Monolog/Handler/NewRelicHandlerTest.php	NewRelicHandlerTest::testTheAppNameCanBeInjectedFromtheConstructor	pending	
 tests/Monolog/Handler/NewRelicHandlerTest.php	NewRelicHandlerTest::testTheAppNameCanBeOverriddenFromEachLog	pending	
 tests/Monolog/Handler/NewRelicHandlerTest.php	NewRelicHandlerTest::testTheAppNameIsNullByDefault	pending	
@@ -478,9 +478,9 @@ tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteNonExist
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteNonExistingFileResource	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteNonExistingFileResource
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteNonExistingPath	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteNonExistingPath
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteNonExistingResource	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteNonExistingResource
-tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageCanBeCustomizedGivenLoggedData	pending	
-tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageCreationIsLazyWhenUsingCallback	pending	
-tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageSubjectFormatting	pending	
+tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageCanBeCustomizedGivenLoggedData	ported	crates/monolog/tests/handler/symfony_mailer_handler_test.rs::testMessageCanBeCustomizedGivenLoggedData
+tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageCreationIsLazyWhenUsingCallback	ported	crates/monolog/tests/handler/symfony_mailer_handler_test.rs::testMessageCreationIsLazyWhenUsingCallback
+tests/Monolog/Handler/SymfonyMailerHandlerTest.php	SymfonyMailerHandlerTest::testMessageSubjectFormatting	ported	crates/monolog/tests/handler/symfony_mailer_handler_test.rs::testMessageSubjectFormatting
 tests/Monolog/Handler/SyslogHandlerTest.php	SyslogHandlerTest::testConstruct	ported	crates/monolog/tests/handler/syslog_handler_test.rs::testConstruct
 tests/Monolog/Handler/SyslogHandlerTest.php	SyslogHandlerTest::testConstructInvalidFacility	ported	crates/monolog/tests/handler/syslog_handler_test.rs::testConstructInvalidFacility
 tests/Monolog/Handler/SyslogUdpHandlerTest.php	SyslogUdpHandlerTest::testMaxLengthDefaultsToUdpSocketsOwnDefaultWhenNotSpecified	ported	crates/monolog/tests/handler/syslog_udp_handler_test.rs::testMaxLengthDefaultsToUdpSocketsOwnDefaultWhenNotSpecified
