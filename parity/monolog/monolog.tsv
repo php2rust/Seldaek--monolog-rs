@@ -568,12 +568,12 @@ tests/Monolog/Processor/ClosureContextProcessorTest.php	ClosureContextProcessorT
 tests/Monolog/Processor/GitProcessorTest.php	GitProcessorTest::testProcessor	ported	crates/monolog/tests/processor/git_processor_test.rs::testProcessor
 tests/Monolog/Processor/GitProcessorTest.php	GitProcessorTest::testProcessorWithLevel	ported	crates/monolog/tests/processor/git_processor_test.rs::testProcessorWithLevel
 tests/Monolog/Processor/HostnameProcessorTest.php	HostnameProcessorTest::testProcessor	ported	crates/monolog/tests/processor/hostname_processor_test.rs::testProcessor
-tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelEqual	pending	
-tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelHigher	pending	
-tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelTooLow	pending	
-tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testProcessorFromClass	pending	
-tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testProcessorFromFunc	pending	
-tests/Monolog/Processor/IntrospectionProcessorTest.php	Tester::test	pending	
+tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelEqual	ported	crates/monolog/tests/processor/introspection_processor_test.rs::level_at_or_above
+tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelHigher	ported	crates/monolog/tests/processor/introspection_processor_test.rs::level_at_or_above
+tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testLevelTooLow	ported	crates/monolog/tests/processor/introspection_processor_test.rs::testLevelTooLow
+tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testProcessorFromClass	ported	crates/monolog/tests/processor/introspection_processor_test.rs::testProcessorFromClass
+tests/Monolog/Processor/IntrospectionProcessorTest.php	IntrospectionProcessorTest::testProcessorFromFunc	ported	crates/monolog/tests/processor/introspection_processor_test.rs::testProcessorFromFunc
+tests/Monolog/Processor/IntrospectionProcessorTest.php	Tester::test	ported	crates/monolog/tests/processor/introspection_processor_test.rs::acme::Tester::test
 tests/Monolog/Processor/LoadAverageProcessorTest.php	LoadAverageProcessorTest::testProcessor	ported	crates/monolog/tests/processor/load_average_processor_test.rs::testProcessor
 tests/Monolog/Processor/LoadAverageProcessorTest.php	LoadAverageProcessorTest::testProcessorWithInvalidAvgSystemLoad	ported	crates/monolog/tests/processor/load_average_processor_test.rs::testProcessorWithInvalidAvgSystemLoad
 tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	MemoryPeakUsageProcessorTest::testProcessor	ported	crates/monolog/tests/processor/memory_peak_usage_processor_test.rs::testProcessor

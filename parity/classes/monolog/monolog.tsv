@@ -106,7 +106,7 @@ src/Monolog/Logger.php	Logger	368	ported	crates/monolog/src/logger.rs
 src/Monolog/Processor/ClosureContextProcessor.php	ClosureContextProcessor	25	ported	crates/monolog/src/processor/closure_context_processor.rs
 src/Monolog/Processor/GitProcessor.php	GitProcessor	37	ported	crates/monolog/src/processor/git_processor.rs
 src/Monolog/Processor/HostnameProcessor.php	HostnameProcessor	16	ported	crates/monolog/src/processor/hostname_processor.rs
-src/Monolog/Processor/IntrospectionProcessor.php	IntrospectionProcessor	68	pending	
+src/Monolog/Processor/IntrospectionProcessor.php	IntrospectionProcessor	68	ported	crates/monolog/src/processor/introspection_processor.rs
 src/Monolog/Processor/LoadAverageProcessor.php	LoadAverageProcessor	34	ported	crates/monolog/src/processor/load_average_processor.rs
 src/Monolog/Processor/MemoryPeakUsageProcessor.php	MemoryPeakUsageProcessor	15	ported	crates/monolog/src/processor/memory_processor.rs
 src/Monolog/Processor/MemoryProcessor.php	MemoryProcessor	24	ported	crates/monolog/src/processor/memory_processor.rs
