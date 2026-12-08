@@ -133,6 +133,7 @@ crates/monolog/src/logger.rs	monolog/monolog	src/Monolog/Logger.php	d7059e4c691d
 crates/monolog/src/processor/closure_context_processor.rs	monolog/monolog	src/Monolog/Processor/ClosureContextProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/processor/git_processor.rs	monolog/monolog	src/Monolog/Processor/GitProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/processor/hostname_processor.rs	monolog/monolog	src/Monolog/Processor/HostnameProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/processor/introspection_processor.rs	monolog/monolog	src/Monolog/Processor/IntrospectionProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/processor/load_average_processor.rs	monolog/monolog	src/Monolog/Processor/LoadAverageProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/processor/memory_processor.rs	monolog/monolog	src/Monolog/Processor/MemoryProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/processor/memory_processor.rs	monolog/monolog	src/Monolog/Processor/MemoryUsageProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -230,6 +231,7 @@ crates/monolog/tests/logger_test.rs	monolog/monolog	tests/Monolog/LoggerTest.php
 crates/monolog/tests/processor/closure_context_processor_test.rs	monolog/monolog	tests/Monolog/Processor/ClosureContextProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/git_processor_test.rs	monolog/monolog	tests/Monolog/Processor/GitProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/hostname_processor_test.rs	monolog/monolog	tests/Monolog/Processor/HostnameProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/processor/introspection_processor_test.rs	monolog/monolog	tests/Monolog/Processor/IntrospectionProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/load_average_processor_test.rs	monolog/monolog	tests/Monolog/Processor/LoadAverageProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/memory_peak_usage_processor_test.rs	monolog/monolog	tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/processor/memory_usage_processor_test.rs	monolog/monolog	tests/Monolog/Processor/MemoryUsageProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15

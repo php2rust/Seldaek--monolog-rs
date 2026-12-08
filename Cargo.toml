@@ -172,3 +172,12 @@ debug = "line-tables-only"
 [profile.test]
 debug = "line-tables-only"
 
+# IntrospectionProcessor and ErrorHandler read class and function names from
+# the Rust call stack. Line tables alone give some frames a name without its
+# module path, so the monolog tests keep full debug information.
+[profile.test.package.monolog]
+debug = "full"
+
+[profile.dev.package.monolog]
+debug = "full"
+

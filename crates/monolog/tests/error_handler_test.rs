@@ -127,13 +127,9 @@ fn testCaptureStackTraces() {
             exception.severity(),
             exception.file(),
             trace[0].function.as_str(),
-            trace[1].function.as_str(),
-            // With line tables only (the test profile), a frame has no
-            // path; with full debug information its class is the module.
-            trace[1]
-                .class
-                .as_deref()
-                .is_none_or(|class| class == module_path!()),
+            trace[1].function.clone(),
+            // A function outside of a type has no class, as in PHP.
+            trace[1].class.is_none(),
             trace.iter().any(|frame| frame
                 .class
                 .as_deref()
@@ -145,7 +141,7 @@ fn testCaptureStackTraces() {
             Some(E_USER_WARNING),
             file!(),
             "trigger_error",
-            "trigger_nested_error",
+            format!("{}::trigger_nested_error", module_path!()),
             true,
             false,
         )

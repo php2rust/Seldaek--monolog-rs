@@ -8,9 +8,7 @@ First the core: the logger, records, levels, the three base formatters and
 the most common handlers, then the processors, the handlers that wrap
 other handlers, the other formatters, and the file, syslog and process
 handlers, and then the handlers for other services on Rust crates.
-The remaining handlers, IntrospectionProcessor (it reads PHP's call
-stack), ErrorHandler and SignalHandler
-are not ported yet. Each PHP file ported adds a row here;
+Each PHP file ported adds a row here;
 nothing outside this table is claimed.
 
 PHP objects are handles, so handlers, formatters and processors are shared
@@ -41,6 +39,7 @@ behind a lock. A formatter is configured before it is shared.
 | TagProcessor, UidProcessor (random ids from the system source, reset), WebProcessor (server variables from an array, or the process environment as PHP's CLI `$_SERVER`; default, listed and mapped fields) | `Processor/TagProcessor.php`, `Processor/UidProcessor.php`, `Processor/WebProcessor.php` | TagProcessorTest (2 of 2), UidProcessorTest (2 of 2), WebProcessorTest (7 of 8, 1 `n/a`) |
 | GitProcessor and MercurialProcessor (branch and commit or revision, read once per process), HostnameProcessor, ProcessIdProcessor, LoadAverageProcessor (none on Windows, as in PHP) | `Processor/GitProcessor.php`, `Processor/MercurialProcessor.php`, `Processor/HostnameProcessor.php`, `Processor/ProcessIdProcessor.php`, `Processor/LoadAverageProcessor.php` | GitProcessorTest (2 of 2), HostnameProcessorTest (1 of 1), ProcessIdProcessorTest (1 of 1), LoadAverageProcessorTest (2 of 2); MercurialProcessorTest (0 of 1: it changes the working directory, which Rust tests share) |
 | Memory processors. PHP reports its own allocator's memory; these report the physical memory of the process, and the peak is the largest value read so far | `Processor/MemoryProcessor.php`, `Processor/MemoryUsageProcessor.php`, `Processor/MemoryPeakUsageProcessor.php` | MemoryUsageProcessorTest (2 of 2), MemoryPeakUsageProcessorTest (2 of 2) |
+| IntrospectionProcessor: the file, line, class and function of the call that logged the record, from the Rust call stack. A method's class is its type; a function outside of a type has no class and its whole path as its name. The partials to skip are Rust paths (`monolog::`), and `core`, `alloc` and `std` frames stand for `call_user_func`. Needs full debug information | `Processor/IntrospectionProcessor.php` | IntrospectionProcessorTest (5 of 5) |
 | Group handlers: every handler gets each record (GroupHandler), errors ignored (WhatFailureGroupHandler), or the next handler is tried until one succeeds (FallbackGroupHandler); processors, batches, close, reset, formatter for all | `Handler/GroupHandler.php`, `Handler/WhatFailureGroupHandler.php`, `Handler/FallbackGroupHandler.php` | GroupHandlerTest (7 of 8, 1 `n/a`), WhatFailureGroupHandlerTest (8 of 9, 1 `n/a`), FallbackGroupHandlerTest (9 of 9) |
 | HandlerWrapper. PHP throws `LogicException` for a processor or formatter call when the nested handler takes none; here the wrapper takes processors or a formatter only when its nested handler does | `Handler/HandlerWrapper.php` | HandlerWrapperTest (3 of 3) |
 | BufferHandler: buffer with a limit (drop the oldest, or flush), level, processors, flush and close, a new nested handler. PHP flushes at the end of the request; here when the handler is dropped | `Handler/BufferHandler.php` | BufferHandlerTest (8 of 8) |
