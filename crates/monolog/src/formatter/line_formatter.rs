@@ -11,7 +11,7 @@ use std::path::MAIN_SEPARATOR;
 )]
 use std::sync::Arc;
 
-use php_value::{Thrown, Value, string};
+use php_value::{PhpObject as _, Thrown, Value, string};
 
 use super::FormatterInterface;
 use super::normalizer_formatter::{self, Normalize, NormalizerFormatter};
@@ -223,6 +223,14 @@ impl LineFormatter {
             utils::get_class_name(e.class()),
             e.code()
         );
+        if e.instance_of("SoapFault") {
+            for (name, value) in
+                normalizer_formatter::soap_fault_fields(&self.normalizer, e).unwrap_or_default()
+            {
+                let value = value.to_php_string().unwrap_or_default();
+                let _ = write!(string, " {name}: {}", value.to_string_lossy());
+            }
+        }
         let file = normalizer_formatter::strip_prefix(e.file(), &self.base_path);
         let _ = write!(
             string,
