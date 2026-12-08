@@ -1,7 +1,7 @@
 # monolog/monolog at d7059e4c691d05ea1222b5124bed0f961be46e15: upstream file	classes	code lines	status	rust files
 src/Monolog/Attribute/AsMonologProcessor.php	AsMonologProcessor	13	ported	crates/monolog/src/attribute/as_monolog_processor.rs
 src/Monolog/Attribute/WithMonologChannel.php	WithMonologChannel	10	ported	crates/monolog/src/attribute/with_monolog_channel.rs
-src/Monolog/DateTimeImmutable.php	DateTimeImmutable	8	pending	
+src/Monolog/DateTimeImmutable.php	DateTimeImmutable	8	ported	crates/monolog/src/date_time_immutable.rs
 src/Monolog/ErrorHandler.php	ErrorHandler	209	ported	crates/monolog/src/error_handler.rs
 src/Monolog/Formatter/ChromePHPFormatter.php	ChromePHPFormatter	52	ported	crates/monolog/src/formatter/chrome_php_formatter.rs
 src/Monolog/Formatter/ElasticaFormatter.php	ElasticaFormatter	35	ported	crates/monolog/src/formatter/elastica_formatter.rs
@@ -32,7 +32,7 @@ src/Monolog/Handler/BrowserConsoleHandler.php	BrowserConsoleHandler	180	ported	c
 src/Monolog/Handler/BufferHandler.php	BufferHandler	96	ported	crates/monolog/src/handler/buffer_handler.rs
 src/Monolog/Handler/ChromePHPHandler.php	ChromePHPHandler	102	ported	crates/monolog/src/handler/chrome_php_handler.rs
 src/Monolog/Handler/CouchDBHandler.php	CouchDBHandler	45	ported	crates/monolog/src/handler/couch_db_handler.rs
-src/Monolog/Handler/CubeHandler.php	CubeHandler	102	pending	
+src/Monolog/Handler/CubeHandler.php	CubeHandler	102	ported	crates/monolog/src/handler/cube_handler.rs
 src/Monolog/Handler/Curl/Util.php	Util	32	ported	crates/monolog/src/handler/curl/util.rs
 src/Monolog/Handler/DeduplicationHandler.php	DeduplicationHandler	105	ported	crates/monolog/src/handler/deduplication_handler.rs
 src/Monolog/Handler/DoctrineCouchDBHandler.php	DoctrineCouchDBHandler	24	ported	crates/monolog/src/handler/doctrine_couch_db_handler.rs
@@ -57,15 +57,15 @@ src/Monolog/Handler/GroupHandler.php	GroupHandler	78	ported	crates/monolog/src/h
 src/Monolog/Handler/Handler.php	Handler	26	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/HandlerInterface.php	HandlerInterface	10	ported	crates/monolog/src/handler/mod.rs
 src/Monolog/Handler/HandlerWrapper.php	HandlerWrapper	65	ported	crates/monolog/src/handler/handler_wrapper.rs
-src/Monolog/Handler/IFTTTHandler.php	IFTTTHandler	37	pending	
+src/Monolog/Handler/IFTTTHandler.php	IFTTTHandler	37	ported	crates/monolog/src/handler/ifttt_handler.rs
 src/Monolog/Handler/InsightOpsHandler.php	InsightOpsHandler	42	ported	crates/monolog/src/handler/insight_ops_handler.rs
 src/Monolog/Handler/LogEntriesHandler.php	LogEntriesHandler	40	ported	crates/monolog/src/handler/log_entries_handler.rs
 src/Monolog/Handler/LogMonsterHandler.php	LogMonsterHandler	97	ported	crates/monolog/src/handler/log_monster_handler.rs
-src/Monolog/Handler/LogglyHandler.php	LogglyHandler	86	pending	
+src/Monolog/Handler/LogglyHandler.php	LogglyHandler	86	ported	crates/monolog/src/handler/loggly_handler.rs
 src/Monolog/Handler/LogmaticHandler.php	LogmaticHandler	59	ported	crates/monolog/src/handler/logmatic_handler.rs
 src/Monolog/Handler/MailHandler.php	MailHandler	45	ported	crates/monolog/src/handler/mail_handler.rs
-src/Monolog/Handler/MandrillHandler.php	MandrillHandler	46	pending	
-src/Monolog/Handler/MissingExtensionException.php	MissingExtensionException	5	pending	
+src/Monolog/Handler/MandrillHandler.php	MandrillHandler	46	ported	crates/monolog/src/handler/mandrill_handler.rs
+src/Monolog/Handler/MissingExtensionException.php	MissingExtensionException	5	ported	crates/monolog/src/handler/missing_extension_exception.rs
 src/Monolog/Handler/MongoDBHandler.php	MongoDBHandler	41	ported	crates/monolog/src/handler/mongodb_handler.rs
 src/Monolog/Handler/NativeMailerHandler.php	NativeMailerHandler	83	ported	crates/monolog/src/handler/native_mailer_handler.rs
 src/Monolog/Handler/NewRelicHandler.php	NewRelicHandler	98	ported	crates/monolog/src/handler/new_relic_handler.rs
@@ -83,12 +83,12 @@ src/Monolog/Handler/RedisPubSubHandler.php	RedisPubSubHandler	27	ported	crates/m
 src/Monolog/Handler/RollbarHandler.php	RollbarHandler	69	ported	crates/monolog/src/handler/rollbar_handler.rs
 src/Monolog/Handler/RotatingFileHandler.php	RotatingFileHandler	228	ported	crates/monolog/src/handler/rotating_file_handler.rs
 src/Monolog/Handler/SamplingHandler.php	SamplingHandler	59	ported	crates/monolog/src/handler/sampling_handler.rs
-src/Monolog/Handler/SendGridHandler.php	SendGridHandler	57	pending	
+src/Monolog/Handler/SendGridHandler.php	SendGridHandler	57	ported	crates/monolog/src/handler/send_grid_handler.rs
 src/Monolog/Handler/Slack/SlackRecord.php	SlackRecord	213	ported	crates/monolog/src/handler/slack/slack_record.rs
 src/Monolog/Handler/SlackHandler.php	SlackHandler	149	ported	crates/monolog/src/handler/slack_handler.rs
 src/Monolog/Handler/SlackWebhookHandler.php	SlackWebhookHandler	74	ported	crates/monolog/src/handler/slack_webhook_handler.rs
 src/Monolog/Handler/SocketHandler.php	SocketHandler	255	ported	crates/monolog/src/handler/socket_handler.rs
-src/Monolog/Handler/SqsHandler.php	SqsHandler	33	pending	
+src/Monolog/Handler/SqsHandler.php	SqsHandler	33	ported	crates/monolog/src/handler/sqs_handler.rs
 src/Monolog/Handler/StreamHandler.php	StreamHandler	202	ported	crates/monolog/src/handler/stream_handler.rs
 src/Monolog/Handler/SymfonyMailerHandler.php	SymfonyMailerHandler	61	ported	crates/monolog/src/handler/symfony_mailer_handler.rs
 src/Monolog/Handler/SyslogHandler.php	SyslogHandler	24	ported	crates/monolog/src/handler/syslog_handler.rs
@@ -122,5 +122,5 @@ src/Monolog/Registry.php	Registry	48	ported	crates/monolog/src/registry.rs
 src/Monolog/ResettableInterface.php	ResettableInterface	6	ported	crates/monolog/src/resettable_interface.rs
 src/Monolog/SignalHandler.php	SignalHandler	70	ported	crates/monolog/src/signal_handler.rs
 src/Monolog/Test/MonologTestCase.php	MonologTestCase	42	ported	crates/monolog/tests/support.rs
-src/Monolog/Test/TestCase.php	TestCase	5	pending	
+src/Monolog/Test/TestCase.php	TestCase	5	ported	crates/monolog/tests/support.rs
 src/Monolog/Utils.php	Utils	182	ported	crates/monolog/src/utils.rs
