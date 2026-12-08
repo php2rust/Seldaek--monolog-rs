@@ -133,7 +133,7 @@ pub use self::sampling_handler::SamplingHandler;
 pub use self::slack_handler::{SlackHandler, SlackOptions};
 pub use self::slack_webhook_handler::SlackWebhookHandler;
 pub use self::socket_handler::{SocketHandler, SocketHandlerOptions};
-pub use self::stream_handler::{Stream, StreamHandler, StreamHandlerOptions};
+pub use self::stream_handler::{Stream, StreamHandler, StreamHandlerOptions, StreamWrite};
 pub use self::symfony_mailer_handler::{
     Email, EmailBody, EmailCallback, EmailTemplate, LettreMailer, MailerInterface, SharedMailer,
     SymfonyMailerHandler,

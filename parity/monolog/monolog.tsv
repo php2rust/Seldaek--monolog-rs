@@ -461,15 +461,15 @@ tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWriteWithMock
 tests/Monolog/Handler/SocketHandlerTest.php	SocketHandlerTest::testWritingTimeoutIsActuallyWaitedOutBeforeThrowing	ported	crates/monolog/tests/handler/socket_handler_test.rs::testWritingTimeoutIsActuallyWaitedOutBeforeThrowing
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testClose	ported	crates/monolog/tests/handler/stream_handler_test.rs::testClose
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testCloseKeepsExternalHandlersOpen	ported	crates/monolog/tests/handler/stream_handler_test.rs::testCloseKeepsExternalHandlersOpen
-tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testNonBlockingStreamDoesNotTruncateWrites	pending	
+tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testNonBlockingStreamDoesNotTruncateWrites	n/a: php_value streams are files and memory only, with no socket pair, stream_set_blocking() or stream_select(), so fwrite() never writes part of a record	
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testPreventOOMError	ported	crates/monolog/tests/handler/stream_handler_test.rs::testPreventOOMError
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testReopensFileIfInodeChanges	ported	crates/monolog/tests/handler/stream_handler_test.rs::testReopensFileIfInodeChanges
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testSerialization	n/a: PHP serialize() has no Rust equivalent here	
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testSimpleOOMPrevention	ported	crates/monolog/tests/handler/stream_handler_test.rs::testSimpleOOMPrevention
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWrite	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWrite
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteCreatesTheStreamResource	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteCreatesTheStreamResource
-tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteErrorDuringWriteRetriesButThrowsIfStillFails	pending	
-tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteErrorDuringWriteRetriesWithClose	pending	
+tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteErrorDuringWriteRetriesButThrowsIfStillFails	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteErrorDuringWriteRetriesButThrowsIfStillFails
+tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteErrorDuringWriteRetriesWithClose	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteErrorDuringWriteRetriesWithClose
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteInvalidArgument	n/a: the Rust type system rejects a stream that is not a resource or a string at compile time	
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteInvalidResource	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteInvalidResource
 tests/Monolog/Handler/StreamHandlerTest.php	StreamHandlerTest::testWriteLocking	ported	crates/monolog/tests/handler/stream_handler_test.rs::testWriteLocking
@@ -552,12 +552,12 @@ tests/Monolog/LoggerTest.php	LoggerTest::testProcessorsInCtor	ported	crates/mono
 tests/Monolog/LoggerTest.php	LoggerTest::testProcessorsNotCalledWhenNotHandled	ported	crates/monolog/tests/logger_test.rs::testProcessorsNotCalledWhenNotHandled
 tests/Monolog/LoggerTest.php	LoggerTest::testPushPopHandler	ported	crates/monolog/tests/logger_test.rs::testPushPopHandler
 tests/Monolog/LoggerTest.php	LoggerTest::testPushPopProcessor	ported	crates/monolog/tests/logger_test.rs::testPushPopProcessor
-tests/Monolog/LoggerTest.php	LoggerTest::testReset	pending	
+tests/Monolog/LoggerTest.php	LoggerTest::testReset	ported	crates/monolog/tests/logger_test.rs::testReset
 tests/Monolog/LoggerTest.php	LoggerTest::testSerializable	n/a: PHP serialize() has no Rust equivalent here	
 tests/Monolog/LoggerTest.php	LoggerTest::testSetExceptionHandler	ported	crates/monolog/tests/logger_test.rs::testSetExceptionHandler
 tests/Monolog/LoggerTest.php	LoggerTest::testSetHandlers	ported	crates/monolog/tests/logger_test.rs::testSetHandlers
 tests/Monolog/LoggerTest.php	LoggerTest::testSetTimezone	ported	crates/monolog/tests/logger_test.rs::testSetTimezone
-tests/Monolog/LoggerTest.php	LoggerTest::testTimezoneIsRespectedInOtherTimezone	pending	
+tests/Monolog/LoggerTest.php	LoggerTest::testTimezoneIsRespectedInOtherTimezone	ported	crates/monolog/tests/logger_test.rs::testTimezoneIsRespectedInOtherTimezone
 tests/Monolog/LoggerTest.php	LoggerTest::testTimezoneIsRespectedInUTC	ported	crates/monolog/tests/logger_test.rs::testTimezoneIsRespectedInUTC
 tests/Monolog/LoggerTest.php	LoggerTest::testUseMicrosecondTimestamps	ported	crates/monolog/tests/logger_test.rs::testUseMicrosecondTimestamps
 tests/Monolog/LoggerTest.php	LoggerTest::testWithName	ported	crates/monolog/tests/logger_test.rs::testWithName

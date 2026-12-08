@@ -4,14 +4,15 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/StreamHandlerTest.php
 
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::{env, fs};
 
 use monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, Stream, StreamHandler, StreamHandlerOptions,
+    StreamWrite,
 };
 use monolog::{Level, LevelSpec};
-use php_value::stream;
+use php_value::stream::{self, Resource};
 use rstest::rstest;
 
 use crate::support::{IdentityFormatter, Record, array, get_record, record};
@@ -206,4 +207,66 @@ fn testReopensFileIfInodeChanges() {
     fs::remove_file(&filename).unwrap();
     handler.handle(get_record(Level::Warning, "test2")).unwrap();
     assert_eq!("test2", fs::read_to_string(&filename).unwrap());
+}
+
+/// `fwrite()`'s warning that the mocked `streamWrite()` raises.
+const BROKEN_PIPE: &str = "fwrite(): Write of 378 bytes failed with errno=32 Broken pipe";
+
+/// A handler on `file://{temp}/bar/{n}/{n}` whose `streamWrite()` is
+/// mocked: it keeps each stream it gets and raises the broken pipe
+/// warning on the calls that `fails` picks (by count, from 1).
+fn mocked_stream_write(
+    dir: &tempfile::TempDir,
+    fails: fn(usize) -> bool,
+) -> (StreamHandler, Arc<Mutex<Vec<Resource>>>) {
+    let url = format!("file://{}/bar/4242/2424", dir.path().display());
+    let handler = StreamHandler::new(url).unwrap();
+    let refs: Arc<Mutex<Vec<Resource>>> = Arc::default();
+    let seen = refs.clone();
+    let write: StreamWrite = Arc::new(move |stream: &Resource, _record| {
+        let mut seen = seen.lock().unwrap();
+        seen.push(stream.clone());
+        fails(seen.len()).then(|| BROKEN_PIPE.to_owned())
+    });
+    handler.set_stream_write(Some(write));
+    (handler, refs)
+}
+
+#[rstest]
+fn testWriteErrorDuringWriteRetriesButThrowsIfStillFails() {
+    let dir = tempfile::tempdir().unwrap();
+    let (handler, refs) = mocked_stream_write(&dir, |_| true);
+    let error = handler.handle(record()).unwrap_err();
+    let refs = refs.lock().unwrap();
+    assert_eq!(
+        (
+            error.class.as_str(),
+            error.message.to_string_lossy().into_owned(),
+            refs.len(),
+            refs[0].same(&refs[1]),
+        ),
+        (
+            "UnexpectedValueException",
+            "Writing to the log file failed: Write of 378 bytes failed with errno=32 Broken pipe\nThe exception occurred while attempting to log: test".to_owned(),
+            2,
+            false,
+        )
+    );
+}
+
+#[rstest]
+fn testWriteErrorDuringWriteRetriesWithClose() {
+    let dir = tempfile::tempdir().unwrap();
+    let (handler, refs) = mocked_stream_write(&dir, |count| count == 1);
+    handler.handle(record()).unwrap();
+    let refs = refs.lock().unwrap();
+    assert_eq!(
+        (
+            refs.len(),
+            refs[0].same(&refs[1]),
+            refs[0].is_open(),
+            refs[1].is_open()
+        ),
+        (2, false, false, true)
+    );
 }
