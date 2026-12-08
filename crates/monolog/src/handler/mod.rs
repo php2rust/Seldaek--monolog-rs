@@ -35,6 +35,7 @@ mod group_handler;
 mod handler_wrapper;
 mod insight_ops_handler;
 mod log_entries_handler;
+mod log_monster_handler;
 mod logmatic_handler;
 pub mod mail_handler;
 mod mongodb_handler;
@@ -108,6 +109,7 @@ pub use self::group_handler::{FallbackGroupHandler, GroupHandler, WhatFailureGro
 pub use self::handler_wrapper::HandlerWrapper;
 pub use self::insight_ops_handler::InsightOpsHandler;
 pub use self::log_entries_handler::LogEntriesHandler;
+pub use self::log_monster_handler::LogMonsterHandler;
 pub use self::logmatic_handler::LogmaticHandler;
 pub use self::mongodb_handler::{MongoDBClient, MongoDBCollection, MongoDBHandler};
 pub use self::native_mailer_handler::{MailFunction, NativeMailerHandler};
