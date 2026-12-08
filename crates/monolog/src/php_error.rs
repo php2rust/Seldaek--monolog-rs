@@ -253,6 +253,86 @@ fn rust_frames() -> Vec<(String, Option<String>, Option<i64>)> {
         .collect()
 }
 
+/// The index of the `>` that closes the `<` at `open`, skipping the `>`
+/// of `->`.
+fn closing_angle(path: &str, open: usize) -> Option<usize> {
+    let bytes = path.as_bytes();
+    let mut depth = 0_usize;
+    for (index, &byte) in bytes.iter().enumerate().skip(open) {
+        match byte {
+            b'<' => depth += 1,
+            b'>' if index > 0 && bytes.get(index - 1) == Some(&b'-') => {}
+            b'>' => {
+                depth = depth.saturating_sub(1);
+                if depth == 0 {
+                    return Some(index);
+                }
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
+/// A path without its generic arguments: `a::f::<T>` and `a::S<T>` are
+/// `a::f` and `a::S`.
+fn without_generics(path: &str) -> String {
+    let mut out = String::with_capacity(path.len());
+    let mut rest = path;
+    while let Some(open) = rest.find('<') {
+        out.push_str(rest[..open].strip_suffix("::").unwrap_or(&rest[..open]));
+        rest = closing_angle(rest, open).map_or("", |close| &rest[close + 1..]);
+    }
+    out.push_str(rest);
+    out
+}
+
+/// The class and function of a frame path. A method of a type, `<T>::f`
+/// or `<T as Trait>::f`, has the type as its class and its last segment as
+/// its function; any other path is a function without a class. Generic
+/// arguments are left out.
+fn split_path(path: &str) -> (Option<String>, String) {
+    let (self_type, rest) = if path.starts_with('<') {
+        closing_angle(path, 0).map_or((None, path), |close| {
+            let inner = &path[1..close];
+            // `T as Trait`: the ` as ` outside of generic arguments.
+            let mut depth = 0_i32;
+            let mut end = inner.len();
+            for (index, character) in inner.char_indices() {
+                match character {
+                    '<' => depth += 1,
+                    '>' if !inner[..index].ends_with('-') => depth -= 1,
+                    ' ' if depth == 0 && inner[index..].starts_with(" as ") => {
+                        end = index;
+                        break;
+                    }
+                    _ => {}
+                }
+            }
+            let rest = &path[close + 1..];
+            (
+                Some(without_generics(&inner[..end])),
+                rest.strip_prefix("::").unwrap_or(rest),
+            )
+        })
+    } else {
+        (None, path)
+    };
+    let rest = without_generics(rest);
+    match self_type {
+        // `T::f` and `T::f::{closure}`: the type is the class.
+        Some(self_type) => {
+            let function = rest
+                .rsplit_once("::")
+                .map_or(rest.as_str(), |(_, last)| last);
+            (Some(self_type), function.to_owned())
+        }
+        // A function outside of a type, like PHP's `Acme\tester`, has no
+        // class and its whole path as its name.
+        None => (None, rest),
+    }
+}
+
 /// Whether a frame belongs to the machinery that reads the stack or
 /// handles the error.
 fn is_internal(path: &str) -> bool {
@@ -291,10 +371,7 @@ pub fn debug_backtrace() -> Vec<Frame> {
             let (class, function) = if is_trigger_error(path) {
                 (None, "trigger_error".to_owned())
             } else {
-                path.rsplit_once("::").map_or_else(
-                    || (None, path.clone()),
-                    |(class, function)| (Some(class.to_owned()), function.to_owned()),
-                )
+                split_path(path)
             };
             Frame {
                 file,
@@ -384,5 +461,31 @@ mod tests {
         let data = include_str!("../tests/data/php_error.json");
         let recorded = json::decode_assoc(data.as_bytes(), 512, false).ok();
         assert_eq!(Some(actual()), recorded);
+    }
+}
+
+#[cfg(test)]
+mod split_path_tests {
+    use rstest::rstest;
+
+    use super::split_path;
+
+    #[rstest]
+    #[case::function("acme::tester", (None, "acme::tester"))]
+    #[case::closure("acme::tester::{closure}", (None, "acme::tester::{closure}"))]
+    #[case::method("<acme::Tester>::test", (Some("acme::Tester"), "test"))]
+    #[case::trait_method(
+        "<acme::Tester<u8> as acme::Run<()>>::run",
+        (Some("acme::Tester"), "run")
+    )]
+    #[case::turbofish("acme::run::<acme::Tester<u8>>", (None, "acme::run"))]
+    #[case::fn_pointer(
+        "<fn() -> core::result::Result<(), u8> as core::ops::function::FnOnce<()>>::call_once",
+        (Some("fn() -> core::result::Result"), "call_once")
+    )]
+    #[case::method_closure("<acme::Tester>::test::{closure}", (Some("acme::Tester"), "{closure}"))]
+    fn splits(#[case] path: &str, #[case] expected: (Option<&str>, &str)) {
+        let (class, function) = split_path(path);
+        assert_eq!((class.as_deref(), function.as_str()), expected);
     }
 }
