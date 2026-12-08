@@ -1,9 +1,9 @@
 //! `NormalizerFormatter`: turns a record into plain arrays and scalars
 //! that any output can take.
 //!
-//! Not ported: `__PHP_Incomplete_Class` objects and `SoapFault`'s extra
-//! fields (neither exists in a Rust context); anonymous classes are
-//! named without their parent class (see [`utils::get_class_name`]).
+//! `SoapFault`'s fields are public properties of the exception
+//! ([`ThrowableObject::with_property`]); anonymous classes are named
+//! without their parent class (see [`utils::get_class_name`]).
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/NormalizerFormatter.php
 
@@ -12,7 +12,7 @@ use std::path::MAIN_SEPARATOR;
 
 use php_date::object;
 use php_value::json::{self, JSON_PRETTY_PRINT};
-use php_value::{PhpArray, Thrown, Value, stream};
+use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, stream};
 
 use super::FormatterInterface;
 use crate::throwable::ThrowableObject;
@@ -287,8 +287,19 @@ pub fn normalize(this: &impl Normalize, data: &Value, depth: i64) -> Result<Valu
             }
             let value = if let Some(serialized) = object.json_serialize() {
                 serialized?
-            } else if let Some(string) = object.to_php_string() {
-                Value::String(string)
+            } else if object.class() == INCOMPLETE_CLASS {
+                Value::String(
+                    object
+                        .property(INCOMPLETE_CLASS_NAME.as_bytes())
+                        .and_then(|name| name.to_php_string())
+                        .unwrap_or_default(),
+                )
+            } else if let Some(string) = to_string(object.as_ref()) {
+                // if the toString method is failing, use the default behavior
+                string.map_or_else(
+                    |_| object_as_array(this.normalizer(), data),
+                    |string| Ok(Value::String(string)),
+                )?
             } else {
                 object_as_array(this.normalizer(), data)?
             };
@@ -309,6 +320,54 @@ fn object_as_array(formatter: &NormalizerFormatter, data: &Value) -> Result<Valu
     Ok(json::decode_assoc(json.as_bytes(), 512, false).unwrap_or_default())
 }
 
+/// The `SoapFault` fields that the formatters add, in order: `faultcode`,
+/// `faultactor` and `detail` when they are set; a `detail` that is an
+/// object or an array as JSON.
+pub fn soap_fault_fields(
+    formatter: &NormalizerFormatter,
+    e: &ThrowableObject,
+) -> Result<Vec<(&'static str, Value)>, Thrown> {
+    let mut fields = Vec::new();
+    for name in ["faultcode", "faultactor"] {
+        if let Some(value) = e.property(name.as_bytes()).filter(|value| !value.is_null()) {
+            fields.push((name, value));
+        }
+    }
+    match e.property(b"detail") {
+        Some(detail @ Value::String(_)) => fields.push(("detail", detail)),
+        Some(detail @ (Value::Object(_) | Value::Array(_))) => {
+            fields.push(("detail", formatter.to_json(&detail, true)?.into()));
+        }
+        _ => {}
+    }
+    Ok(fields)
+}
+
+/// `__PHP_Incomplete_Class`, the class of an object that `unserialize()`
+/// could not make.
+pub const INCOMPLETE_CLASS: &str = "__PHP_Incomplete_Class";
+
+/// The property of an incomplete object that holds its class name.
+pub const INCOMPLETE_CLASS_NAME: &str = "__PHP_Incomplete_Class_Name";
+
+/// `$data->__toString()` when `method_exists($data, '__toString')`, with
+/// what it throws; `None` for an object without the method.
+pub fn to_string(object: &dyn PhpObject) -> Option<Result<PhpString, Thrown>> {
+    if let Some(string) = object.to_php_string() {
+        return Some(Ok(string));
+    }
+    if !object
+        .methods()
+        .iter()
+        .any(|method| method.eq_ignore_ascii_case("__toString"))
+    {
+        return None;
+    }
+    object
+        .call_method("__toString", &[])
+        .map(|result| result.map(|value| value.to_php_string().unwrap_or_default()))
+}
+
 /// `NormalizerFormatter::normalizeException()`.
 pub fn normalize_exception(
     this: &impl Normalize,
@@ -326,6 +385,12 @@ pub fn normalize_exception(
     data.insert("message", Value::String(e.thrown().message.clone()));
     data.insert("code", e.code().into());
     data.insert("file", format!("{file}:{}", e.line()).into());
+
+    if e.instance_of("SoapFault") {
+        for (name, value) in soap_fault_fields(normalizer, e)? {
+            data.insert(name, value);
+        }
+    }
 
     let frames = e.trace();
     let length = match normalizer.max_trace_length {

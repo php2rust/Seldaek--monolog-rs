@@ -62,6 +62,7 @@ pub struct ThrowableObject {
     trace: Vec<Frame>,
     previous: Option<Box<Self>>,
     severity: Option<i64>,
+    properties: PhpArray,
 }
 
 impl ThrowableObject {
@@ -79,6 +80,7 @@ impl ThrowableObject {
             trace: Vec::new(),
             previous,
             severity: None,
+            properties: PhpArray::new(),
         }
     }
 
@@ -125,6 +127,14 @@ impl ThrowableObject {
     /// `ErrorException::getSeverity()`, for an `ErrorException`.
     pub const fn severity(&self) -> Option<i64> {
         self.severity
+    }
+
+    /// The same exception, with the public property `name` set to
+    /// `value`, as `SoapFault`'s `faultcode`, `faultactor` and `detail`.
+    #[must_use]
+    pub fn with_property(mut self, name: &str, value: Value) -> Self {
+        self.properties.insert(name, value);
+        self
     }
 
     /// The same exception, with `previous` as `getPrevious()`.
@@ -213,9 +223,10 @@ impl PhpObject for ThrowableObject {
         &self.thrown.class
     }
 
-    /// The public properties: exceptions have none.
+    /// The public properties: none, except the ones set with
+    /// [`ThrowableObject::with_property`].
     fn properties(&self) -> PhpArray {
-        PhpArray::new()
+        self.properties.clone()
     }
 
     fn instance_of(&self, class: &str) -> bool {
