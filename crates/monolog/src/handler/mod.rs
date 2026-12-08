@@ -15,6 +15,7 @@ mod browser_console_handler;
 mod buffer_handler;
 mod chrome_php_handler;
 mod couch_db_handler;
+mod cube_handler;
 pub mod curl;
 mod deduplication_handler;
 mod doctrine_couch_db_handler;
@@ -33,11 +34,15 @@ mod frankenphp_handler;
 mod gelf_handler;
 mod group_handler;
 mod handler_wrapper;
+mod ifttt_handler;
 mod insight_ops_handler;
 mod log_entries_handler;
 mod log_monster_handler;
+mod loggly_handler;
 mod logmatic_handler;
 pub mod mail_handler;
+mod mandrill_handler;
+pub mod missing_extension_exception;
 mod mongodb_handler;
 mod native_mailer_handler;
 mod nested;
@@ -55,11 +60,13 @@ mod rollbar_api_logger;
 mod rollbar_handler;
 mod rotating_file_handler;
 mod sampling_handler;
+mod send_grid_handler;
 pub mod slack;
 mod slack_handler;
 mod slack_webhook_handler;
 pub mod socket;
 pub(crate) mod socket_handler;
+mod sqs_handler;
 mod stream_handler;
 mod symfony_mailer_handler;
 pub mod syslog_handler;
@@ -81,6 +88,7 @@ pub use self::browser_console_handler::BrowserConsoleHandler;
 pub use self::buffer_handler::{BufferHandler, BufferHandlerOptions};
 pub use self::chrome_php_handler::ChromePHPHandler;
 pub use self::couch_db_handler::{CouchDBHandler, CouchDBOptions};
+pub use self::cube_handler::CubeHandler;
 pub use self::deduplication_handler::{DeduplicationHandler, DeduplicationOptions};
 pub use self::doctrine_couch_db_handler::{
     CouchDBClient, CouchDBHttpClient, DoctrineCouchDBHandler,
@@ -107,10 +115,13 @@ pub use self::frankenphp_handler::{
 pub use self::gelf_handler::GelfHandler;
 pub use self::group_handler::{FallbackGroupHandler, GroupHandler, WhatFailureGroupHandler};
 pub use self::handler_wrapper::HandlerWrapper;
+pub use self::ifttt_handler::IftttHandler;
 pub use self::insight_ops_handler::InsightOpsHandler;
 pub use self::log_entries_handler::LogEntriesHandler;
 pub use self::log_monster_handler::LogMonsterHandler;
+pub use self::loggly_handler::{LogglyHandler, LogglyTag};
 pub use self::logmatic_handler::LogmaticHandler;
+pub use self::mandrill_handler::{MandrillHandler, MandrillMessage};
 pub use self::mongodb_handler::{MongoDBClient, MongoDBCollection, MongoDBHandler};
 pub use self::native_mailer_handler::{MailFunction, NativeMailerHandler};
 pub use self::nested::{HandlerFactory, Nested};
@@ -130,9 +141,13 @@ pub use self::rollbar_api_logger::{
 pub use self::rollbar_handler::{RollbarHandler, RollbarLogger};
 pub use self::rotating_file_handler::{GlobPattern, RotatingFileHandler, RotatingFileOptions};
 pub use self::sampling_handler::SamplingHandler;
+pub use self::send_grid_handler::{SendGridHandler, SendGridOptions};
 pub use self::slack_handler::{SlackHandler, SlackOptions};
 pub use self::slack_webhook_handler::SlackWebhookHandler;
 pub use self::socket_handler::{SocketHandler, SocketHandlerOptions};
+#[cfg(feature = "sqs")]
+pub use self::sqs_handler::AwsSqsClient;
+pub use self::sqs_handler::{SqsClient, SqsHandler};
 pub use self::stream_handler::{Stream, StreamHandler, StreamHandlerOptions, StreamWrite};
 pub use self::symfony_mailer_handler::{
     Email, EmailBody, EmailCallback, EmailTemplate, LettreMailer, MailerInterface, SharedMailer,

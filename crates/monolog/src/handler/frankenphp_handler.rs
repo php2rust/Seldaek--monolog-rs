@@ -13,6 +13,7 @@ use php_value::{Key, PhpArray, Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
+use super::missing_extension_exception::missing_extension_exception;
 use crate::formatter::NormalizerFormatter;
 use crate::{Level, LevelSpec, LogRecord, SharedFormatter, shared};
 
@@ -54,10 +55,8 @@ impl FrankenPhpHandler {
         bubble: bool,
     ) -> Result<Self, Thrown> {
         let Some(frankenphp) = frankenphp else {
-            return Err(Thrown::new(
-                "Monolog\\Handler\\MissingExtensionException",
+            return Err(missing_extension_exception(
                 "You must run this handler under FrankenPHP, the frankenphp_log() function is not available",
-                0,
             ));
         };
         Ok(Self {

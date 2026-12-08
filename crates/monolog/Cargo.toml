@@ -14,6 +14,7 @@ path = "tests/main.rs"
 
 [dependencies]
 aws-sdk-dynamodb = { workspace = true, optional = true }
+aws-sdk-sqs = { workspace = true, optional = true }
 backtrace = { workspace = true }
 base64 = { workspace = true }
 bson = { workspace = true }
@@ -49,6 +50,7 @@ nix = { workspace = true }
 amqp = ["dep:futures-lite", "dep:lapin"]
 dynamodb = ["dep:aws-sdk-dynamodb", "dep:tokio"]
 mongodb = ["dep:mongodb"]
+sqs = ["dep:aws-sdk-sqs", "dep:tokio"]
 
 [dev-dependencies]
 redis-test = { workspace = true }

@@ -20,6 +20,7 @@
 #![forbid(unsafe_code)]
 
 pub mod attribute;
+mod date_time_immutable;
 pub mod error_handler;
 mod filter_url;
 pub mod formatter;
@@ -40,6 +41,8 @@ pub mod throwable;
 pub mod utils;
 mod wordwrap;
 
+#[expect(deprecated, reason = "the deprecated alias is kept for old callers")]
+pub use date_time_immutable::DateTimeImmutable;
 pub use json_serializable_date_time_immutable::JsonSerializableDateTimeImmutable;
 pub use level::{Level, LevelSpec};
 pub use log_record::LogRecord;

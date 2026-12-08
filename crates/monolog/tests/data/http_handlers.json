@@ -1,0 +1,113 @@
+{
+    "ifttt": [
+        {
+            "url": "https://maker.ifttt.com/trigger/event/with/key/secret",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json"
+            ],
+            "body": "{\"value1\":\"app\",\"value2\":\"ERROR\",\"value3\":\"Something \\\"bad\\\"\"}"
+        }
+    ],
+    "loggly_single": [
+        {
+            "url": "https://logs-01.loggly.com/inputs/token/",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json"
+            ],
+            "body": "{\"message\":\"one\",\"context\":{\"user\":\"x\"},\"level\":200,\"level_name\":\"INFO\",\"channel\":\"test\",\"extra\":{\"ip\":\"127.0.0.1\"},\"timestamp\":\"2022-02-22T00:00:00.123456+0000\"}"
+        }
+    ],
+    "loggly_tags": [
+        {
+            "url": "https://logs-01.loggly.com/inputs/token/",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json",
+                "X-LOGGLY-TAG: first,second,third"
+            ],
+            "body": "{\"message\":\"test\",\"context\":{},\"level\":300,\"level_name\":\"WARNING\",\"channel\":\"test\",\"extra\":{\"ip\":\"127.0.0.1\"},\"timestamp\":\"2022-02-22T00:00:00.123456+0000\"}"
+        },
+        {
+            "url": "https://logs-01.loggly.com/inputs/token/",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json"
+            ],
+            "body": "{\"message\":\"untagged\",\"context\":{},\"level\":400,\"level_name\":\"ERROR\",\"channel\":\"test\",\"extra\":{\"ip\":\"127.0.0.1\"},\"timestamp\":\"2022-02-22T00:00:00.123456+0000\"}"
+        }
+    ],
+    "loggly_batch": [
+        {
+            "url": "https://logs-01.loggly.com/bulk/token/",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json"
+            ],
+            "body": "{\"message\":\"one\",\"context\":{},\"level\":200,\"level_name\":\"INFO\",\"channel\":\"test\",\"extra\":{\"ip\":\"127.0.0.1\"},\"timestamp\":\"2022-02-22T00:00:00.123456+0000\"}\n{\"message\":\"two\",\"context\":{},\"level\":400,\"level_name\":\"ERROR\",\"channel\":\"test\",\"extra\":{\"ip\":\"127.0.0.1\"},\"timestamp\":\"2022-02-22T00:00:00.123456+0000\"}"
+        }
+    ],
+    "sendgrid_text": [
+        {
+            "url": "https://api.sendgrid.com/v3/mail/send",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json",
+                "Authorization: Bearer apikey"
+            ],
+            "body": "{\"personalizations\":[{\"to\":[{\"email\":\"to1@example.com\"}]},{\"to\":[{\"email\":\"to2@example.com\"}]}],\"from\":{\"email\":\"from@example.com\"},\"subject\":\"Subject\",\"content\":[{\"type\":\"text/plain\",\"value\":\"plain text\"}]}"
+        }
+    ],
+    "sendgrid_html": [
+        {
+            "url": "https://api.eu.sendgrid.com/v3/mail/send",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json",
+                "Authorization: Bearer apikey"
+            ],
+            "body": "{\"personalizations\":[{\"to\":[{\"email\":\"to@example.com\"}]}],\"from\":{\"email\":\"from@example.com\"},\"subject\":\"Subject\",\"content\":[{\"type\":\"text/html\",\"value\":\"<b>html</b>second\"}]}"
+        }
+    ],
+    "cube_http": [
+        {
+            "url": "http://localhost:1080/1.0/event/put",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json",
+                "Content-Length: 92"
+            ],
+            "body": "[{\"time\":\"2022-02-22T00:00:00.123456+0000\",\"type\":\"custom\",\"data\":{\"user\":\"x\",\"level\":300}}]"
+        },
+        {
+            "url": "http://localhost:1080/1.0/event/put",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json",
+                "Content-Length: 85"
+            ],
+            "body": "[{\"time\":\"2022-02-22T00:00:00.123456+0000\",\"type\":\"chan\",\"data\":{\"n\":1,\"level\":200}}]"
+        }
+    ],
+    "cube_udp": [
+        {
+            "udp": "{\"time\":\"2022-02-22T00:00:00.123456+0000\",\"type\":\"custom\",\"data\":{\"level\":400}}",
+            "length": 79
+        }
+    ],
+    "cube_errors": {
+        "udp://localhost": [
+            "UnexpectedValueException",
+            "URL \"udp://localhost\" is not valid"
+        ],
+        "ftp://localhost:21": [
+            "UnexpectedValueException",
+            "Invalid protocol (ftp). Valid options are http, udp"
+        ],
+        "not a url": [
+            "UnexpectedValueException",
+            "URL \"not a url\" is not valid"
+        ]
+    }
+}

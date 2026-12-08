@@ -1,7 +1,8 @@
 //! `Monolog\Test\MonologTestCase`: records for tests, and an identity
-//! formatter.
+//! formatter. Its deprecated alias `Monolog\Test\TestCase` is the same
+//! helpers.
 //!
-//! Upstream: monolog/monolog src/Monolog/Test/MonologTestCase.php
+//! Upstream: monolog/monolog src/Monolog/Test/MonologTestCase.php src/Monolog/Test/TestCase.php
 
 use std::sync::Arc;
 
