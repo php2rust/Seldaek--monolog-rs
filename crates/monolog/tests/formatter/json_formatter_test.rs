@@ -1,5 +1,4 @@
-//! JsonFormatterTest.php at monolog/monolog d7059e4c (the tests that
-//! need no `__PHP_Incomplete_Class` or directory resources). Names and
+//! JsonFormatterTest.php at monolog/monolog d7059e4c. Names and
 //! assertions are PHPUnit's; PHP's `json_encode($record->toArray(),
 //! JSON_FORCE_OBJECT)` is written out.
 //!
@@ -9,9 +8,9 @@ use monolog::formatter::{BatchMode, FormatterInterface, JsonFormatter, Normalize
 use monolog::throwable::ThrowableObject;
 use monolog::{Level, LogRecord};
 use php_value::object::{GenericObject, StringableObject};
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
+use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, stream};
 
-use crate::support::{Record, array, date};
+use crate::support::{FailingToString, Record, array, date, incomplete_object};
 
 fn expected(record: &LogRecord) -> String {
     format!(
@@ -374,5 +373,68 @@ fn testFormatObjects() {
     assert_eq!(
         "{\"message\":\"Testing\",\"context\":{\"public\":{\"foo\":\"fooValue\"},\"private\":{},\"withToStringAndJson\":[\"json serialized\"],\"withToString\":\"stringified\"},\"level\":100,\"level_name\":\"DEBUG\",\"channel\":\"test\",\"datetime\":\"2022-02-22T00:00:00+00:00\",\"extra\":{}}\n",
         record
+    );
+}
+
+#[test]
+fn testCanNormalizeIncompleteObject() {
+    let formatter = JsonFormatter::default();
+    let record = Record {
+        context: array([("object", incomplete_object())]),
+        datetime: Some(date("2022-02-22 00:00:00")),
+        ..Record::default()
+    }
+    .build();
+    let result = formatter.format(&record).unwrap();
+    assert_eq!(
+        Value::from(
+            "{\"message\":\"test\",\"context\":{\"object\":{\"__PHP_Incomplete_Class_Name\":\"Monolog\\\\TestClass\"}},\"level\":300,\"level_name\":\"WARNING\",\"channel\":\"test\",\"datetime\":\"2022-02-22T00:00:00+00:00\",\"extra\":{}}\n"
+        ),
+        result
+    );
+}
+
+#[test]
+fn testDefFormatWithResource() {
+    // PHP opens a directory with opendir(); its resource is a stream too.
+    let resource = stream::temp_stream(b"");
+    let formatter = JsonFormatter::new(BatchMode::Json, false);
+    let record = Record {
+        context: array([("field_resource", Value::Resource(resource))]),
+        ..Record::default()
+    }
+    .build();
+    assert_eq!(
+        Value::from(format!(
+            "{{\"message\":\"test\",\"context\":{{\"field_resource\":\"[resource(stream)]\"}},\"level\":300,\"level_name\":\"WARNING\",\"channel\":\"test\",\"datetime\":\"{}\",\"extra\":{{}}}}",
+            record.datetime.format("Y-m-d\\TH:i:s.uP")
+        )),
+        formatter.format(&record).unwrap()
+    );
+}
+
+#[test]
+fn testNormalizeHandleExceptionInToString() {
+    let formatter = JsonFormatter::default();
+    let record = Record {
+        level: Level::Critical,
+        message: "bar",
+        datetime: Some(date("2025-05-19 00:00:00")),
+        channel: "test",
+        context: array([(
+            "object",
+            Value::new_object(FailingToString {
+                class: "Monolog\\Formatter\\TestJsonNormWithFailingToString",
+                thrown: Thrown::new("Exception", "Whatever", 0),
+            }),
+        )]),
+        ..Record::default()
+    }
+    .build();
+    assert_eq!(
+        Value::from(
+            "{\"message\":\"bar\",\"context\":{\"object\":\"Monolog\\\\Formatter\\\\TestJsonNormWithFailingToString\"},\"level\":500,\"level_name\":\"CRITICAL\",\"channel\":\"test\",\"datetime\":\"2025-05-19T00:00:00+00:00\",\"extra\":{}}\n"
+        ),
+        formatter.format(&record).unwrap()
     );
 }
