@@ -7,13 +7,16 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, Weak};
 
-use monolog::handler::{HandlerInterface, ProcessableHandlerInterface, TestHandler};
-use monolog::processor::{self, ProcessorInterface};
+use monolog::handler::{
+    BufferHandler, FingersCrossedHandler, GroupHandler, HandlerInterface,
+    ProcessableHandlerInterface, TestHandler,
+};
+use monolog::processor::{self, ProcessorInterface, UidProcessor};
 use monolog::{
     ClockInterface, ClockNow, ExceptionHandler, JsonSerializableDateTimeImmutable, Level,
     LogRecord, Logger, SharedHandler, SharedProcessor,
 };
-use php_date::{DateTimeImmutable, DateTimeZone};
+use php_date::{DateTimeImmutable, DateTimeZone, date_default_timezone_set};
 use php_value::{PhpArray, Thrown};
 use psr_log::{Context, LoggerInterface};
 use rstest::rstest;
@@ -811,4 +814,136 @@ fn testLogCycleDetectionRecoversAfterAbortedCycle() {
     logger.info("first", Context::new());
     logger.info("second", Context::new());
     assert_eq!(6, test_handler.get_records().len());
+}
+
+#[rstest]
+#[case::with_microseconds(true)]
+#[case::without_microseconds(false)]
+fn testTimezoneIsRespectedInOtherTimezone(#[case] microseconds: bool) {
+    // The default timezone is per thread here, and each test has its own
+    // thread.
+    date_default_timezone_set("CET");
+    let logger = Logger::new("foo");
+    logger.use_microsecond_timestamps(microseconds);
+    let tz = DateTimeZone::new("America/New_York").unwrap();
+    logger.set_timezone(tz.clone());
+    let handler = test_handler();
+    logger.push_handler(handler.clone());
+    let dt = DateTimeImmutable::now().set_timezone(&tz);
+    logger.info("test", Context::new());
+    let record = &handler.get_records()[0];
+    assert_eq!(
+        (tz.get_name(), dt.format("Y/m/d H:i")),
+        (
+            record.datetime.get_timezone().get_name(),
+            record.datetime.format("Y/m/d H:i")
+        )
+    );
+}
+
+/// What `testReset` checks after each step: whether the buffers of the
+/// buffer and fingers crossed handlers are empty, what the test handler
+/// has, and whether the uids changed since the last step.
+#[derive(Debug, PartialEq, Eq)]
+struct ResetStep {
+    /// Whether the buffer and fingers crossed buffers are empty.
+    buffers_empty: (bool, bool),
+    has_records: Vec<bool>,
+    uids_changed: (bool, bool),
+}
+
+#[rstest]
+fn testReset() {
+    let logger = Logger::new("app");
+
+    let test_handler = test_handler();
+    test_handler.set_skip_reset(true);
+    let buffer_handler = Arc::new(BufferHandler::new(test_handler.clone()));
+    let group_handler = Arc::new(GroupHandler::new(vec![buffer_handler.clone()], true));
+    let fingers_crossed_handler = Arc::new(FingersCrossedHandler::new(
+        group_handler.clone() as SharedHandler
+    ));
+
+    logger.push_handler(fingers_crossed_handler.clone());
+
+    let processor_uid1 = Arc::new(UidProcessor::new(10).unwrap());
+    let mut uid1 = processor_uid1.get_uid();
+    group_handler.push_processor(processor_uid1.clone());
+
+    let processor_uid2 = Arc::new(UidProcessor::new(5).unwrap());
+    let mut uid2 = processor_uid2.get_uid();
+    logger.push_processor(processor_uid2.clone());
+
+    let mut step = |checks: &[(&str, Level)], infos: bool| {
+        let mut has_records: Vec<bool> = checks
+            .iter()
+            .map(|&(message, level)| test_handler.has_record_that_contains(message, level))
+            .collect();
+        has_records.push(test_handler.has_records(Level::Info).unwrap() == infos);
+        let uids_changed = (
+            processor_uid1.get_uid() != uid1,
+            processor_uid2.get_uid() != uid2,
+        );
+        uid1 = processor_uid1.get_uid();
+        uid2 = processor_uid2.get_uid();
+        ResetStep {
+            buffers_empty: (
+                buffer_handler.buffered_records().is_empty(),
+                fingers_crossed_handler.buffered_records().is_empty(),
+            ),
+            has_records,
+            uids_changed,
+        }
+    };
+    let mut steps = Vec::new();
+
+    logger.debug("debug1", Context::new());
+    logger.reset();
+    let no_debug = !test_handler.has_records(Level::Debug).unwrap();
+    let no_error = !test_handler.has_records(Level::Error).unwrap();
+    steps.push(step(&[], false));
+
+    logger.debug("debug2", Context::new());
+    logger.error("error2", Context::new());
+    logger.reset();
+    steps.push(step(
+        &[("debug2", Level::Debug), ("error2", Level::Error)],
+        false,
+    ));
+
+    logger.info("info3", Context::new());
+    let info_buffered = (
+        !fingers_crossed_handler.buffered_records().is_empty(),
+        buffer_handler.buffered_records().is_empty(),
+        !test_handler.has_records(Level::Info).unwrap(),
+    );
+    logger.reset();
+    steps.push(step(&[], false));
+
+    logger.notice("notice4", Context::new());
+    logger.emergency("emergency4", Context::new());
+    logger.reset();
+    steps.push(step(
+        &[("notice4", Level::Notice), ("emergency4", Level::Emergency)],
+        false,
+    ));
+
+    let reset = |has_records: Vec<bool>| ResetStep {
+        buffers_empty: (true, true),
+        has_records,
+        uids_changed: (true, true),
+    };
+    assert_eq!(
+        ((no_debug, no_error), info_buffered, steps),
+        (
+            (true, true),
+            (true, true, true),
+            vec![
+                reset(vec![true]),
+                reset(vec![true, true, true]),
+                reset(vec![true]),
+                reset(vec![true, true, true]),
+            ]
+        )
+    );
 }

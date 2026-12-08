@@ -15,10 +15,10 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/StreamHandler.php
 
-use std::fs;
 use std::io::{self, Write};
 use std::path::{MAIN_SEPARATOR, Path};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
+use std::{fmt, fs};
 
 use php_value::stream::{self, Resource};
 use php_value::{Thrown, Value};
@@ -96,6 +96,15 @@ impl Default for StreamHandlerOptions {
     }
 }
 
+/// `streamWrite($stream, $record)`, which a PHP subclass can override:
+/// writes the formatted record to the stream, and gives the warning
+/// message of a failed write (as `fwrite()` would raise it).
+#[expect(
+    clippy::disallowed_types,
+    reason = "the handler keeps an overridden method that callers share"
+)]
+pub type StreamWrite = Arc<dyn Fn(&Resource, &LogRecord) -> Option<String> + Send + Sync>;
+
 /// Where the handler writes.
 #[derive(Debug, Clone)]
 enum Sink {
@@ -118,7 +127,6 @@ struct State {
 }
 
 /// Writes formatted records to a stream.
-#[derive(Debug)]
 pub struct StreamHandler {
     base: AbstractHandler,
     /// `$url`; a subclass (`RotatingFileHandler`) changes it.
@@ -128,6 +136,22 @@ pub struct StreamHandler {
     use_locking: bool,
     file_open_mode: String,
     state: Mutex<State>,
+    /// An overridden `streamWrite()`.
+    stream_write: Mutex<Option<StreamWrite>>,
+}
+
+impl fmt::Debug for StreamHandler {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("StreamHandler")
+            .field("base", &self.base)
+            .field("url", &self.url)
+            .field("stream_chunk_size", &self.stream_chunk_size)
+            .field("file_permission", &self.file_permission)
+            .field("use_locking", &self.use_locking)
+            .field("file_open_mode", &self.file_open_mode)
+            .field("state", &self.state)
+            .finish_non_exhaustive()
+    }
 }
 
 impl StreamHandler {
@@ -165,6 +189,7 @@ impl StreamHandler {
                 stream: sink,
                 ..State::default()
             }),
+            stream_write: Mutex::new(None),
         })
     }
 
@@ -200,6 +225,12 @@ impl StreamHandler {
     /// Whether `useLocking` was asked for.
     pub const fn uses_locking(&self) -> bool {
         self.use_locking
+    }
+
+    /// Overrides `streamWrite()` for writes to a stream resource, as a PHP
+    /// subclass does; `None` restores the default.
+    pub fn set_stream_write(&self, stream_write: Option<StreamWrite>) {
+        *lock(&self.stream_write) = stream_write;
     }
 
     /// `close()`: closes a stream the handler opened from its URL; a
@@ -238,7 +269,13 @@ impl StreamHandler {
         }
         let sink = self.open(record)?;
         lock(&self.state).error_message = None;
-        let error = stream_write(&sink, &bytes_of(&record.formatted));
+        let custom = lock(&self.stream_write).clone();
+        let error = match (custom, &sink) {
+            (Some(write), Sink::Resource(resource)) => {
+                write(resource, record).map(|warning| strip_function(&warning))
+            }
+            _ => stream_write(&sink, &bytes_of(&record.formatted)),
+        };
         if let Some(error) = error {
             let retry = {
                 let mut state = lock(&self.state);

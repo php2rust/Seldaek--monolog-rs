@@ -163,6 +163,12 @@ impl BufferHandler {
         lock(&self.buffer).clear();
     }
 
+    /// The protected `$buffer`, which PHP's tests read through
+    /// reflection: the records not flushed yet.
+    pub fn buffered_records(&self) -> Vec<LogRecord> {
+        lock(&self.buffer).iter().cloned().collect()
+    }
+
     /// `setHandler($handler)`.
     pub fn set_handler(&self, handler: SharedHandler) {
         *lock(&self.handler) = handler;

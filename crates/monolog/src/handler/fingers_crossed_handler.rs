@@ -184,6 +184,12 @@ impl FingersCrossedHandler {
         self.get_handler(records.last())?.handle_batch(records)
     }
 
+    /// The protected `$buffer`, which PHP's tests read through
+    /// reflection: the records kept until activation.
+    pub fn buffered_records(&self) -> Vec<LogRecord> {
+        lock(&self.state).buffer.iter().cloned().collect()
+    }
+
     /// `clear()`: the buffer is dropped, then the handler is reset.
     pub fn clear(&self) -> Result<(), Thrown> {
         lock(&self.state).buffer.clear();
