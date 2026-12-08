@@ -29,6 +29,7 @@ mod group_handler_test;
 mod handler_wrapper_test;
 mod insight_ops_handler_test;
 mod log_entries_handler_test;
+mod log_monster_handler_test;
 mod logmatic_handler_test;
 mod mail_handler_test;
 mod mongodb_handler_test;

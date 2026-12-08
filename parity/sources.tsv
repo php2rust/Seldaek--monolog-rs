@@ -91,6 +91,7 @@ crates/monolog/src/handler/group_handler.rs	monolog/monolog	src/Monolog/Handler/
 crates/monolog/src/handler/handler_wrapper.rs	monolog/monolog	src/Monolog/Handler/HandlerWrapper.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/insight_ops_handler.rs	monolog/monolog	src/Monolog/Handler/InsightOpsHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/log_entries_handler.rs	monolog/monolog	src/Monolog/Handler/LogEntriesHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/handler/log_monster_handler.rs	monolog/monolog	src/Monolog/Handler/LogMonsterHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/logmatic_handler.rs	monolog/monolog	src/Monolog/Handler/LogmaticHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/mail_handler.rs	monolog/monolog	src/Monolog/Handler/MailHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/handler/mod.rs	monolog/monolog	src/Monolog/Handler/HandlerInterface.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -194,6 +195,7 @@ crates/monolog/tests/handler/group_handler_test.rs	monolog/monolog	tests/Monolog
 crates/monolog/tests/handler/handler_wrapper_test.rs	monolog/monolog	tests/Monolog/Handler/HandlerWrapperTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/insight_ops_handler_test.rs	monolog/monolog	tests/Monolog/Handler/InsightOpsHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/log_entries_handler_test.rs	monolog/monolog	tests/Monolog/Handler/LogEntriesHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/handler/log_monster_handler_test.rs	monolog/monolog	tests/Monolog/Handler/LogMonsterHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/logmatic_handler_test.rs	monolog/monolog	tests/Monolog/Handler/LogmaticHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/mail_handler_test.rs	monolog/monolog	tests/Monolog/Handler/MailHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/handler/mongodb_handler_test.rs	monolog/monolog	tests/Monolog/Handler/MongoDBHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15

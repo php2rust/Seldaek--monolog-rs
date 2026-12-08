@@ -60,7 +60,7 @@ src/Monolog/Handler/HandlerWrapper.php	HandlerWrapper	65	ported	crates/monolog/s
 src/Monolog/Handler/IFTTTHandler.php	IFTTTHandler	37	pending	
 src/Monolog/Handler/InsightOpsHandler.php	InsightOpsHandler	42	ported	crates/monolog/src/handler/insight_ops_handler.rs
 src/Monolog/Handler/LogEntriesHandler.php	LogEntriesHandler	40	ported	crates/monolog/src/handler/log_entries_handler.rs
-src/Monolog/Handler/LogMonsterHandler.php	LogMonsterHandler	97	pending	
+src/Monolog/Handler/LogMonsterHandler.php	LogMonsterHandler	97	ported	crates/monolog/src/handler/log_monster_handler.rs
 src/Monolog/Handler/LogglyHandler.php	LogglyHandler	86	pending	
 src/Monolog/Handler/LogmaticHandler.php	LogmaticHandler	59	ported	crates/monolog/src/handler/logmatic_handler.rs
 src/Monolog/Handler/MailHandler.php	MailHandler	45	ported	crates/monolog/src/handler/mail_handler.rs
