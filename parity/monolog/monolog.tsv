@@ -580,7 +580,7 @@ tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	MemoryPeakUsageProcesso
 tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php	MemoryPeakUsageProcessorTest::testProcessorWithoutFormatting	ported	crates/monolog/tests/processor/memory_peak_usage_processor_test.rs::testProcessorWithoutFormatting
 tests/Monolog/Processor/MemoryUsageProcessorTest.php	MemoryUsageProcessorTest::testProcessor	ported	crates/monolog/tests/processor/memory_usage_processor_test.rs::testProcessor
 tests/Monolog/Processor/MemoryUsageProcessorTest.php	MemoryUsageProcessorTest::testProcessorWithoutFormatting	ported	crates/monolog/tests/processor/memory_usage_processor_test.rs::testProcessorWithoutFormatting
-tests/Monolog/Processor/MercurialProcessorTest.php	MercurialProcessorTest::testProcessor	pending	
+tests/Monolog/Processor/MercurialProcessorTest.php	MercurialProcessorTest::testProcessor	ported	crates/monolog/tests/processor/mercurial_processor_test.rs::testProcessor
 tests/Monolog/Processor/ProcessIdProcessorTest.php	ProcessIdProcessorTest::testProcessor	ported	crates/monolog/tests/processor/process_id_processor_test.rs::testProcessor
 tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testCustomDateFormat	ported	crates/monolog/tests/processor/psr_log_message_processor_test.rs::testCustomDateFormat
 tests/Monolog/Processor/PsrLogMessageProcessorTest.php	PsrLogMessageProcessorTest::testReplacement	ported	crates/monolog/tests/processor/psr_log_message_processor_test.rs::testReplacement
