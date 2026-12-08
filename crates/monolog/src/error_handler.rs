@@ -91,7 +91,7 @@ impl From<SharedLogger> for ErrorLogger {
 }
 
 impl ErrorLogger {
-    fn log(&self, level: LogLevel, message: &str, context: Vec<(String, ContextValue)>) {
+    pub(crate) fn log(&self, level: LogLevel, message: &str, context: Vec<(String, ContextValue)>) {
         match self {
             Self::Monolog(logger) => logger.log(level, message, context),
             Self::Psr(logger) => logger.log(level, message, context),

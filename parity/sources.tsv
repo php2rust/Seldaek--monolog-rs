@@ -145,6 +145,7 @@ crates/monolog/src/processor/uid_processor.rs	monolog/monolog	src/Monolog/Proces
 crates/monolog/src/processor/web_processor.rs	monolog/monolog	src/Monolog/Processor/WebProcessor.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/registry.rs	monolog/monolog	src/Monolog/Registry.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/resettable_interface.rs	monolog/monolog	src/Monolog/ResettableInterface.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/src/signal_handler.rs	monolog/monolog	src/Monolog/SignalHandler.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/src/utils.rs	monolog/monolog	src/Monolog/Utils.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/attribute/as_monolog_processor_test.rs	monolog/monolog	tests/Monolog/Attribute/AsMonologProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/attribute/with_monolog_channel_test.rs	monolog/monolog	tests/Monolog/Attribute/WithMonologChannelTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
@@ -237,6 +238,7 @@ crates/monolog/tests/processor/uid_processor_test.rs	monolog/monolog	tests/Monol
 crates/monolog/tests/processor/web_processor_test.rs	monolog/monolog	tests/Monolog/Processor/WebProcessorTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/psr_log_compat_test.rs	monolog/monolog	tests/Monolog/PsrLogCompatTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/registry_test.rs	monolog/monolog	tests/Monolog/RegistryTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
+crates/monolog/tests/signal_handler_test.rs	monolog/monolog	tests/Monolog/SignalHandlerTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/support.rs	monolog/monolog	src/Monolog/Test/MonologTestCase.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/monolog/tests/utils_test.rs	monolog/monolog	tests/Monolog/UtilsTest.php	d7059e4c691d05ea1222b5124bed0f961be46e15
 crates/php-console/src/auth.rs	php-console/php-console	src/PhpConsole/Auth.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff

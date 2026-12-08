@@ -38,6 +38,12 @@ tokio = { workspace = true, optional = true }
 ureq = { workspace = true }
 webpki-roots = { workspace = true }
 
+[target.'cfg(unix)'.dependencies]
+signal-hook = { workspace = true }
+
+[target.'cfg(unix)'.dev-dependencies]
+nix = { workspace = true }
+
 [features]
 # Adapters from the handlers' client traits to real clients.
 amqp = ["dep:futures-lite", "dep:lapin"]
