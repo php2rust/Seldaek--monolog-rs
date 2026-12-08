@@ -7,6 +7,10 @@
 use std::sync::Mutex;
 
 use monolog::handler::curl::{CurlClient, CurlError, CurlRequest};
+use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
+use php_value::{PhpArray, Value, json};
+
+use crate::support::{Record, array};
 
 /// Records requests; answers `response`.
 #[derive(Debug)]
@@ -32,4 +36,73 @@ impl CurlClient for RecordingClient {
         self.requests.lock().unwrap().push(request.clone());
         self.response.clone()
     }
+}
+
+/// A record as `oracle/recorders/http_handlers.php` makes it: dated
+/// 2022-02-22 00:00:00.123456 UTC, with `ip` in `extra`.
+pub fn recorded_record(
+    level: Level,
+    message: &'static str,
+    context: PhpArray,
+    channel: &'static str,
+) -> LogRecord {
+    let zone = php_date::DateTimeZone::utc();
+    let datetime = JsonSerializableDateTimeImmutable::from_date(
+        true,
+        php_date::DateTimeImmutable::new("2022-02-22 00:00:00.123456", Some(&zone)).unwrap(),
+    );
+    Record {
+        level,
+        message,
+        context,
+        channel,
+        datetime: Some(datetime),
+        extra: array([("ip", "127.0.0.1".into())]),
+    }
+    .build()
+}
+
+/// The recorded case `name` of `tests/data/http_handlers.json`.
+pub fn recorded(name: &str) -> Value {
+    let data =
+        json::decode_assoc(include_bytes!("../data/http_handlers.json"), 512, false).unwrap();
+    data.as_array()
+        .and_then(|cases| cases.get(&name.into()))
+        .cloned()
+        .unwrap()
+}
+
+/// The curl requests PHP made in the recorded case `name`.
+pub fn recorded_requests(name: &str) -> Vec<CurlRequest> {
+    let text = |request: &PhpArray, key: &str| {
+        request
+            .get(&key.into())
+            .and_then(Value::to_php_string)
+            .map_or_default(|text| text.as_bytes().to_vec())
+    };
+    recorded(name)
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|(_, request)| request.as_array())
+        .map(|request| CurlRequest {
+            url: String::from_utf8(text(request, "url")).unwrap(),
+            headers: request
+                .get(&"headers".into())
+                .and_then(Value::as_array)
+                .map_or_else(Vec::new, |headers| {
+                    headers
+                        .iter()
+                        .filter_map(|(_, header)| header.to_php_string())
+                        .map(|header| header.to_string_lossy().into_owned())
+                        .collect()
+                }),
+            post_fields: text(request, "body"),
+        })
+        .collect()
+}
+
+/// The requests `client` made.
+pub fn requests(client: &RecordingClient) -> Vec<CurlRequest> {
+    client.requests.lock().unwrap().clone()
 }
