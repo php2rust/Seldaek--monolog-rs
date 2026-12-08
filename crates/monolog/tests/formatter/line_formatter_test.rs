@@ -1,8 +1,9 @@
 //! LineFormatterTest.php at monolog/monolog d7059e4c. Names and
 //! assertions are PHPUnit's. Exceptions are php-value `Thrown`s placed
 //! at this file and line ([`ThrowableObject::at`]). Tests on PHP's own
-//! stack traces (`TestSuite.php` frames) use a trace set here. The
-//! `SoapFault` test is not ported (no soap extension).
+//! stack traces (`TestSuite.php` frames) use a trace set here. A
+//! `SoapFault` is an exception with `faultcode`, `faultactor` and `detail`
+//! properties.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/LineFormatterTest.php
 
@@ -15,7 +16,7 @@ use php_value::object::{GenericObject, StringableObject};
 use php_value::{PhpArray, Thrown, Value, stream};
 use rstest::rstest;
 
-use crate::support::{Record, array, today};
+use crate::support::{Record, array, soap_detail_object, soap_fault, today};
 
 fn format(formatter: &LineFormatter, record: &LogRecord) -> String {
     formatter.format_line(record).unwrap()
@@ -499,4 +500,41 @@ fn format_through_the_interface_is_a_string() {
         .format(&Record::default().build())
         .unwrap();
     assert!(matches!(formatted, Value::String(_)));
+}
+
+/// The line for a `SoapFault` thrown at `line` with `detail`.
+fn soap_fault_line(detail: Value, line: u32) -> String {
+    format(
+        &date_formatter(),
+        &Record {
+            level: Level::Critical,
+            message: "foobar",
+            channel: "core",
+            context: array([("exception", soap_fault(file!(), line, detail).object())]),
+            ..Record::default()
+        }
+        .build(),
+    )
+}
+
+#[test]
+fn testDefFormatWithSoapFaultException() {
+    let line = line!();
+    let first = soap_fault_line("world".into(), line);
+    let second = soap_fault_line(soap_detail_object(), line);
+    assert_eq!(
+        (first, second),
+        (
+            format!(
+                "[{}] core.CRITICAL: foobar {{\"exception\":\"[object] (SoapFault(code: 0 faultcode: foo faultactor: hello detail: world): bar at {}:{line})\"}} []\n",
+                today(),
+                file!()
+            ),
+            format!(
+                "[{}] core.CRITICAL: foobar {{\"exception\":\"[object] (SoapFault(code: 0 faultcode: foo faultactor: hello detail: {{\\\"bar\\\":{{\\\"biz\\\":\\\"baz\\\"}},\\\"foo\\\":\\\"world\\\"}}): bar at {}:{line})\"}} []\n",
+                today(),
+                file!()
+            ),
+        )
+    );
 }

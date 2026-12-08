@@ -142,8 +142,19 @@ impl Normalize for JsonFormatter {
                 if object.json_serialize().is_some() {
                     return Ok(data.clone());
                 }
-                if let Some(string) = object.to_php_string() {
-                    return Ok(Value::String(string));
+                if let Some(string) = normalizer_formatter::to_string(object.as_ref()) {
+                    return Ok(string.map_or_else(|_| Value::from(object.class()), Value::String));
+                }
+                if object.class() == normalizer_formatter::INCOMPLETE_CLASS {
+                    // `new \ArrayObject($data)`: json_encode() writes its
+                    // public properties.
+                    let properties = object
+                        .properties()
+                        .iter()
+                        .filter(|(key, _)| !key.bytes().starts_with(b"\0"))
+                        .map(|(key, value)| (key.clone(), value.clone()))
+                        .collect();
+                    return Ok(StdClass::object(properties));
                 }
                 Ok(data.clone())
             }

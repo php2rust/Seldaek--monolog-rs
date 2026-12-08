@@ -1,16 +1,18 @@
-//! NormalizerFormatterTest.php at monolog/monolog d7059e4c (the tests
-//! that do not need PHP's own traces, `SoapFault`, references or
-//! `__PHP_Incomplete_Class`). Names and assertions are PHPUnit's.
+//! NormalizerFormatterTest.php at monolog/monolog d7059e4c (all but the
+//! tests of PHP references). Names and assertions are PHPUnit's; the tests
+//! that need PHP's own traces check recorded traces.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/NormalizerFormatterTest.php
 
 use monolog::formatter::{FormatterInterface, NormalizerFormatter};
 use monolog::throwable::{Frame, ThrowableObject};
 use monolog::{Level, LogRecord};
-use php_value::object::{GenericObject, StringableObject};
+use php_value::object::{GenericObject, StdClass, StringableObject};
 use php_value::{PhpArray, Thrown, Value, stream};
 
-use crate::support::{Record, array, date, today};
+use crate::support::{
+    FailingToString, Record, array, date, incomplete_object, soap_detail_object, soap_fault, today,
+};
 
 fn record_with_exception(formatter: &NormalizerFormatter, e: ThrowableObject) -> PhpArray {
     let record: LogRecord = Record {
@@ -441,4 +443,270 @@ fn testMaxTraceLengthZeroDoesNotIncludeTrace() {
 fn testMaxTraceLengthNullAllowsUnlimited() {
     let formatter = NormalizerFormatter::default();
     assert_eq!(10, trace_length(&formatter, 10));
+}
+
+/// `$formatter->format($record)['context'][$key]` for a record with
+/// `$value` in its context under `$key`.
+fn formatted_context(formatter: &NormalizerFormatter, key: &str, value: Value) -> Value {
+    let record = Record {
+        context: array([(key, value)]),
+        ..Record::default()
+    }
+    .build();
+    let Value::Array(formatted) = formatter.format(&record).unwrap() else {
+        panic!("not an array");
+    };
+    formatted
+        .get(&"context".into())
+        .and_then(Value::as_array)
+        .and_then(|context| context.get(&key.into()))
+        .cloned()
+        .unwrap_or_default()
+}
+
+#[test]
+fn testCanNormalizeIncompleteObject() {
+    let formatter = NormalizerFormatter::default();
+    assert_eq!(
+        formatted_context(&formatter, "object", incomplete_object()),
+        Value::Array(array([(
+            "__PHP_Incomplete_Class",
+            "Monolog\\TestClass".into()
+        )]))
+    );
+}
+
+#[test]
+fn testConvertsInvalidEncodingAsLatin9() {
+    let formatter = NormalizerFormatter::default();
+    let res = formatter
+        .to_json(
+            &Value::Array(array([(
+                "message",
+                Value::string(&b"\xA4\xA6\xA8\xB4\xB8\xBC\xBD\xBE"[..]),
+            )])),
+            false,
+        )
+        .unwrap();
+    assert_eq!(
+        "{\"message\":\"\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}\"}",
+        res
+    );
+}
+
+#[test]
+fn testIgnoresInvalidEncoding() {
+    let formatter = NormalizerFormatter::default();
+    // send an invalid unicode sequence as a object that can't be cleaned
+    let record = StdClass::object(array([("message", Value::string(&b"\xB1\x31"[..]))]));
+    assert_eq!(
+        "{\"message\":\"\u{fffd}1\"}",
+        formatter.to_json(&record, false).unwrap()
+    );
+}
+
+#[test]
+fn testToJsonIgnoresInvalidTypes() {
+    // set up the invalid data
+    let resource = stream::fopen(file!().as_bytes(), b"r")
+        .ok()
+        .flatten()
+        .unwrap_or_else(|| stream::temp_stream(b""));
+    let formatter = NormalizerFormatter::default();
+    let res = formatter
+        .to_json(
+            &Value::Array(PhpArray::list([Value::Resource(resource)])),
+            true,
+        )
+        .unwrap();
+    assert_eq!("[null]", res);
+}
+
+#[test]
+fn testFormatToStringExceptionHandle() {
+    let formatter = NormalizerFormatter::new(Some("Y-m-d"));
+    let object = Value::new_object(FailingToString {
+        class: "Monolog\\Formatter\\TestToStringError",
+        thrown: Thrown::new("RuntimeException", "Could not convert to string", 0),
+    });
+    assert_eq!(
+        formatted_context(&formatter, "myObject", object),
+        Value::Array(array([(
+            "Monolog\\Formatter\\TestToStringError",
+            Value::Array(PhpArray::new())
+        )]))
+    );
+}
+
+/// `normalizeValue(['exception' => $e])['exception']` without the trace.
+fn normalized_soap_fault(e: ThrowableObject) -> Value {
+    let formatter = NormalizerFormatter::new(Some("Y-m-d"));
+    let formatted = formatter
+        .normalize_value(&Value::Array(array([("exception", e.object())])))
+        .unwrap();
+    let mut exception = formatted
+        .as_array()
+        .and_then(|formatted| formatted.get(&"exception".into()))
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    exception.remove(&"trace".into());
+    Value::Array(exception)
+}
+
+/// The normalized `SoapFault` thrown at `line` with `detail`.
+fn expected_soap_fault(line: u32, detail: &str) -> Value {
+    Value::Array(array([
+        ("class", "SoapFault".into()),
+        ("message", "bar".into()),
+        ("code", 0.into()),
+        ("file", format!("{}:{line}", file!()).into()),
+        ("faultcode", "foo".into()),
+        ("faultactor", "hello".into()),
+        ("detail", detail.into()),
+    ]))
+}
+
+#[test]
+fn testFormatSoapFaultException() {
+    let line = line!();
+    let first = normalized_soap_fault(soap_fault(file!(), line, "world".into()));
+    let second = normalized_soap_fault(soap_fault(file!(), line, soap_detail_object()));
+    assert_eq!(
+        (first, second),
+        (
+            expected_soap_fault(line, "world"),
+            expected_soap_fault(line, "{\"bar\":{\"biz\":\"baz\"},\"foo\":\"world\"}")
+        )
+    );
+}
+
+/// The tests that need PHP's own traces: the exceptions are rebuilt from
+/// the traces PHP 8.4.27 gave them (`oracle/recorders/normalizer_traces.php`,
+/// in `tests/data/normalizer_traces.json`), and the formatter must
+/// normalize them as monolog/monolog 3.12.1 did. The paths are the
+/// recorder's Linux paths, so these run on Unix only.
+#[cfg(unix)]
+mod recorded_traces {
+    use monolog::formatter::NormalizerFormatter;
+    use monolog::throwable::{Frame, ThrowableObject};
+    use php_value::{PhpArray, Thrown, Value, json};
+    use rstest::rstest;
+
+    use crate::support::array;
+
+    /// The recorded case `name`.
+    fn case(name: &str) -> PhpArray {
+        let data = json::decode_assoc(include_bytes!("../data/normalizer_traces.json"), 512, false)
+            .unwrap();
+        data.as_array()
+            .and_then(|cases| cases.get(&name.into()))
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap()
+    }
+
+    /// A string field, if set.
+    fn text(data: &PhpArray, key: &str) -> Option<String> {
+        data.get(&key.into())
+            .and_then(Value::to_php_string)
+            .map(|text| text.to_string_lossy().into_owned())
+    }
+
+    /// An integer field, if set.
+    fn int(data: &PhpArray, key: &str) -> Option<i64> {
+        match data.get(&key.into()) {
+            Some(Value::Int(value)) => Some(*value),
+            _ => None,
+        }
+    }
+
+    /// The recorded exception, with its trace and previous exceptions.
+    fn exception(data: &PhpArray) -> ThrowableObject {
+        let trace = data
+            .get(&"trace".into())
+            .and_then(Value::as_array)
+            .map_or_else(Vec::new, |frames| {
+                frames
+                    .iter()
+                    .filter_map(|(_, frame)| frame.as_array())
+                    .map(|frame| Frame {
+                        file: text(frame, "file"),
+                        line: int(frame, "line"),
+                        function: text(frame, "function").unwrap_or_default(),
+                        class: text(frame, "class"),
+                        call_type: text(frame, "type"),
+                    })
+                    .collect()
+            });
+        let thrown = Thrown::new(
+            text(data, "class").unwrap_or_default(),
+            text(data, "message").unwrap_or_default(),
+            int(data, "code").unwrap_or_default(),
+        );
+        let e = ThrowableObject::new(thrown)
+            .at(
+                text(data, "file").unwrap_or_default(),
+                int(data, "line").unwrap_or_default(),
+            )
+            .with_trace(trace);
+        match data.get(&"previous".into()).and_then(Value::as_array) {
+            Some(previous) => e.with_previous(exception(previous)),
+            None => e,
+        }
+    }
+
+    #[rstest]
+    #[case::testExceptionTraceDoesNotLeakCallUserFuncArgs(
+        "testExceptionTraceDoesNotLeakCallUserFuncArgs"
+    )]
+    #[case::testExceptionTraceIsNotEmptiedByFramesWithoutFileAndLine(
+        "testExceptionTraceIsNotEmptiedByFramesWithoutFileAndLine"
+    )]
+    #[case::testExceptionTraceOnlyStripsTheBasePathOnceFromFramesWithoutFileAndLine(
+        "testExceptionTraceOnlyStripsTheBasePathOnceFromFramesWithoutFileAndLine"
+    )]
+    #[case::testExceptionTraceReportsAClosureCalledByAnInternalFunctionWithItsClass(
+        "testExceptionTraceReportsAClosureCalledByAnInternalFunctionWithItsClass"
+    )]
+    #[case::testExceptionTraceReportsFramesWithoutFileAndLine(
+        "testExceptionTraceReportsFramesWithoutFileAndLine"
+    )]
+    #[case::testExceptionTraceReportsFramesWithoutFileAndLineOrClass(
+        "testExceptionTraceReportsFramesWithoutFileAndLineOrClass"
+    )]
+    #[case::testExceptionTraceStripsTheAnonymousClassDeclarationSite(
+        "testExceptionTraceStripsTheAnonymousClassDeclarationSite"
+    )]
+    #[case::testExceptionTraceStripsTheAnonymousClassDeclarationSiteFromClosureNames(
+        "testExceptionTraceStripsTheAnonymousClassDeclarationSiteFromClosureNames"
+    )]
+    #[case::testExceptionTraceStripsTheBasePathFromFramesWithoutFileAndLine(
+        "testExceptionTraceStripsTheBasePathFromFramesWithoutFileAndLine"
+    )]
+    #[case::testExceptionTraceWithArgs("testExceptionTraceWithArgs")]
+    #[case::testMaxTraceLengthWithBasePath("testMaxTraceLengthWithBasePath")]
+    #[case::testMaxTraceLengthWithPreviousException("testMaxTraceLengthWithPreviousException")]
+    fn recorded_trace(#[case] name: &str) {
+        let data = case(name);
+        let mut formatter = NormalizerFormatter::default();
+        if let Some(base_path) = text(&data, "base_path") {
+            formatter.set_base_path(&base_path);
+        }
+        formatter.set_max_trace_length(int(&data, "max_trace_length"));
+        let e = exception(
+            data.get(&"exception".into())
+                .and_then(Value::as_array)
+                .unwrap(),
+        );
+        let formatted = formatter
+            .normalize_value(&Value::Array(array([("exception", e.object())])))
+            .unwrap();
+        assert_eq!(
+            formatted
+                .as_array()
+                .and_then(|formatted| formatted.get(&"exception".into())),
+            data.get(&"formatted".into())
+        );
+    }
 }

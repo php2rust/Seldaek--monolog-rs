@@ -7,10 +7,14 @@ use std::sync::Arc;
 
 use monolog::formatter::FormatterInterface;
 use monolog::handler::TestHandler;
+use monolog::throwable::ThrowableObject;
 use monolog::{
     JsonSerializableDateTimeImmutable, Level, LogRecord, SharedProcessor, processor, shared,
 };
-use php_value::{PhpArray, Thrown, Value, json};
+use php_value::constants::Registry;
+use php_value::object::StdClass;
+use php_value::serialize::{Classes, unserialize};
+use php_value::{PhpArray, PhpObject, Thrown, Value, json};
 
 /// `getRecord()`'s arguments, with its defaults.
 pub struct Record {
@@ -168,4 +172,62 @@ pub fn get(array: &PhpArray, key: &str) -> Value {
 /// `new \DateTimeImmutable("@0")`, as a record date.
 pub fn epoch() -> JsonSerializableDateTimeImmutable {
     date("@0")
+}
+
+/// A class whose `__toString()` throws, as `TestToStringError` and
+/// `TestJsonNormWithFailingToString` in the formatter tests.
+#[derive(Debug)]
+pub struct FailingToString {
+    /// The class name.
+    pub class: &'static str,
+    /// The exception `__toString()` throws.
+    pub thrown: Thrown,
+}
+
+impl PhpObject for FailingToString {
+    fn class(&self) -> &str {
+        self.class
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn methods(&self) -> Vec<String> {
+        vec!["__toString".to_owned()]
+    }
+
+    fn call_method(&self, name: &str, _arguments: &[Value]) -> Option<Result<Value, Thrown>> {
+        name.eq_ignore_ascii_case("__toString")
+            .then(|| Err(self.thrown.clone()))
+    }
+}
+
+/// `unserialize()` of a `Monolog\TestClass` object, a class that does
+/// not exist: an incomplete object.
+pub fn incomplete_object() -> Value {
+    unserialize(
+        b"O:17:\"Monolog\\TestClass\":1:{s:23:\"\x00Monolog\\TestClass\x00name\";s:4:\"test\";}",
+        &Classes::new(),
+        &Registry::default(),
+    )
+    .unwrap()
+}
+
+/// `new \SoapFault('foo', 'bar', 'hello', $detail)`, thrown at
+/// `file`:`line`.
+pub fn soap_fault(file: &str, line: u32, detail: Value) -> ThrowableObject {
+    ThrowableObject::new(Thrown::new("SoapFault", "bar", 0))
+        .at(file, i64::from(line))
+        .with_property("faultcode", "foo".into())
+        .with_property("faultactor", "hello".into())
+        .with_property("detail", detail)
+}
+
+/// `(object) ['bar' => (object) ['biz' => 'baz'], 'foo' => 'world']`.
+pub fn soap_detail_object() -> Value {
+    StdClass::object(array([
+        ("bar", StdClass::object(array([("biz", "baz".into())]))),
+        ("foo", "world".into()),
+    ]))
 }

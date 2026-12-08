@@ -1,0 +1,550 @@
+{
+    "testExceptionTraceDoesNotLeakCallUserFuncArgs": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 51,
+            "trace": [
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 58,
+                    "function": "throwHelper",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 144,
+                    "function": "callUserFunc",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:51",
+            "trace": [
+                "/r/normalizer_traces.php:58",
+                "/r/normalizer_traces.php:144"
+            ]
+        }
+    },
+    "testExceptionTraceIsNotEmptiedByFramesWithoutFileAndLine": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 31,
+            "trace": [
+                {
+                    "function": "boom",
+                    "class": "Monolog\\Formatter\\TestInternalFrame",
+                    "type": "::"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 145,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:145}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 145,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": 1,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:31",
+            "trace": [
+                "internal[Monolog\\Formatter\\TestInternalFrame::boom]:0"
+            ]
+        }
+    },
+    "testExceptionTraceOnlyStripsTheBasePathOnceFromFramesWithoutFileAndLine": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown from a file scope closure",
+            "code": 0,
+            "file": "/app/tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php",
+            "line": 15,
+            "trace": [
+                {
+                    "function": "{closure:/app/tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php:14}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 146,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:146}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 146,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": "/",
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown from a file scope closure",
+            "code": 0,
+            "file": "app/tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php:15",
+            "trace": [
+                "internal[{closure:app/tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php:14}]:0",
+                "r/normalizer_traces.php:146",
+                "r/normalizer_traces.php:99",
+                "r/normalizer_traces.php:146"
+            ]
+        }
+    },
+    "testExceptionTraceReportsAClosureCalledByAnInternalFunctionWithItsClass": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown from a closure",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 37,
+            "trace": [
+                {
+                    "function": "{closure:Monolog\\Formatter\\TestInternalFrame::viaClosure():36}",
+                    "class": "Monolog\\Formatter\\TestInternalFrame",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 36,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 147,
+                    "function": "viaClosure",
+                    "class": "Monolog\\Formatter\\TestInternalFrame",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:147}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 147,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown from a closure",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:37",
+            "trace": [
+                "internal[{closure:Monolog\\Formatter\\TestInternalFrame::viaClosure():36}]:0",
+                "/r/normalizer_traces.php:36",
+                "/r/normalizer_traces.php:147",
+                "/r/normalizer_traces.php:99",
+                "/r/normalizer_traces.php:147"
+            ]
+        }
+    },
+    "testExceptionTraceReportsFramesWithoutFileAndLine": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 31,
+            "trace": [
+                {
+                    "function": "boom",
+                    "class": "Monolog\\Formatter\\TestInternalFrame",
+                    "type": "::"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 148,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:148}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 148,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:31",
+            "trace": [
+                "internal[Monolog\\Formatter\\TestInternalFrame::boom]:0",
+                "/r/normalizer_traces.php:148",
+                "/r/normalizer_traces.php:99",
+                "/r/normalizer_traces.php:148"
+            ]
+        }
+    },
+    "testExceptionTraceReportsFramesWithoutFileAndLineOrClass": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 44,
+            "trace": [
+                {
+                    "function": "Monolog\\Formatter\\throwFromAPlainFunction"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 149,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:149}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 149,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:44",
+            "trace": [
+                "internal[Monolog\\Formatter\\throwFromAPlainFunction]:0",
+                "/r/normalizer_traces.php:149",
+                "/r/normalizer_traces.php:99",
+                "/r/normalizer_traces.php:149"
+            ]
+        }
+    },
+    "testExceptionTraceStripsTheAnonymousClassDeclarationSite": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown from an anonymous class",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 130,
+            "trace": [
+                {
+                    "function": "boom",
+                    "class": "class@anonymous\u0000/r/normalizer_traces.php:127$1",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 150,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:150}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 150,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown from an anonymous class",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:130",
+            "trace": [
+                "internal[class@anonymous->boom]:0",
+                "/r/normalizer_traces.php:150",
+                "/r/normalizer_traces.php:99",
+                "/r/normalizer_traces.php:150"
+            ]
+        }
+    },
+    "testExceptionTraceStripsTheAnonymousClassDeclarationSiteFromClosureNames": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown from a closure in an anonymous class",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 137,
+            "trace": [
+                {
+                    "function": "{closure:class@anonymous\u0000/r/normalizer_traces.php:133$2::boom():136}",
+                    "class": "class@anonymous\u0000/r/normalizer_traces.php:133$2",
+                    "type": "::"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 136,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 151,
+                    "function": "boom",
+                    "class": "class@anonymous\u0000/r/normalizer_traces.php:133$2",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:151}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 151,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown from a closure in an anonymous class",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:137",
+            "trace": [
+                "internal[{closure:class@anonymous::boom():136}]:0",
+                "/r/normalizer_traces.php:136",
+                "/r/normalizer_traces.php:151",
+                "/r/normalizer_traces.php:99",
+                "/r/normalizer_traces.php:151"
+            ]
+        }
+    },
+    "testExceptionTraceStripsTheBasePathFromFramesWithoutFileAndLine": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Thrown from a file scope closure",
+            "code": 0,
+            "file": "/app/tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php",
+            "line": 15,
+            "trace": [
+                {
+                    "function": "{closure:/app/tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php:14}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 152,
+                    "function": "array_map"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 99,
+                    "function": "{closure:/r/normalizer_traces.php:152}"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 152,
+                    "function": "Monolog\\Formatter\\caught"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": "/app",
+        "max_trace_length": null,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Thrown from a file scope closure",
+            "code": 0,
+            "file": "tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php:15",
+            "trace": [
+                "internal[{closure:tests/Monolog/Formatter/Fixtures/InternalFrameClosure.php:14}]:0",
+                "/r/normalizer_traces.php:152",
+                "/r/normalizer_traces.php:99",
+                "/r/normalizer_traces.php:152"
+            ]
+        }
+    },
+    "testExceptionTraceWithArgs": {
+        "exception": {
+            "class": "ErrorException",
+            "message": "Foo",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 74,
+            "trace": [
+                {
+                    "function": "{closure:Monolog\\Formatter\\Thrower::withArgs():73}",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 73,
+                    "function": "usort"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 153,
+                    "function": "withArgs",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": null,
+        "max_trace_length": null,
+        "formatted": {
+            "class": "ErrorException",
+            "message": "Foo",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:74",
+            "trace": [
+                "internal[{closure:Monolog\\Formatter\\Thrower::withArgs():73}]:0",
+                "/r/normalizer_traces.php:73",
+                "/r/normalizer_traces.php:153"
+            ]
+        }
+    },
+    "testMaxTraceLengthWithBasePath": {
+        "exception": {
+            "class": "RuntimeException",
+            "message": "Test exception with deep trace",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 86,
+            "trace": [
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 89,
+                    "function": "{closure:Monolog\\Formatter\\Thrower::deepTrace():84}",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 89,
+                    "function": "{closure:Monolog\\Formatter\\Thrower::deepTrace():84}",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 89,
+                    "function": "{closure:Monolog\\Formatter\\Thrower::deepTrace():84}",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 92,
+                    "function": "{closure:Monolog\\Formatter\\Thrower::deepTrace():84}",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                },
+                {
+                    "file": "/r/normalizer_traces.php",
+                    "line": 154,
+                    "function": "deepTrace",
+                    "class": "Monolog\\Formatter\\Thrower",
+                    "type": "->"
+                }
+            ],
+            "previous": null
+        },
+        "base_path": "/r",
+        "max_trace_length": 3,
+        "formatted": {
+            "class": "RuntimeException",
+            "message": "Test exception with deep trace",
+            "code": 0,
+            "file": "normalizer_traces.php:86",
+            "trace": [
+                "normalizer_traces.php:89",
+                "normalizer_traces.php:89",
+                "normalizer_traces.php:89"
+            ]
+        }
+    },
+    "testMaxTraceLengthWithPreviousException": {
+        "exception": {
+            "class": "LogicException",
+            "message": "Main exception",
+            "code": 0,
+            "file": "/r/normalizer_traces.php",
+            "line": 155,
+            "trace": [],
+            "previous": {
+                "class": "RuntimeException",
+                "message": "Previous exception",
+                "code": 0,
+                "file": "/r/normalizer_traces.php",
+                "line": 155,
+                "trace": [],
+                "previous": null
+            }
+        },
+        "base_path": null,
+        "max_trace_length": 1,
+        "formatted": {
+            "class": "LogicException",
+            "message": "Main exception",
+            "code": 0,
+            "file": "/r/normalizer_traces.php:155",
+            "previous": {
+                "class": "RuntimeException",
+                "message": "Previous exception",
+                "code": 0,
+                "file": "/r/normalizer_traces.php:155"
+            }
+        }
+    }
+}
