@@ -29,6 +29,7 @@ lapin = "4.13.0"
 lettre = { version = "0.11.25", default-features = false, features = ["builder"] }
 bson = "3.1.0"
 md-5 = "0.11.0"
+nix = { version = "0.32.0", default-features = false, features = ["signal"] }
 mongodb = { version = "3.10.2", default-features = false, features = ["bson-3", "compat-3-0-0", "dns-resolver", "rustls-tls", "sync"] }
 redis = { version = "1.8.4", default-features = false }
 redis-test = { version = "1.0.4", default-features = false }
@@ -37,6 +38,7 @@ memory-stats = { version = "1.2.0", features = ["always_use_statm"] }
 rstest = { version = "0.28.0", default-features = false }
 rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
 sha2 = "0.11.3"
+signal-hook = "0.4.6"
 socket2 = { version = "0.6.5", features = ["all"] }
 sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
 tempfile = "3"
