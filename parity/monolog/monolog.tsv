@@ -611,12 +611,12 @@ tests/Monolog/RegistryTest.php	RegistryTest::testGetsSameLogger	ported	crates/mo
 tests/Monolog/RegistryTest.php	RegistryTest::testHasLogger	ported	crates/monolog/tests/registry_test.rs::testHasLogger
 tests/Monolog/RegistryTest.php	RegistryTest::testRemovesLogger	ported	crates/monolog/tests/registry_test.rs::testRemovesLogger
 tests/Monolog/RegistryTest.php	RegistryTest::testReplacesLogger	ported	crates/monolog/tests/registry_test.rs::testReplacesLogger
-tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testHandleSignal	pending	
-tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterAsyncSignalHandler	pending	
-tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterCallablePreviousSignalHandler	pending	
-tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterDefaultPreviousSignalHandler	pending	
-tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterSignalHandler	pending	
-tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterSyscallRestartingSignalHandler	pending	
+tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testHandleSignal	ported	crates/monolog/tests/signal_handler_test.rs::testHandleSignal
+tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterAsyncSignalHandler	ported	crates/monolog/tests/signal_handler_test.rs::testRegisterAsyncSignalHandler
+tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterCallablePreviousSignalHandler	ported	crates/monolog/tests/signal_handler_test.rs::testRegisterCallablePreviousSignalHandler
+tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterDefaultPreviousSignalHandler	ported	crates/monolog/tests/signal_handler_test.rs::testRegisterDefaultPreviousSignalHandler
+tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterSignalHandler	ported	crates/monolog/tests/signal_handler_test.rs::testRegisterSignalHandler
+tests/Monolog/SignalHandlerTest.php	SignalHandlerTest::testRegisterSyscallRestartingSignalHandler	n/a: signal-hook installs every handler with SA_RESTART; choosing the flag needs unsafe code	
 tests/Monolog/UtilsTest.php	UtilsTest::testCanonicalizePath	ported	crates/monolog/tests/utils_test.rs::testCanonicalizePath
 tests/Monolog/UtilsTest.php	UtilsTest::testDetectAndCleanUtf8	ported	crates/monolog/tests/utils_test.rs::testDetectAndCleanUtf8
 tests/Monolog/UtilsTest.php	UtilsTest::testExpandIniShorthandBytes	ported	crates/monolog/tests/utils_test.rs::testExpandIniShorthandBytes

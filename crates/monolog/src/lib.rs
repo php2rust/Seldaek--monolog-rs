@@ -28,11 +28,14 @@ mod json_serializable_date_time_immutable;
 mod level;
 mod log_record;
 mod logger;
+#[cfg(unix)]
+pub mod pcntl;
 pub mod php_error;
 pub mod processor;
 mod registry;
 mod resettable_interface;
 mod shared;
+pub mod signal_handler;
 pub mod throwable;
 pub mod utils;
 mod wordwrap;

@@ -120,7 +120,7 @@ src/Monolog/Processor/UidProcessor.php	UidProcessor	32	ported	crates/monolog/src
 src/Monolog/Processor/WebProcessor.php	WebProcessor	61	ported	crates/monolog/src/processor/web_processor.rs
 src/Monolog/Registry.php	Registry	48	ported	crates/monolog/src/registry.rs
 src/Monolog/ResettableInterface.php	ResettableInterface	6	ported	crates/monolog/src/resettable_interface.rs
-src/Monolog/SignalHandler.php	SignalHandler	70	pending	
+src/Monolog/SignalHandler.php	SignalHandler	70	ported	crates/monolog/src/signal_handler.rs
 src/Monolog/Test/MonologTestCase.php	MonologTestCase	42	ported	crates/monolog/tests/support.rs
 src/Monolog/Test/TestCase.php	TestCase	5	pending	
 src/Monolog/Utils.php	Utils	182	ported	crates/monolog/src/utils.rs
