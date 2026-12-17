@@ -2,6 +2,8 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/HtmlFormatter.php
 
+use std::any::Any;
+
 use php_value::json::JSON_PRETTY_PRINT;
 use php_value::{PhpString, Thrown, Value};
 
@@ -130,6 +132,10 @@ impl HtmlFormatter {
 }
 
 impl FormatterInterface for HtmlFormatter {
+    fn as_any(&self) -> Option<&dyn Any> {
+        Some(self)
+    }
+
     fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
         self.format_html(record).map(Value::String)
     }
