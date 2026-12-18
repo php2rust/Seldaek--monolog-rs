@@ -11,6 +11,7 @@
 )]
 
 mod encoder;
+mod logger_test;
 mod message_test;
 mod message_validator_test;
 mod publisher_test;
