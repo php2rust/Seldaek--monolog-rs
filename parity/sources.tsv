@@ -3,6 +3,7 @@ crates/gelf/src/encoder.rs	graylog2/gelf-php	src/Gelf/Encoder/EncoderInterface.p
 crates/gelf/src/encoder.rs	graylog2/gelf-php	src/Gelf/Encoder/NoNullByteEncoderInterface.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/encoder.rs	graylog2/gelf-php	src/Gelf/Encoder/JsonEncoder.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/encoder.rs	graylog2/gelf-php	src/Gelf/Encoder/CompressedJsonEncoder.php	d592ca54e81f1d678470e100788e87e319bd923b
+crates/gelf/src/logger.rs	graylog2/gelf-php	src/Gelf/Logger.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/message.rs	graylog2/gelf-php	src/Gelf/Message.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/message.rs	graylog2/gelf-php	src/Gelf/MessageInterface.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/message_validator.rs	graylog2/gelf-php	src/Gelf/MessageValidator.php	d592ca54e81f1d678470e100788e87e319bd923b
@@ -21,6 +22,7 @@ crates/gelf/src/transport/tcp_transport.rs	graylog2/gelf-php	src/Gelf/Transport/
 crates/gelf/src/transport/udp_transport.rs	graylog2/gelf-php	src/Gelf/Transport/UdpTransport.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/tests/encoder/compressed_json_encoder_test.rs	graylog2/gelf-php	tests/Gelf/Test/Encoder/CompressedJsonEncoderTest.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/tests/encoder/json_encoder_test.rs	graylog2/gelf-php	tests/Gelf/Test/Encoder/JsonEncoderTest.php	d592ca54e81f1d678470e100788e87e319bd923b
+crates/gelf/tests/logger_test.rs	graylog2/gelf-php	tests/Gelf/Test/LoggerTest.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/tests/message_test.rs	graylog2/gelf-php	tests/Gelf/Test/MessageTest.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/tests/message_validator_test.rs	graylog2/gelf-php	tests/Gelf/Test/MessageValidatorTest.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/tests/publisher_test.rs	graylog2/gelf-php	tests/Gelf/Test/PublisherTest.php	d592ca54e81f1d678470e100788e87e319bd923b

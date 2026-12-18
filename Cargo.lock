@@ -1504,6 +1504,7 @@ dependencies = [
  "php2rust-date",
  "php2rust-regex",
  "php2rust-value",
+ "psr-log",
  "rstest",
  "rustls 0.23.48",
  "socket2 0.6.5",
