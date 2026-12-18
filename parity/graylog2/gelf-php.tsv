@@ -2,13 +2,13 @@
 tests/Gelf/Test/Encoder/CompressedJsonEncoderTest.php	CompressedJsonEncoderTest::testEncode	ported	crates/gelf/tests/encoder/compressed_json_encoder_test.rs::testEncode
 tests/Gelf/Test/Encoder/JsonEncoderTest.php	JsonEncoderTest::testEncode	ported	crates/gelf/tests/encoder/json_encoder_test.rs::testEncode
 tests/Gelf/Test/Encoder/JsonEncoderTest.php	JsonEncoderTest::testUnicodeEncode	ported	crates/gelf/tests/encoder/json_encoder_test.rs::testUnicodeEncode
-tests/Gelf/Test/LoggerTest.php	LoggerTest::testPublisher	pending	
-tests/Gelf/Test/LoggerTest.php	LoggerTest::testSimpleLog	pending	
-tests/Gelf/Test/LoggerTest.php	LoggerTest::testLogContext	pending	
-tests/Gelf/Test/LoggerTest.php	LoggerTest::testLogContextWithStructuralValues	pending	
-tests/Gelf/Test/LoggerTest.php	LoggerTest::testLogException	pending	
-tests/Gelf/Test/LoggerTest.php	LoggerTest::testStringZeroMessage	pending	
-tests/Gelf/Test/LoggerTest.php	LoggerTest::testDefaultContext	pending	
+tests/Gelf/Test/LoggerTest.php	LoggerTest::testPublisher	ported	crates/gelf/tests/logger_test.rs::testPublisher
+tests/Gelf/Test/LoggerTest.php	LoggerTest::testSimpleLog	ported	crates/gelf/tests/logger_test.rs::testSimpleLog
+tests/Gelf/Test/LoggerTest.php	LoggerTest::testLogContext	ported	crates/gelf/tests/logger_test.rs::testLogContext
+tests/Gelf/Test/LoggerTest.php	LoggerTest::testLogContextWithStructuralValues	ported	crates/gelf/tests/logger_test.rs::testLogContextWithStructuralValues
+tests/Gelf/Test/LoggerTest.php	LoggerTest::testLogException	ported	crates/gelf/tests/logger_test.rs::testLogException
+tests/Gelf/Test/LoggerTest.php	LoggerTest::testStringZeroMessage	ported	crates/gelf/tests/logger_test.rs::testStringZeroMessage
+tests/Gelf/Test/LoggerTest.php	LoggerTest::testDefaultContext	ported	crates/gelf/tests/logger_test.rs::testDefaultContext
 tests/Gelf/Test/MessageTest.php	MessageTest::testTimestamp	ported	crates/gelf/tests/message_test.rs::testTimestamp
 tests/Gelf/Test/MessageTest.php	MessageTest::testVersion	ported	crates/gelf/tests/message_test.rs::testVersion
 tests/Gelf/Test/MessageTest.php	MessageTest::testHost	ported	crates/gelf/tests/message_test.rs::testHost

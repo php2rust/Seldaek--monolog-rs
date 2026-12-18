@@ -19,6 +19,7 @@ Each PHP file ported adds a row here; nothing outside this table is claimed.
 | Encoders: JSON (`JSON_UNESCAPED_SLASHES`, `JSON_UNICODE`, `JSON_THROW_ON_ERROR`), compressed JSON (zlib through `flate2`, levels -1 to 9) | `Encoder/*.php` | JsonEncoderTest, CompressedJsonEncoderTest (all) |
 | StreamSocketClient: lazy `tcp://`, `udp://`, `ssl://` and `tls://` sockets, connect timeout, stream context (`socket.bindto` through `socket2`; `ssl` options `verify_peer`, `verify_peer_name`, `allow_self_signed`, `cafile`, `peer_name` through rustls with Mozilla's root certificates), PHP's error texts | `Transport/StreamSocketClient.php` | StreamSocketClientTcpTest, StreamSocketClientUdpTest (all, on local sockets) |
 | Transports: UDP (chunks with the GELF chunk header and at most 128 chunks), TCP (null-byte terminated, SSL on port 12202), HTTP (raw HTTP/1.1 POST, gzip for compressed encoders, basic authentication, proxy, 202 answer required, keep-alive), SSL options and their stream context; the ignore-error, retry and keep-alive retry wrappers | `Transport/*.php` | UdpTransportTest, TcpTransportTest, HttpTransportTest, SslOptionsTest, IgnoreErrorTransportWrapperTest, RetryTransportWrapperTest, KeepAliveRetryTransportWrapperTest (all) |
+| Logger: PSR-3 (through psr-log), `{key}` placeholders, context values as strings, ints, floats, JSON, `[object (Class)]`, `NULL` or `[resource]`, the default context, an `exception` entry's line, file and chain in the full message | `Logger.php` | LoggerTest (all) |
 
 Differences from PHP:
 
@@ -26,9 +27,13 @@ Differences from PHP:
   them from `md5(uniqid())`. GELF requires only that the id is unique.
 - OpenSSL's `ciphers` list has no rustls equivalent; `SslOptions` keeps
   it and puts it in the stream context, but the socket does not read it.
+- `Logger::log_value()` is PSR-3's `log()` with any level and a PHP
+  context; psr-log's `LoggerInterface` takes a `LogLevel`, and its
+  methods drop what the publisher throws, as PSR-3 methods return
+  nothing. A Rust error in a psr-log context is an exception object with
+  no file, line or trace.
 - PHPUnit's mocks and reflection on protected properties are replaced by
   test doubles of the interfaces and by `set_socket_client()`.
 
-Not ported: `Logger.php` (a PSR-3 logger on a publisher; LoggerTest is
-`pending`) and `Transport/AmqpTransport.php` (no tests). The per-test
+Not ported: `Transport/AmqpTransport.php` (no tests). The per-test
 status is in `parity/graylog2/gelf-php.tsv`.
