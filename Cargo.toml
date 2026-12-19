@@ -15,7 +15,7 @@ resolver = "3"
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "CT_NEXT" }
 php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "CT_NEXT" }
 php-regex = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "CT_NEXT" }
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "1049c05dd431c53dfb1fa7fc688f2f3e66260bbf" }
+psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "c57d971657cf942ac05d0a09cc379371640c5c9c" }
 aws-sdk-dynamodb = "1.141.0"
 aws-sdk-sqs = "1.123.0"
 backtrace = "0.3.77"
