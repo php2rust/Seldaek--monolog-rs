@@ -32,7 +32,11 @@ impl ProcessorInterface for ClosureContextProcessor {
                     "error_on_context_generation",
                     Value::String(e.message.clone()),
                 );
-                context.insert("exception", ThrowableObject::new(e).object());
+                let exception = match e.object.clone() {
+                    Some(object) => Value::Object(object),
+                    None => ThrowableObject::new(e).object(),
+                };
+                context.insert("exception", exception);
                 context
             }
         };
@@ -40,13 +44,13 @@ impl ProcessorInterface for ClosureContextProcessor {
     }
 }
 
-/// `$value()` when `$value instanceof \Closure`. A [`Closure`] cannot
-/// throw; another object of class `Closure` is called through its
-/// `__invoke` method, which can.
+/// `$value()` when `$value instanceof \Closure`: a [`Closure`], or another
+/// object of class `Closure`, which is called through its `__invoke`
+/// method.
 fn call_closure(value: &Value) -> Option<Result<Value, Thrown>> {
     let object = value.as_object()?;
     if let Some(closure) = object.downcast_ref::<Closure>() {
-        return Some(Ok(closure.call(&[])));
+        return Some(closure.call(&[]));
     }
     if !object.class().eq_ignore_ascii_case(Closure::CLASS) {
         return None;
