@@ -6,16 +6,17 @@ members = [
 ]
 resolver = "3"
 
-# PHP behaviour crates from php2rust/compatibility-tools, pinned to a
-# commit (the same rev as php-fig--log-rs). The alias keeps `php_value::`
-# in code. psr-log is the PSR-3 port this package implements. To work on
-# several repositories, override a git source with a local path in an
-# uncommitted .cargo/config.toml.
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. The alias keeps
+# `php_value::` in code. psr-log is the PSR-3 port this package implements.
+# To work on several repositories, override a git source with a local path
+# in an uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
-php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
-php-regex = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", rev = "1049c05dd431c53dfb1fa7fc688f2f3e66260bbf" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php-regex = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
 aws-sdk-dynamodb = "1.141.0"
 aws-sdk-sqs = "1.123.0"
 backtrace = "0.3.77"
