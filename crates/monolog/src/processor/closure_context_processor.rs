@@ -32,10 +32,10 @@ impl ProcessorInterface for ClosureContextProcessor {
                     "error_on_context_generation",
                     Value::String(e.message.clone()),
                 );
-                let exception = match e.object.clone() {
-                    Some(object) => Value::Object(object),
-                    None => ThrowableObject::new(e).object(),
-                };
+                let exception = e
+                    .object
+                    .clone()
+                    .map_or_else(|| ThrowableObject::new(e).object(), Value::Object);
                 context.insert("exception", exception);
                 context
             }
