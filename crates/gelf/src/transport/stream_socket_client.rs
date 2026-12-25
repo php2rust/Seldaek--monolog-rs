@@ -23,8 +23,8 @@ use std::time::Duration;
 use std::{fmt, fs};
 
 use php_value::{Key, PhpArray, Thrown, Value, ops};
-use rustls::client::{WebPkiServerVerifier, verify_server_name};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
+use rustls::client::{WebPkiServerVerifier, verify_server_name};
 use rustls::crypto::{CryptoProvider, aws_lc_rs, verify_tls12_signature, verify_tls13_signature};
 use rustls::pki_types::pem::PemObject as _;
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
@@ -541,8 +541,9 @@ mod tests {
         let expired = old.self_signed(&key).expect("a certificate");
         let mut authority = CertificateParams::new([]).expect("parameters");
         authority.is_ca = IsCa::Ca(BasicConstraints::Unconstrained);
-        let authority = CertifiedIssuer::self_signed(authority, KeyPair::generate().expect("a key"))
-            .expect("an authority");
+        let authority =
+            CertifiedIssuer::self_signed(authority, KeyPair::generate().expect("a key"))
+                .expect("an authority");
         let signed = params().signed_by(&key, &authority).expect("a certificate");
         Certificates {
             self_signed: self_signed.der().clone(),
@@ -554,6 +555,10 @@ mod tests {
     #[expect(
         clippy::disallowed_types,
         reason = "rustls takes its provider and roots as Arcs"
+    )]
+    #[expect(
+        clippy::fn_params_excessive_bools,
+        reason = "one flag per `ssl` context option"
     )]
     fn verify(
         certificate: &CertificateDer<'_>,
@@ -596,14 +601,24 @@ mod tests {
         #[case] accepted: bool,
     ) {
         assert_eq!(
-            verify(&certificates.self_signed, name, allow_self_signed, verify_peer_name),
+            verify(
+                &certificates.self_signed,
+                name,
+                allow_self_signed,
+                verify_peer_name
+            ),
             accepted
         );
     }
 
     #[rstest]
     fn allow_self_signed_still_refuses_an_unknown_authority(certificates: Certificates) {
-        assert!(!verify(&certificates.from_unknown_authority, "localhost", true, true));
+        assert!(!verify(
+            &certificates.from_unknown_authority,
+            "localhost",
+            true,
+            true
+        ));
     }
 
     #[rstest]
