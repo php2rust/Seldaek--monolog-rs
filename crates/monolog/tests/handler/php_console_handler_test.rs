@@ -2,17 +2,12 @@
 //! connector and its dispatchers; here the connector is a real one for a
 //! request from an active PHP Console client, and the tests read the
 //! messages it keeps and its state. The helper registration and the
-//! default connector are process-wide, so the tests take a lock.
+//! default connector belong to the thread of the test.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/PHPConsoleHandlerTest.php
 
-#![expect(
-    clippy::used_underscore_binding,
-    reason = "the fixture's lock guard is held for the test, not read"
-)]
-
 use std::collections::BTreeMap;
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -27,9 +22,6 @@ use php_console::{
 };
 use php_value::{Key, PhpArray, PhpString, Thrown, Value};
 use rstest::{fixture, rstest};
-
-/// The tests share the helper registration and the default connector.
-static SERIAL: Mutex<()> = Mutex::new(());
 
 /// A request from a PHP Console client.
 #[derive(Debug, Default)]
@@ -74,14 +66,12 @@ impl Environment for ClientRequest {
 }
 
 struct Setup {
-    _guard: MutexGuard<'static, ()>,
     connector: SharedConnector,
 }
 
 /// `setUp()`: a connector with an active client, from `10.0.0.1`.
 #[fixture]
 fn setup() -> Setup {
-    let guard = SERIAL.lock().unwrap();
     let mut request = ClientRequest::default();
     request.cookies.insert(
         CLIENT_INFO_COOKIE.to_owned(),
@@ -91,7 +81,6 @@ fn setup() -> Setup {
         .server
         .insert("REMOTE_ADDR".to_owned(), "10.0.0.1".to_owned());
     Setup {
-        _guard: guard,
         connector: Connector::new(Arc::new(request)).unwrap(),
     }
 }
@@ -136,7 +125,7 @@ fn error_messages(connector: &SharedConnector) -> Vec<ErrorMessage> {
 }
 
 #[rstest]
-fn testInitWithDefaultConnector(#[from(setup)] _setup: Setup) {
+fn testInitWithDefaultConnector() {
     let handler =
         PhpConsoleHandler::new(PhpConsoleOptions::default(), None, Level::Debug, true).unwrap();
     assert!(Arc::ptr_eq(

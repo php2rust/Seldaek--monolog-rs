@@ -1,16 +1,12 @@
 //! HelperTest.php at php-console/php-console 3.1.8. PHP runs each test in
-//! a new process state for the static registration; here the tests take
-//! a lock and unregister. The mocked debug dispatcher is the connector's
+//! a new process state for the static registration; here the registration
+//! belongs to a thread, and each test unregisters first. The mocked debug dispatcher is the connector's
 //! own; the test reads the messages it keeps.
 //!
 //! Upstream: php-console/php-console test/Test/HelperTest.php
 
-#![expect(
-    clippy::used_underscore_binding,
-    reason = "the fixture's lock guard is held for the test, not read"
-)]
-
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::Arc;
+use std::thread;
 
 use php_console::dispatcher::IgnoreTraceCalls;
 use php_console::{Connector, DebugMessage, Helper, Message, SharedConnector};
@@ -19,11 +15,7 @@ use rstest::{fixture, rstest};
 
 use crate::support::active_connector;
 
-/// The tests share the static registration.
-static HELPER: Mutex<()> = Mutex::new(());
-
 struct Setup {
-    _guard: MutexGuard<'static, ()>,
     connector: SharedConnector,
 }
 
@@ -33,21 +25,17 @@ impl Drop for Setup {
     }
 }
 
-/// The lock alone, for the tests that need no connector.
+/// No registration, for the tests that need no connector.
 #[fixture]
-fn serial() -> MutexGuard<'static, ()> {
-    let guard = HELPER.lock().unwrap();
+fn unregistered() {
     Helper::unregister();
-    guard
 }
 
 /// `setUp()`: an active connector.
 #[fixture]
 fn setup() -> Setup {
-    let guard = HELPER.lock().unwrap();
     Helper::unregister();
     Setup {
-        _guard: guard,
         connector: active_connector(),
     }
 }
@@ -70,29 +58,29 @@ fn testCallNotRegisteredDebugNotDispatcher(setup: Setup) {
 }
 
 #[rstest]
-fn testGetConnectorBeforeRegisterThrowsException(#[from(serial)] _serial: MutexGuard<'static, ()>) {
+fn testGetConnectorBeforeRegisterThrowsException(#[from(unregistered)] (): ()) {
     assert_eq!(Helper::get_connector().unwrap_err().class, "Exception");
 }
 
 #[rstest]
-fn testDoubleRegisterThrowsException(#[from(serial)] _serial: MutexGuard<'static, ()>) {
+fn testDoubleRegisterThrowsException(#[from(unregistered)] (): ()) {
     Helper::register(None).unwrap();
     assert_eq!(Helper::register(None).unwrap_err().class, "Exception");
 }
 
 #[rstest]
-fn testGetDefaultConnector(#[from(serial)] _serial: MutexGuard<'static, ()>) {
+fn testGetDefaultConnector(#[from(unregistered)] (): ()) {
     let connector = Helper::register(None).unwrap();
     assert!(Arc::ptr_eq(&connector, &Connector::get_instance().unwrap()));
 }
 
 #[rstest]
-fn testIsRegisteredReturnsFalse(#[from(serial)] _serial: MutexGuard<'static, ()>) {
+fn testIsRegisteredReturnsFalse(#[from(unregistered)] (): ()) {
     assert!(!Helper::is_registered());
 }
 
 #[rstest]
-fn testIsRegisteredReturnsTrue(#[from(serial)] _serial: MutexGuard<'static, ()>) {
+fn testIsRegisteredReturnsTrue(#[from(unregistered)] (): ()) {
     Helper::register(None).unwrap();
     assert!(Helper::is_registered());
 }
@@ -126,4 +114,15 @@ fn testCallStaticDebug(setup: Setup) {
         (message.data.clone(), message.tags.clone()),
         (Value::Int(123), Some(vec!["db".to_owned()]))
     );
+}
+
+/// A PHP static lives for one request (no upstream test): the connector of
+/// one visitor is not the one of another.
+#[rstest]
+fn another_request_registers_its_own_connector(setup: Setup) {
+    Helper::register(Some(setup.connector.clone())).unwrap();
+    let other = thread::spawn(|| Helper::register(None).unwrap())
+        .join()
+        .unwrap();
+    assert!(!Arc::ptr_eq(&setup.connector, &other));
 }

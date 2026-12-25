@@ -1,11 +1,12 @@
 //! FirePHPHandlerTest.php at monolog/monolog d7059e4c. The test
 //! subclass's `sendHeader()` and `isWebRequest()` are a
-//! [`RecordingRequest`]; the static state is process-wide, so the tests
-//! run one at a time.
+//! [`RecordingRequest`]; the static state belongs to a thread, so each
+//! test resets that of its own.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/FirePHPHandlerTest.php
 
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::Arc;
+use std::thread;
 
 use monolog::Level;
 use monolog::handler::{FirePHPHandler, FormattableHandlerInterface, HandlerInterface};
@@ -14,18 +15,11 @@ use rstest::{fixture, rstest};
 use super::web_support::RecordingRequest;
 use crate::support::{IdentityFormatter, get_record};
 
-/// The `FirePHP` tests, one at a time.
-static SERIAL: Mutex<()> = Mutex::new(());
-
 /// `setUp()`: `resetStatic()` and a `FirePHP` user agent.
 #[fixture]
-fn request() -> (MutexGuard<'static, ()>, Arc<RecordingRequest>) {
-    let guard = SERIAL.lock().unwrap();
+fn request() -> Arc<RecordingRequest> {
     FirePHPHandler::reset_static();
-    (
-        guard,
-        RecordingRequest::with_agent("Monolog Test; FirePHP/1.0"),
-    )
+    RecordingRequest::with_agent("Monolog Test; FirePHP/1.0")
 }
 
 fn handler(request: &Arc<RecordingRequest>) -> FirePHPHandler {
@@ -57,8 +51,7 @@ const INIT: [(&str, &str); 3] = [
 ];
 
 #[rstest]
-fn testHeaders(request: (MutexGuard<'static, ()>, Arc<RecordingRequest>)) {
-    let (_guard, request) = request;
+fn testHeaders(request: Arc<RecordingRequest>) {
     let handler = handler(&request);
     handler.handle(get_record(Level::Debug, "test")).unwrap();
     handler.handle(get_record(Level::Warning, "test")).unwrap();
@@ -73,8 +66,7 @@ fn testHeaders(request: (MutexGuard<'static, ()>, Arc<RecordingRequest>)) {
 }
 
 #[rstest]
-fn testConcurrentHandlers(request: (MutexGuard<'static, ()>, Arc<RecordingRequest>)) {
-    let (_guard, request) = request;
+fn testConcurrentHandlers(request: Arc<RecordingRequest>) {
     let request2 = RecordingRequest::with_agent("Monolog Test; FirePHP/1.0");
     let handler1 = handler(&request);
     handler1.handle(get_record(Level::Debug, "test")).unwrap();
@@ -95,4 +87,25 @@ fn testConcurrentHandlers(request: (MutexGuard<'static, ()>, Arc<RecordingReques
         (expected, expected2),
         (request.get_headers(), request2.get_headers())
     );
+}
+
+/// Two requests at the same time (no upstream test): a PHP static lives for
+/// one request, so each response has the protocol headers and starts its
+/// messages at 1.
+#[rstest]
+fn another_request_starts_its_own_sequence(request: Arc<RecordingRequest>) {
+    let send = |request: &Arc<RecordingRequest>| {
+        handler(request)
+            .handle(get_record(Level::Debug, "test"))
+            .unwrap();
+        request.get_headers()
+    };
+    let other =
+        thread::spawn(move || send(&RecordingRequest::with_agent("Monolog Test; FirePHP/1.0")))
+            .join()
+            .unwrap();
+
+    let mut expected = headers(&INIT);
+    expected.extend(headers(&[("X-Wf-1-1-1-1", "test")]));
+    assert_eq!((expected.clone(), expected), (send(&request), other));
 }

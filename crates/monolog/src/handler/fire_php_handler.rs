@@ -1,12 +1,14 @@
 //! `FirePHPHandler`: sends records to the `FirePHP` browser extension in
 //! Wildfire `X-Wf-*` response headers.
 //!
-//! As in PHP, the message index and the init state are process-wide, so
-//! all instances number their headers in one sequence.
+//! As in PHP, all instances number their headers in one sequence. A PHP
+//! static lives for one request, so the message index and the init state
+//! are thread-local: a server that handles a request on one thread keeps
+//! parallel visitors apart.
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/FirePHPHandler.php
 
-use std::sync::Mutex;
+use std::cell::Cell;
 
 use php_regex::Pcre;
 use php_value::{Thrown, ops};
@@ -15,11 +17,10 @@ use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
 use super::web_request::SharedWebRequest;
 use crate::formatter::WildfireFormatter;
-use crate::shared::lock;
 use crate::{LevelSpec, LogRecord, SharedFormatter, shared};
 
-/// The process-wide state: PHP's static properties.
-#[derive(Debug)]
+/// The state of the thread: PHP's static properties.
+#[derive(Debug, Clone, Copy)]
 #[expect(
     clippy::struct_excessive_bools,
     reason = "PHP's independent static flags"
@@ -33,12 +34,21 @@ struct State {
     send_headers: bool,
 }
 
-/// PHP's static properties, shared by all instances.
-static STATE: Mutex<State> = Mutex::new(State {
-    initialized: false,
-    message_index: 1,
-    send_headers: true,
-});
+impl State {
+    /// The values PHP's static properties start with.
+    const fn new() -> Self {
+        Self {
+            initialized: false,
+            message_index: 1,
+            send_headers: true,
+        }
+    }
+}
+
+thread_local! {
+    /// PHP's static properties, shared by all instances.
+    static STATE: Cell<State> = const { Cell::new(State::new()) };
+}
 
 /// `FirePHPHandler`.
 #[derive(Debug)]
@@ -82,10 +92,7 @@ impl FirePHPHandler {
     /// Resets the static properties, as the upstream test subclass's
     /// `resetStatic()` does.
     pub fn reset_static() {
-        let mut state = lock(&STATE);
-        state.initialized = false;
-        state.send_headers = true;
-        state.message_index = 1;
+        STATE.set(State::new());
     }
 
     /// `close()`: nothing to close.
@@ -122,7 +129,7 @@ impl FirePHPHandler {
 
     /// `sendHeader($header, $content)`.
     fn send_header(&self, header: &str, content: &str) {
-        if !self.request.headers_sent() && lock(&STATE).send_headers {
+        if !self.request.headers_sent() && STATE.get().send_headers {
             self.request.header(&format!("{header}: {content}"));
         }
     }
@@ -153,7 +160,7 @@ impl AbstractProcessingHandler for FirePHPHandler {
     fn write(&self, record: LogRecord) -> Result<(), Thrown> {
         let mut headers = Vec::new();
         {
-            let mut state = lock(&STATE);
+            let mut state = STATE.get();
             if !state.send_headers || !self.request.is_web_request() {
                 return Ok(());
             }
@@ -161,6 +168,7 @@ impl AbstractProcessingHandler for FirePHPHandler {
             if !state.initialized {
                 state.initialized = true;
                 state.send_headers = self.headers_accepted()?;
+                STATE.set(state);
                 if !state.send_headers {
                     return Ok(());
                 }
@@ -172,7 +180,7 @@ impl AbstractProcessingHandler for FirePHPHandler {
             // "1" for simplicity's sake.
             let index = state.message_index.to_string();
             state.message_index += 1;
-            drop(state);
+            STATE.set(state);
             let formatted = ops::to_string(&record.formatted)?;
             let formatted = String::from_utf8_lossy(formatted.as_bytes());
             let header = Self::create_header(&["1", "1", "1", &index], &formatted);
