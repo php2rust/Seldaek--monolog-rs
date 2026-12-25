@@ -8,11 +8,15 @@
 //! test's steps first.
 
 use std::fs;
+#[cfg(unix)]
+use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use monolog::handler::{DeduplicationHandler, DeduplicationOptions, HandlerInterface, TestHandler};
 use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
+#[cfg(unix)]
+use nix::unistd::geteuid;
 use php_date::DateTimeImmutable;
 use rstest::{fixture, rstest};
 use tempfile::TempDir;
@@ -193,7 +197,7 @@ fn default_handler(test: &Arc<TestHandler>) -> DeduplicationHandler {
 #[test]
 fn testDefaultStoreIsSpecificToTheCurrentUser() {
     #[cfg(unix)]
-    let uid = nix::unistd::geteuid().as_raw();
+    let uid = geteuid().as_raw();
     #[cfg(not(unix))]
     let uid = 0;
     let handler = default_handler(&test_handler());
@@ -211,7 +215,7 @@ fn testDefaultStoreIsNotUsedWhenItIsASymlink(dir: TempDir) {
     let target = dir.path().join("monolog_dedup_target.log");
     fs::write(&target, "").unwrap();
     let _ = fs::remove_file(store);
-    std::os::unix::fs::symlink(&target, store).unwrap();
+    symlink(&target, store).unwrap();
 
     handler.handle(get_record(Level::Error, "test")).unwrap();
     let flushed = handler.flush();
