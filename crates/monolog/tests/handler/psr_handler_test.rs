@@ -1,4 +1,4 @@
-//! PsrHandlerTest.php at monolog/monolog d7059e4c. The PHPUnit mock of
+//! PsrHandlerTest.php at monolog/monolog e371dd28. The PHPUnit mock of
 //! `Psr\Log\NullLogger` is a logger that keeps its calls.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/PsrHandlerTest.php

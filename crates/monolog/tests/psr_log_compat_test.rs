@@ -1,4 +1,4 @@
-//! PsrLogCompatTest.php at monolog/monolog d7059e4c.
+//! PsrLogCompatTest.php at monolog/monolog e371dd28.
 //!
 //! Not ported: `testThrowsOnInvalidLevel` and `testObjectCastToString`.
 //! psr-log's Rust `LogLevel` is an enum and a message is a `&str`, so an

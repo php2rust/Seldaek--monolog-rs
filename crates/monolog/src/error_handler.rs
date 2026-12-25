@@ -127,6 +127,14 @@ struct FatalData {
     trace: Option<Vec<Frame>>,
 }
 
+impl FatalData {
+    /// The same error, whether or not it has a trace.
+    fn is_same_error(&self, other: &Self) -> bool {
+        (self.error_type, &self.message, &self.file, self.line)
+            == (other.error_type, &other.message, &other.file, other.line)
+    }
+}
+
 /// The handler's properties.
 #[expect(
     clippy::struct_excessive_bools,
@@ -381,7 +389,7 @@ impl ErrorHandler {
         }
     }
 
-    /// `handleFatalError()`: logs the last fatal error, then closes the
+    /// `handleFatalError()`: logs the last fatal errors, then closes the
     /// handlers of a Monolog logger.
     pub fn handle_fatal_error(&self) {
         let (last_fatal_data, fatal_level) = {
@@ -389,42 +397,56 @@ impl ErrorHandler {
             state.reserved_memory = Some(String::new());
             (state.last_fatal_data.clone(), state.fatal_level)
         };
-        let last_error = last_fatal_data.or_else(|| {
-            php_error::error_get_last().map(|error| FatalData {
+        // An E_USER_ERROR which got handled does not stop the program, so
+        // it can be followed by another fatal error. That one is logged
+        // first.
+        let last_error = php_error::error_get_last()
+            .map(|error| FatalData {
                 error_type: error.error_type,
                 message: error.message,
                 file: error.file,
                 line: error.line,
                 trace: None,
             })
-        });
-        let Some(last_error) = last_error.filter(|error| FATAL_ERRORS.contains(&error.error_type))
-        else {
+            .filter(|error| {
+                FATAL_ERRORS.contains(&error.error_type)
+                    && last_fatal_data
+                        .as_ref()
+                        .is_none_or(|data| !data.is_same_error(error))
+            });
+        let errors: Vec<FatalData> = last_error.into_iter().chain(last_fatal_data).collect();
+        if errors.is_empty() {
             return;
-        };
-        let mut context = error_context(
-            last_error.error_type,
-            &last_error.message,
-            &last_error.file,
-            last_error.line,
-        );
+        }
+        for error in errors {
+            self.log_fatal_error(fatal_level, error);
+        }
+        if let ErrorLogger::Monolog(logger) = &self.inner.logger {
+            for handler in logger.get_handlers() {
+                let _ = handler.close();
+            }
+        }
+    }
+
+    fn log_fatal_error(&self, fatal_level: LogLevel, error: FatalData) {
+        let mut context = error_context(error.error_type, &error.message, &error.file, error.line);
         context.push((
             "trace".to_owned(),
             ContextValue::Value(
-                last_error
+                error
                     .trace
                     .as_ref()
                     .map_or(Value::Null, |trace| trace_value(trace)),
             ),
         ));
-        if let Some(trace) = last_error.trace {
+        if let Some(trace) = error.trace {
             context.push((
                 "exception".to_owned(),
                 ContextValue::Value(create_error_exception(
-                    last_error.error_type,
-                    &last_error.message,
-                    &last_error.file,
-                    last_error.line,
+                    error.error_type,
+                    &error.message,
+                    &error.file,
+                    error.line,
                     trace,
                 )),
             ));
@@ -433,16 +455,11 @@ impl ErrorHandler {
             fatal_level,
             &format!(
                 "Fatal Error ({}): {}",
-                Self::code_to_string(last_error.error_type),
-                last_error.message
+                Self::code_to_string(error.error_type),
+                error.message
             ),
             context,
         );
-        if let ErrorLogger::Monolog(logger) = &self.inner.logger {
-            for handler in logger.get_handlers() {
-                let _ = handler.close();
-            }
-        }
     }
 
     /// `codeToString($code)`.

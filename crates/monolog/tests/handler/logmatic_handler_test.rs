@@ -1,4 +1,4 @@
-//! LogmaticHandlerTest.php at monolog/monolog d7059e4c.
+//! LogmaticHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! PHPUnit mocks `fsockopen()` and `streamSetTimeout()` and sets the
 //! connection string by reflection; here a [`MockTransport`] gives the

@@ -142,6 +142,16 @@ impl RotatingFileHandler {
         lock(&self.state).next_rotation.clone()
     }
 
+    /// Changes the protected `$nextRotation`, as a subclass may do.
+    pub fn set_next_rotation(&self, next_rotation: DateTimeImmutable) {
+        lock(&self.state).next_rotation = next_rotation;
+    }
+
+    /// Changes the protected `$url`, the file in use, as a subclass may do.
+    pub fn set_url(&self, url: &str) {
+        self.stream.set_url(Some(url.to_owned()));
+    }
+
     /// `close()`: closes the file, and rotates when a rotation is due.
     pub fn close(&self) -> Result<(), Thrown> {
         self.stream.close()?;
@@ -177,6 +187,10 @@ impl RotatingFileHandler {
         check_filename_format(filename_format)?;
         filename_format.clone_into(&mut lock(&self.state).filename_format);
         self.stream.set_url(Some(self.get_timed_filename()?));
+        {
+            let mut state = lock(&self.state);
+            state.next_rotation = next_rotation(&state.date_format, self.timezone.as_ref())?;
+        }
         self.close()?;
         Ok(self)
     }
@@ -185,7 +199,8 @@ impl RotatingFileHandler {
     /// removed (with the directories they leave empty).
     fn rotate(&self) -> Result<(), Thrown> {
         // update filename
-        self.stream.set_url(Some(self.get_timed_filename()?));
+        let url = self.get_timed_filename()?;
+        self.stream.set_url(Some(url.clone()));
         {
             let mut state = lock(&self.state);
             state.next_rotation = next_rotation(&state.date_format, self.timezone.as_ref())?;
@@ -194,6 +209,11 @@ impl RotatingFileHandler {
 
         // skip GC of old logs if files are unlimited
         if self.max_files == 0 {
+            return Ok(());
+        }
+        // On rollover, wait for the first write so the new file counts towards maxFiles.
+        if !file_exists(&url) {
+            lock(&self.state).must_rotate = Some(true);
             return Ok(());
         }
         let mut log_files = self.find_rotated_files();
@@ -264,10 +284,14 @@ impl RotatingFileHandler {
             "{}{}",
             append_directory_separator(&info.dirname),
             filename_format
-        )
-        .replace("{filename}", &info.filename)
-        .replace("{date}", &String::from_utf8_lossy(&date));
-        info.with_extension(glob)
+        );
+        let glob = escape_glob(&glob)
+            .replace("{filename}", &escape_glob(&info.filename))
+            .replace("{date}", &String::from_utf8_lossy(&date));
+        match &info.extension {
+            Some(extension) => format!("{glob}.{}", escape_glob(extension)),
+            None => glob,
+        }
     }
 
     /// `findRotatedFiles()`: the files that match the glob pattern, found
@@ -278,13 +302,19 @@ impl RotatingFileHandler {
         let pattern = self.get_glob_pattern();
 
         // split off the literal directory prefix, so only the subtree the pattern
-        // can actually reach has to be walked
-        let literal = &pattern[..pattern.find(['*', '?', '[']).unwrap_or(pattern.len())];
-        let (base_dir, relative_pattern) = literal
-            .rfind('/')
-            .map_or(("./", pattern.as_str()), |position| {
-                (&pattern[..=position], &pattern[position + 1..])
-            });
+        // can actually reach has to be walked; characters get_glob_pattern() escaped
+        // are part of that prefix
+        let literal = literal_prefix(&pattern);
+        let (base_dir, relative_pattern) = literal.rfind('/').map_or_else(
+            || ("./".to_owned(), pattern.as_str()),
+            |position| {
+                let base_dir = pattern[..=position]
+                    .replace("[*]", "*")
+                    .replace("[?]", "?")
+                    .replace("[[]", "[");
+                (base_dir, &pattern[position + 1..])
+            },
+        );
         let mut regex = b"#^".to_vec();
         regex.extend(preg_quote(base_dir.as_bytes(), Some(b'#')));
         regex.extend(glob_to_regex(relative_pattern.as_bytes()));
@@ -292,13 +322,13 @@ impl RotatingFileHandler {
         let Ok(regex) = Pcre::new(&regex) else {
             return Vec::new();
         };
-        if !Path::new(base_dir).is_dir() {
+        if !Path::new(&base_dir).is_dir() {
             return Vec::new();
         }
 
         // walking the subtree is only needed when the pattern itself nests
         let mut paths = Vec::new();
-        walk(base_dir, relative_pattern.contains('/'), &mut paths);
+        walk(&base_dir, relative_pattern.contains('/'), &mut paths);
         paths
             .into_iter()
             .filter(|path| regex.is_match(path.as_bytes()) == Ok(true))
@@ -313,7 +343,7 @@ impl RotatingFileHandler {
             let mut state = lock(&self.state);
             if state.must_rotate.is_none() {
                 let url = self.stream.get_url();
-                state.must_rotate = Some(url.is_none_or(|url| !Path::new(&url).exists()));
+                state.must_rotate = Some(url.is_none_or(|url| !file_exists(&url)));
             }
             // if the next rotation is expired, then we rotate immediately
             let expired = state.next_rotation <= *record.datetime.date();
@@ -379,27 +409,69 @@ fn check_filename_format(filename_format: &str) -> Result<(), Thrown> {
     ))
 }
 
-/// `getNextRotation()`: midnight at the start of the next period.
-///
-/// php-date does not parse `first day of next month` and `first day of
-/// January next year`; the first day is set on today's date instead,
-/// which gives the same day.
+/// Makes the wildcards of a literal part of the pattern match only
+/// themselves (`escapeGlob($literal)`): else `logs[1]/foo.log` would look
+/// for its rotated files in `logs1/`.
+fn escape_glob(literal: &str) -> String {
+    let mut escaped = String::with_capacity(literal.len());
+    for c in literal.chars() {
+        if matches!(c, '[' | '*' | '?') {
+            escaped.extend(['[', c, ']']);
+        } else {
+            escaped.push(c);
+        }
+    }
+    escaped
+}
+
+/// `preg_match('{^(?:[^*?\[]|\[[*?\[]\])*}', $pattern)`: the pattern up to
+/// its first wildcard that is not escaped.
+fn literal_prefix(pattern: &str) -> &str {
+    let mut end = 0;
+    while let Some(position) = pattern[end..].find(['*', '?', '[']) {
+        end += position;
+        let rest = &pattern[end..];
+        if !["[[]", "[*]", "[?]"].iter().any(|&e| rest.starts_with(e)) {
+            return &pattern[..end];
+        }
+        end += "[*]".len();
+    }
+    pattern
+}
+
+/// `file_exists($url)`, for a path or a `file://` URL.
+fn file_exists(url: &str) -> bool {
+    Path::new(url.strip_prefix("file://").unwrap_or(url)).exists()
+}
+
+/// `getNextRotation()`: the start of the next period.
 fn next_rotation(
     date_format: &str,
     timezone: Option<&DateTimeZone>,
 ) -> Result<DateTimeImmutable, Thrown> {
     let error = |error: php_date::DateError| Thrown::new("Exception", error.to_string(), 0);
-    let now = DateTimeImmutable::new("now", timezone).map_err(error)?;
-    let year = now.format("Y").parse::<i64>().unwrap_or_default();
-    let month = now.format("n").parse::<i64>().unwrap_or_default();
-    let next = match date_format.replace(['/', '_', '.'], "-").as_str() {
-        // first day of next month
-        RotatingFileHandler::FILE_PER_MONTH => now.set_date(year, month + 1, 1),
-        // first day of January next year
-        RotatingFileHandler::FILE_PER_YEAR => now.set_date(year + 1, 1, 1),
+    // only the letters matter, whatever separates them, and anything not
+    // clearly hourly, monthly or yearly rotates daily
+    let units: String = date_format
+        .replace('y', "Y")
+        .chars()
+        .filter(char::is_ascii_alphabetic)
+        .collect();
+    if units.contains('H') {
+        let now = DateTimeImmutable::new("now", timezone).map_err(error)?;
+        let hour = now.format("G").parse::<i64>().unwrap_or_default();
+        return now.set_time(hour + 1, 0, 0, 0).map_err(error);
+    }
+    let day = match units.as_str() {
+        "Ym" => DateTimeImmutable::new("first day of next month", timezone),
+        // php-date does not parse `first day of January next year`
+        "Y" => DateTimeImmutable::new("+1 year", timezone).and_then(|date| {
+            let year = date.format("Y").parse::<i64>().unwrap_or_default();
+            date.set_date(year, 1, 1)
+        }),
         _ => DateTimeImmutable::new("tomorrow", timezone),
     };
-    next.and_then(|date| date.set_time(0, 0, 0, 0))
+    day.and_then(|date| date.set_time(0, 0, 0, 0))
         .map_err(error)
 }
 

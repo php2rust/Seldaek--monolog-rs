@@ -1,10 +1,11 @@
-//! OverflowHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! OverflowHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/OverflowHandlerTest.php
 
-use monolog::Level;
 use monolog::handler::{HandlerInterface, OverflowHandler};
+use monolog::{Level, Logger, shared};
+use php_value::PhpArray;
 
 use crate::support::{get_record, record_with, test_handler};
 
@@ -93,4 +94,43 @@ fn testCombinedThresholds() {
         .handle(get_record(Level::Warning, "Anther warning"))
         .unwrap();
     assert_eq!(test.get_records().len(), 20);
+}
+
+#[test]
+fn testResetStartsEachJobWithAnEmptyBufferAndTheOriginalThreshold() {
+    let nested = test_handler();
+    let logger = Logger::new("worker");
+    let handler = OverflowHandler::new(
+        nested.clone(),
+        [(Level::Warning.value(), 1)],
+        Level::Debug,
+        true,
+    )
+    .unwrap();
+    logger.push_handler(shared(handler));
+    let warning = |message: &str| {
+        logger
+            .add_record(Level::Warning, message, PhpArray::new(), None)
+            .unwrap();
+    };
+
+    warning("First job");
+    logger.reset();
+    warning("Second job, first warning");
+    assert!(!nested.has_records(Level::Warning).unwrap());
+
+    warning("Second job, second warning");
+    let messages: Vec<String> = nested
+        .get_records()
+        .into_iter()
+        .map(|record| record.message)
+        .collect();
+    assert_eq!(
+        vec!["Second job, first warning", "Second job, second warning"],
+        messages
+    );
+
+    logger.reset();
+    warning("Third job");
+    assert!(!nested.has_records(Level::Warning).unwrap());
 }

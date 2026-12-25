@@ -1,4 +1,4 @@
-//! StreamHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! StreamHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's. Paths under `sys_get_temp_dir()` are in a
 //! temporary directory here.
 //!

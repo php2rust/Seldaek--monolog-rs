@@ -25,6 +25,7 @@ struct State {
 pub struct OverflowHandler {
     base: AbstractHandler,
     handler: SharedHandler,
+    initial_threshold_map: HashMap<i64, i64>,
     state: Mutex<State>,
 }
 
@@ -48,11 +49,13 @@ impl OverflowHandler {
         level: impl Into<LevelSpec>,
         bubble: bool,
     ) -> Result<Self, Thrown> {
+        let threshold_map: HashMap<i64, i64> = threshold_map.into_iter().collect();
         Ok(Self {
             base: AbstractHandler::new(level, bubble)?,
             handler,
+            initial_threshold_map: threshold_map.clone(),
             state: Mutex::new(State {
-                threshold_map: threshold_map.into_iter().collect(),
+                threshold_map,
                 buffer: HashMap::new(),
             }),
         })
@@ -96,6 +99,16 @@ impl HandlerInterface for OverflowHandler {
         Ok(!self.base.get_bubble())
     }
 
+    /// `reset()`: drops the records held back and starts the thresholds
+    /// again.
+    fn reset(&self) {
+        *lock(&self.state) = State {
+            threshold_map: self.initial_threshold_map.clone(),
+            buffer: HashMap::new(),
+        };
+        self.handler.reset();
+    }
+
     fn as_formattable(&self) -> Option<&dyn FormattableHandlerInterface> {
         Some(self)
     }
@@ -117,6 +130,7 @@ impl From<SharedHandler> for OverflowHandler {
         Self {
             base: AbstractHandler::with_level(Level::Debug, true),
             handler,
+            initial_threshold_map: HashMap::new(),
             state: Mutex::new(State::default()),
         }
     }

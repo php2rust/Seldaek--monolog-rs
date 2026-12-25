@@ -1,4 +1,4 @@
-//! ElasticaHandlerTest.php at monolog/monolog d7059e4c.
+//! ElasticaHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! The mocked `Elastica\Client` is a test client that keeps its
 //! `addDocuments()` calls. `testConnectionErrors` and the integration

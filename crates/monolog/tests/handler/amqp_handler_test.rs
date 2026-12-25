@@ -1,4 +1,4 @@
-//! AmqpHandlerTest.php at monolog/monolog d7059e4c. The mocks of the
+//! AmqpHandlerTest.php at monolog/monolog e371dd28. The mocks of the
 //! amqp extension's `AMQPExchange` and php-amqplib's `AMQPChannel` are
 //! test implementations of `AmqpExchange` and `AmqpChannel` that keep
 //! their calls.
@@ -8,14 +8,16 @@
 use std::sync::{Arc, Mutex};
 
 use monolog::Level;
+use monolog::formatter::GelfMessageFormatter;
 use monolog::handler::{
-    AmqpChannel, AmqpExchange, AmqpHandler, AmqpMessage, AmqpTarget, HandlerInterface,
+    AmqpChannel, AmqpExchange, AmqpHandler, AmqpMessage, AmqpTarget, FormattableHandlerInterface,
+    HandlerInterface,
 };
 use php_value::object::StdClass;
-use php_value::{PhpArray, Thrown, Value, json};
+use php_value::{PhpArray, PhpString, Thrown, Value, json};
 use rstest::rstest;
 
-use crate::support::Record;
+use crate::support::{Record, get, json_decode};
 
 /// One `publish()` call: message, routing key, flags, attributes.
 type Published = (Vec<u8>, String, i64, PhpArray);
@@ -64,8 +66,13 @@ impl AmqpChannel for MockChannel {
         Ok(())
     }
 
-    fn batch_basic_publish(&self, _: AmqpMessage, _: &str, _: &str) -> Result<(), Thrown> {
-        Ok(())
+    fn batch_basic_publish(
+        &self,
+        message: AmqpMessage,
+        exchange: &str,
+        routing_key: &str,
+    ) -> Result<(), Thrown> {
+        self.basic_publish(message, exchange, routing_key)
     }
 
     fn publish_batch(&self) -> Result<(), Thrown> {
@@ -180,4 +187,47 @@ fn testHandlePhpAmqpLib() {
             message.properties.clone()
         )
     );
+}
+
+#[rstest]
+fn testGelfMessageWithInvalidUtf8() {
+    let channel = MockChannel::default();
+    let handler = AmqpHandler::new(
+        AmqpTarget::Channel(Box::new(channel.clone())),
+        Some("log"),
+        Level::Debug,
+        true,
+    )
+    .unwrap();
+    handler
+        .set_formatter(Arc::new(GelfMessageFormatter::new(
+            Some("localhost"),
+            None,
+            "ctxt_",
+            None,
+        )))
+        .unwrap();
+
+    // a record message is a Rust `String`: only the context has the byte
+    let record = Record {
+        message: "café",
+        context: array([("file", PhpString::from(b"caf\xe9.txt".to_vec()).into())]),
+        ..Record::default()
+    }
+    .build();
+    handler.handle(record.clone()).unwrap();
+    handler.handle_batch(vec![record]).unwrap();
+
+    let bodies: Vec<(Value, Value)> = channel
+        .messages
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|(message, ..)| {
+            let body = json_decode(str::from_utf8(&message.body).unwrap());
+            (get(&body, "short_message"), get(&body, "_ctxt_file"))
+        })
+        .collect();
+    let expected = (Value::from("café"), Value::from("caf\u{fffd}.txt"));
+    assert_eq!(vec![expected.clone(), expected], bodies);
 }

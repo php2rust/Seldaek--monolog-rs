@@ -1,4 +1,4 @@
-//! AbstractHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! AbstractHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's; the mocked abstract class is
 //! [`AbstractHandler`] with a handler that counts `handle()` calls.
 //!

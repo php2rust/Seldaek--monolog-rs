@@ -12,11 +12,12 @@ use std::path::MAIN_SEPARATOR;
 
 use php_date::object;
 use php_value::json::{self, JSON_PRETTY_PRINT};
+use php_value::object::EnumCase;
 use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, stream};
 
 use super::FormatterInterface;
 use crate::throwable::ThrowableObject;
-use crate::{JsonSerializableDateTimeImmutable, LogRecord, utils};
+use crate::{JsonSerializableDateTimeImmutable, Level, LogRecord, utils};
 
 /// `NormalizerFormatter`: dates as strings, objects as
 /// `[class => data]`, exceptions as arrays, with depth and size limits.
@@ -28,6 +29,7 @@ pub struct NormalizerFormatter {
     max_trace_length: Option<i64>,
     json_encode_options: i64,
     base_path: String,
+    use_rfc5424_level: bool,
 }
 
 impl Default for NormalizerFormatter {
@@ -50,6 +52,7 @@ impl NormalizerFormatter {
             max_trace_length: None,
             json_encode_options: utils::DEFAULT_JSON_FLAGS,
             base_path: String::new(),
+            use_rfc5424_level: false,
         }
     }
 
@@ -108,6 +111,28 @@ impl NormalizerFormatter {
             self.json_encode_options &= !JSON_PRETTY_PRINT;
         }
         self
+    }
+
+    /// `useRfc5424Level($use)`: writes the RFC 5424 severity (0 to 7) in
+    /// the record's `level` field instead of Monolog's own value (100 to
+    /// 600). A formatter that does not write the field ignores it.
+    pub const fn use_rfc5424_level(&mut self, enable: bool) -> &mut Self {
+        self.use_rfc5424_level = enable;
+        self
+    }
+
+    /// The level in the `level` field, as [`Self::use_rfc5424_level`] says.
+    pub(super) const fn level_field(&self, level: Level) -> i64 {
+        if self.use_rfc5424_level {
+            level.to_rfc5424_level()
+        } else {
+            level.value()
+        }
+    }
+
+    /// The protected `$useRfc5424Level`.
+    pub(super) const fn uses_rfc5424_level(&self) -> bool {
+        self.use_rfc5424_level
     }
 
     /// `setBasePath($path)`: a prefix removed from exception file paths.
@@ -222,7 +247,12 @@ impl Normalize for NormalizerFormatter {
 /// `normalizeRecord($record)` through `this`'s steps.
 pub fn normalize_record(this: &impl Normalize, record: &LogRecord) -> Result<PhpArray, Thrown> {
     match this.normalize(&Value::Array(record.to_array()), 0)? {
-        Value::Array(array) => Ok(array),
+        Value::Array(mut array) => {
+            if this.normalizer().uses_rfc5424_level() {
+                array.insert("level", record.level.to_rfc5424_level().into());
+            }
+            Ok(array)
+        }
         _ => Ok(PhpArray::new()),
     }
 }
@@ -287,6 +317,8 @@ pub fn normalize(this: &impl Normalize, data: &Value, depth: i64) -> Result<Valu
             }
             let value = if let Some(serialized) = object.json_serialize() {
                 serialized?
+            } else if let Some(name) = unit_enum_name(object.as_ref()) {
+                name.into()
             } else if object.class() == INCOMPLETE_CLASS {
                 Value::String(
                     object
@@ -349,6 +381,25 @@ pub const INCOMPLETE_CLASS: &str = "__PHP_Incomplete_Class";
 
 /// The property of an incomplete object that holds its class name.
 pub const INCOMPLETE_CLASS_NAME: &str = "__PHP_Incomplete_Class_Name";
+
+/// `$data->name` of an enum case without a backing value, which
+/// `json_encode()` cannot write.
+pub fn unit_enum_name(object: &dyn PhpObject) -> Option<&str> {
+    object
+        .downcast_ref::<EnumCase>()
+        .filter(|case| case.value().is_none())
+        .map(EnumCase::name)
+}
+
+/// `get_object_vars($data)`: the public properties.
+pub fn object_vars(object: &dyn PhpObject) -> PhpArray {
+    object
+        .properties()
+        .iter()
+        .filter(|(key, _)| !key.bytes().starts_with(b"\0"))
+        .map(|(key, value)| (key.clone(), value.clone()))
+        .collect()
+}
 
 /// `$data->__toString()` when `method_exists($data, '__toString')`, with
 /// what it throws; `None` for an object without the method.

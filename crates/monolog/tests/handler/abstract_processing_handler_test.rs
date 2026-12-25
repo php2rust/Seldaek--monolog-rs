@@ -1,4 +1,4 @@
-//! AbstractProcessingHandlerTest.php at monolog/monolog d7059e4c. Names
+//! AbstractProcessingHandlerTest.php at monolog/monolog e371dd28. Names
 //! and assertions are PHPUnit's; the mocked abstract class is a handler
 //! with an empty `write()`. `WebProcessor` is not ported yet, so
 //! `testProcessRecord` uses a processor that adds the same six extra

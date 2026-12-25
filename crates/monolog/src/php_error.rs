@@ -181,6 +181,20 @@ pub fn trigger_error(message: &str, error_level: i64) -> Result<bool, Thrown> {
     Ok(true)
 }
 
+/// A fatal error of the engine, such as an `E_COMPILE_ERROR`: no error
+/// handler gets it, only `error_get_last()` in a shutdown function shows
+/// it. The program itself stops, or not, as its code says.
+#[track_caller]
+pub fn fatal_error(error_level: i64, message: &str) {
+    let location = Location::caller();
+    LAST.set(Some(LastError {
+        error_type: error_level,
+        message: message.to_owned(),
+        file: location.file().to_owned(),
+        line: i64::from(location.line()),
+    }));
+}
+
 /// Sends an error to the handler, or to the standard handler.
 fn raise(error_level: i64, message: &str, file: &str, line: i64) {
     let callback = HANDLERS.with_borrow(|handlers| {

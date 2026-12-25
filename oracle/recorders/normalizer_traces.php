@@ -2,7 +2,7 @@
 // Exceptions with the traces PHP gives them in the NormalizerFormatterTest
 // cases that need PHP's own traces, for
 // crates/monolog/tests/formatter/normalizer_formatter_test.rs. It needs
-// monolog/monolog 3.12.1 with its vendor directory in /app (the tests
+// monolog/monolog 3.14.0 with its vendor directory in /app (the tests
 // directory holds Fixtures/InternalFrameClosure.php). Prints a JSON object
 // of case name => the exception (class, message, code, file, line, trace
 // without arguments, previous), the formatter settings, and what

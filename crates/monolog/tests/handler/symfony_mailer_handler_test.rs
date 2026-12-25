@@ -1,4 +1,4 @@
-//! SymfonyMailerHandlerTest.php at monolog/monolog d7059e4c. The
+//! SymfonyMailerHandlerTest.php at monolog/monolog e371dd28. The
 //! mailer mock keeps the emails it is given. PHP's identity check on
 //! the email (`$value === $expectedMessage`) has no Rust equivalent: the
 //! handler gets the callback's email by value, so the test checks its

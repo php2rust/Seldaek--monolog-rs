@@ -1,4 +1,4 @@
-//! DynamoDbHandlerTest.php at monolog/monolog d7059e4c. The
+//! DynamoDbHandlerTest.php at monolog/monolog e371dd28. The
 //! `DynamoDbClient` mock is a test `DynamoDbClient` that keeps its
 //! `putItem()` calls; the item is marshaled as with aws-sdk-php 3.
 //!

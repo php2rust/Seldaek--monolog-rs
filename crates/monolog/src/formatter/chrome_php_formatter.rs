@@ -23,8 +23,7 @@ impl ChromePHPFormatter {
         }
     }
 
-    /// `format($record)`. PHP also removes `file` and `line` from the
-    /// caller's record; here the record does not change.
+    /// `format($record)`.
     pub fn format_entry(record: &LogRecord) -> Result<PhpArray, Thrown> {
         // Retrieve the line and file if set and remove them from the formatted extra
         let mut extra = record.extra.clone();

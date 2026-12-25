@@ -1,14 +1,14 @@
-//! PsrLogMessageProcessorTest.php at monolog/monolog d7059e4c. Names and
+//! PsrLogMessageProcessorTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/PsrLogMessageProcessorTest.php
 
-use monolog::Level;
 use monolog::processor::{ProcessorInterface, PsrLogMessageProcessor};
+use monolog::{JsonSerializableDateTimeImmutable, Level};
 use php_date::DateTimeImmutable;
-use php_date::object::DateTime;
+use php_date::object::{self, DateTime};
 use php_value::object::StdClass;
-use php_value::{PhpArray, Value, stream};
+use php_value::{PhpArray, PhpObject, PhpString, Value, stream};
 use rstest::rstest;
 
 use crate::support::{Record, array};
@@ -90,4 +90,79 @@ fn testCustomDateFormat() {
     let message = process(&processor, "{foo}", array([("foo", date.clone())]));
     assert_eq!(message.message, now.format(format));
     assert!(Value::Array(message.context).identical(&Value::Array(array([("foo", date)]))));
+}
+
+/// `StringableDate`: a date of another package with a string form of its
+/// own, such as Carbon's.
+#[derive(Debug)]
+struct StringableDate {
+    date: Value,
+}
+
+impl StringableDate {
+    fn text(&self) -> String {
+        let date = object::date_of(&self.date).unwrap();
+        format!("custom {}", date.format("d/m/Y H:i"))
+    }
+}
+
+impl PhpObject for StringableDate {
+    fn class(&self) -> &'static str {
+        "Monolog\\Processor\\StringableDate"
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn internal_parent(&self) -> Option<&dyn PhpObject> {
+        match &self.date {
+            Value::Object(date) => Some(&**date),
+            _ => None,
+        }
+    }
+
+    fn to_php_string(&self) -> Option<PhpString> {
+        Some(self.text().into())
+    }
+}
+
+/// `new JsonSerializableDateTimeImmutable(false)`, and its string.
+fn monolog_date() -> (Value, String) {
+    let date = JsonSerializableDateTimeImmutable::new(false, None);
+    let text = date.to_string();
+    (date.object(), text)
+}
+
+/// `new StringableDate('2026-11-11 10:32:50')`, and its string.
+fn third_party_date() -> (Value, String) {
+    let date = DateTimeImmutable::new("2026-11-11 10:32:50", None).unwrap();
+    let date = StringableDate {
+        date: DateTime::object(date),
+    };
+    let text = date.text();
+    (Value::new_object(date), text)
+}
+
+#[rstest]
+#[case::monolog(monolog_date())]
+#[case::third_party(third_party_date())]
+fn testCustomDateFormatAppliesToDatesWithToString(#[case] date: (Value, String)) {
+    let format = "Y-m-d";
+    let processor = PsrLogMessageProcessor::new(Some(format), false);
+    let expected = object::date_of(&date.0)
+        .or_else(|| JsonSerializableDateTimeImmutable::of(&date.0).map(|date| date.date().clone()))
+        .unwrap()
+        .format(format);
+    let message = process(&processor, "{foo}", array([("foo", date.0)]));
+    assert_eq!(expected, message.message);
+}
+
+#[rstest]
+#[case::monolog(monolog_date())]
+#[case::third_party(third_party_date())]
+fn testDatesWithToStringUseItWithoutCustomDateFormat(#[case] date: (Value, String)) {
+    let processor = PsrLogMessageProcessor::default();
+    let message = process(&processor, "{foo}", array([("foo", date.0)]));
+    assert_eq!(date.1, message.message);
 }

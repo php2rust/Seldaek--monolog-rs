@@ -137,11 +137,21 @@ impl BufferHandler {
         buffer
     }
 
+    /// `DeduplicationHandler`'s part.
+    pub(super) const fn deduplication(&self) -> Option<&Deduplication> {
+        self.dedup.as_ref()
+    }
+
     /// `flush()`: the buffered records go to the nested handler as one
     /// batch. The buffer is cleared after the nested handler took them.
     pub fn flush(&self) -> Result<(), Thrown> {
         let records: Vec<LogRecord> = lock(&self.buffer).iter().cloned().collect();
         if records.is_empty() {
+            return Ok(());
+        }
+        if self.dedup.as_ref().is_some_and(Deduplication::is_skipped) {
+            self.nested().handle_batch(records)?;
+            self.clear();
             return Ok(());
         }
         let pass = self

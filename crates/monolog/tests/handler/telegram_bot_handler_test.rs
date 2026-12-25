@@ -1,4 +1,4 @@
-//! TelegramBotHandlerTest.php at monolog/monolog d7059e4c.
+//! TelegramBotHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! PHPUnit mocks `send()`; here a recording curl client takes the
 //! request. The tests that call the protected `validateApiResponse()`
@@ -162,5 +162,26 @@ fn testSplittingHtmlMessageReopensTagInEveryChunk() {
             without_code(message.as_bytes())
         ),
         (result.len() > 1, chunk_checks, joined)
+    );
+}
+
+#[test]
+fn testSplittingMessageDoesNotCutMultibyteCharacters() {
+    let handler = handler(TelegramBotOptions {
+        disable_notification: Some(false),
+        split_long_messages: true,
+        delay_between_messages: true,
+        ..TelegramBotOptions::default()
+    });
+    let max = TelegramBotHandler::MAX_MESSAGE_LENGTH;
+    let message = format!("a{}", "é".repeat(max));
+    let result = handler.handle_message_length(message.as_bytes());
+    let chunk_checks: Vec<(bool, bool)> = result
+        .iter()
+        .map(|chunk| (chunk.len() <= max, str::from_utf8(chunk).is_ok()))
+        .collect();
+    assert_eq!(
+        (true, vec![(true, true); result.len()], message.as_bytes()),
+        (result.len() > 1, chunk_checks, result.concat().as_slice())
     );
 }

@@ -1,4 +1,4 @@
-//! LineFormatterTest.php at monolog/monolog d7059e4c. Names and
+//! LineFormatterTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's. Exceptions are php-value `Thrown`s placed
 //! at this file and line ([`ThrowableObject::at`]). Tests on PHP's own
 //! stack traces (`TestSuite.php` frames) use a trace set here. A
@@ -537,4 +537,86 @@ fn testDefFormatWithSoapFaultException() {
             ),
         )
     );
+}
+
+#[test]
+fn testLevelPlaceholderUsesInternalValueByDefault() {
+    let formatter = LineFormatter::new(Some("%level%"), None);
+    assert_eq!("300", format(&formatter, &Record::default().build()));
+}
+
+#[test]
+fn testLevelPlaceholderUsesRfc5424LevelWhenOptedIn() {
+    let mut formatter = LineFormatter::new(Some("%level%"), None);
+    formatter.normalizer_mut().use_rfc5424_level(true);
+    assert_eq!("4", format(&formatter, &Record::default().build()));
+
+    formatter.normalizer_mut().use_rfc5424_level(false);
+    assert_eq!("300", format(&formatter, &Record::default().build()));
+}
+
+#[test]
+fn testPlaceholdersInMessageAreNotReplaced() {
+    let formatter = LineFormatter::new(Some("%message% %context% %extra%"), None);
+    let record = Record {
+        message: "where title like '%channel%' or body like '%context%' or tag like '%context.ip'",
+        context: array([("ip", "1.2.3.4".into())]),
+        extra: array([("url", "/login?next=%2Fadmin".into())]),
+        ..Record::default()
+    };
+    assert_eq!(
+        r#"where title like '%channel%' or body like '%context%' or tag like '%context.ip' {"ip":"1.2.3.4"} {"url":"/login?next=%2Fadmin"}"#,
+        format(&formatter, &record.build())
+    );
+}
+
+#[test]
+fn testPlaceholdersInContextAndExtraValuesAreNotReplaced() {
+    let formatter = LineFormatter::new(
+        Some("%context.a% | %extra.b% | %context% | %level_name%"),
+        None,
+    );
+    let record = Record {
+        context: array([
+            ("a", "%level_name% %extra.b%".into()),
+            ("c", "%context.missing%".into()),
+        ]),
+        extra: array([("b", "%message%".into())]),
+        ..Record::default()
+    };
+    assert_eq!(
+        r#"%level_name% %extra.b% | %message% | {"c":"%context.missing%"} | WARNING"#,
+        format(&formatter, &record.build())
+    );
+}
+
+#[test]
+fn testLeftoverPlaceholdersAreRemovedFromTheFormatOnly() {
+    let formatter = LineFormatter::new(
+        Some("%context.missing%[%message%]%extra.missing% 100%%context.foo%"),
+        None,
+    );
+    let record = Record {
+        message: "see %context.missing%",
+        context: array([("foo", "bar".into())]),
+        ..Record::default()
+    };
+    assert_eq!(
+        "[see %context.missing%] 100%bar",
+        format(&formatter, &record.build())
+    );
+}
+
+#[test]
+fn testFormatChangedAfterConstructionIsUsed() {
+    let mut formatter = LineFormatter::new(Some("%message%"), None);
+    let record = Record {
+        message: "foo",
+        ..Record::default()
+    }
+    .build();
+    assert_eq!("foo", format(&formatter, &record));
+
+    formatter.set_format("%level_name%: %message%");
+    assert_eq!("WARNING: foo", format(&formatter, &record));
 }

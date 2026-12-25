@@ -8,6 +8,7 @@ use php_value::object::EnumCase;
 use php_value::{PhpString, Thrown, Value};
 
 use super::ProcessorInterface;
+use crate::formatter::normalizer_formatter;
 use crate::{JsonSerializableDateTimeImmutable, LogRecord, utils};
 
 /// `new PsrLogMessageProcessor($dateFormat, $removeUsedContextFields)`.
@@ -31,23 +32,28 @@ impl PsrLogMessageProcessor {
 
     /// The text that replaces a placeholder for `value`.
     fn replacement(&self, value: &Value) -> Result<Vec<u8>, Thrown> {
+        if let Value::Object(object) = value
+            && let Some(date) = JsonSerializableDateTimeImmutable::of(value)
+                .map(|date| date.date().clone())
+                .or_else(|| object::date_of(value))
+        {
+            // Dates with a __toString use it when no format was asked for:
+            // Monolog's follow the useMicroseconds flag that way.
+            if self.date_format.is_none() {
+                if let Some(date) = JsonSerializableDateTimeImmutable::of(value) {
+                    return Ok(date.to_string().into_bytes());
+                }
+                if let Some(text) = normalizer_formatter::to_string(object.as_ref()) {
+                    return Ok(text?.as_bytes().to_vec());
+                }
+            }
+            let format = self.date_format.as_deref().unwrap_or(Self::SIMPLE_DATE);
+            return Ok(date.format(format).into_bytes());
+        }
         if !matches!(value, Value::Resource(_))
             && let Some(text) = value.to_php_string_or_stringable()
         {
             return Ok(text.as_bytes().to_vec());
-        }
-        if let Some(date) = JsonSerializableDateTimeImmutable::of(value) {
-            // Monolog's dates use __toString when no format was asked
-            // for, so that they follow the useMicroseconds flag.
-            return Ok(self
-                .date_format
-                .as_ref()
-                .map_or_else(|| date.to_string(), |format| date.format(format))
-                .into_bytes());
-        }
-        if let Some(date) = object::date_of(value) {
-            let format = self.date_format.as_deref().unwrap_or(Self::SIMPLE_DATE);
-            return Ok(date.format(format).into_bytes());
         }
         Ok(match value {
             Value::Object(o) => {

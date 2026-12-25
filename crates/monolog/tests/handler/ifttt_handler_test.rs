@@ -1,5 +1,5 @@
 //! `IFTTTHandler` has no upstream test. The request is checked against
-//! the one monolog/monolog 3.12.1 made on PHP 8.4.27
+//! the one monolog/monolog 3.14.0 made on PHP 8.4.27
 //! (`oracle/recorders/http_handlers.php`).
 //!
 //! Upstream: none

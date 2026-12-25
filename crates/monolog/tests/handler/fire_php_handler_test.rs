@@ -1,4 +1,4 @@
-//! FirePHPHandlerTest.php at monolog/monolog d7059e4c. The test
+//! FirePHPHandlerTest.php at monolog/monolog e371dd28. The test
 //! subclass's `sendHeader()` and `isWebRequest()` are a
 //! [`RecordingRequest`]; the static state belongs to a thread, so each
 //! test resets that of its own.

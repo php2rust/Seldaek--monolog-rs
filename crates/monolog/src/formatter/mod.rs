@@ -21,7 +21,7 @@ mod loggly_formatter;
 mod logmatic_formatter;
 mod logstash_formatter;
 mod mongodb_formatter;
-mod normalizer_formatter;
+pub(crate) mod normalizer_formatter;
 mod redacting_formatter;
 mod scalar_formatter;
 mod syslog_formatter;

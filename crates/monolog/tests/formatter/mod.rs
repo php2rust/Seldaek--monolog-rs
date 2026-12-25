@@ -9,6 +9,7 @@ mod flowdock_formatter_test;
 mod fluentd_formatter_test;
 mod gelf_message_formatter_test;
 mod google_cloud_logging_formatter_test;
+mod html_formatter_test;
 mod json_formatter_test;
 mod line_formatter_test;
 mod loggly_formatter_test;

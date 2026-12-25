@@ -1,4 +1,4 @@
-//! WhatFailureGroupHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! WhatFailureGroupHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/WhatFailureGroupHandlerTest.php

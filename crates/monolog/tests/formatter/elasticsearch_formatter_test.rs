@@ -1,4 +1,4 @@
-//! ElasticsearchFormatterTest.php at monolog/monolog d7059e4c.
+//! ElasticsearchFormatterTest.php at monolog/monolog e371dd28.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/ElasticsearchFormatterTest.php
 

@@ -1,4 +1,4 @@
-//! SyslogUdpHandlerTest.php at monolog/monolog d7059e4c.
+//! SyslogUdpHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! PHPUnit mocks `UdpSocket::write()`; here a socket records each
 //! write. The tests that read the protected `$socket` and `$maxLength`
@@ -15,8 +15,10 @@ use monolog::handler::syslog_udp::{SyslogSocket, UdpSocket};
 use monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, SyslogUdpHandler, SyslogUdpOptions,
 };
-use monolog::{Level, LogRecord};
+use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
+use php_date::DateTimeImmutable;
 use php_value::Thrown;
+use rstest::rstest;
 
 use crate::support::{IdentityFormatter, Record, date};
 
@@ -116,18 +118,47 @@ fn testSplitWorksOnEmptyMsg() {
     assert_eq!(Vec::<(String, String)>::new(), written(&handler, ""));
 }
 
+/// What a handler with RFC 3164 headers and the identity formatter writes
+/// for a record of this time.
+fn written_rfc3164(datetime: &str, message: &'static str) -> Vec<(String, String)> {
+    let handler = authpriv(SyslogUdpHandler::RFC3164, None);
+    handler.set_formatter(Arc::new(IdentityFormatter)).unwrap();
+    let socket = Arc::new(RecordingSocket::default());
+    handler.set_socket(socket.clone());
+    let datetime = DateTimeImmutable::new(datetime, None).unwrap();
+    let record = Record {
+        message,
+        datetime: Some(JsonSerializableDateTimeImmutable::from_date(true, datetime)),
+        ..Record::default()
+    };
+    handler.handle(record.build()).unwrap();
+    socket.writes.lock().unwrap().clone()
+}
+
+/// The RFC 3164 header of a warning.
+fn header_rfc3164(timestamp: &str) -> String {
+    format!("<84>{timestamp} {} php[{}]: ", hostname(), process::id())
+}
+
 #[test]
 fn testRfc() {
-    let handler = authpriv(SyslogUdpHandler::RFC3164, None);
-    handler.set_formatter(Arc::new(ChromePHPFormatter)).unwrap();
-    let header = format!(
-        "<84>Jan 07 12:34:56 {} php[{}]: ",
-        hostname(),
-        process::id()
-    );
     assert_eq!(
-        expected(&["lol", "hej", "lol", "unknown", "warn"], &header),
-        written(&handler, "hej\nlol")
+        expected(&["hej", "lol"], &header_rfc3164("Jan  7 12:34:56")),
+        written_rfc3164("2014-01-07 12:34:56+00:00", "hej\nlol")
+    );
+}
+
+#[rstest]
+#[case::single_digit_day("2014-08-07 12:34:56+00:00", "Aug  7 12:34:56")]
+#[case::two_digit_day("2014-08-17 02:04:06+00:00", "Aug 17 02:04:06")]
+#[case::in_the_record_timezone("2014-01-01 01:00:00+02:00", "Jan  1 01:00:00")]
+fn testRfc3164PadsTheDayOfTheMonthWithASpace(
+    #[case] datetime: &str,
+    #[case] expected_timestamp: &str,
+) {
+    assert_eq!(
+        expected(&["hej"], &header_rfc3164(expected_timestamp)),
+        written_rfc3164(datetime, "hej")
     );
 }
 

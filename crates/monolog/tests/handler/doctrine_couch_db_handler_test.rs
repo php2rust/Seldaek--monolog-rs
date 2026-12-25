@@ -1,4 +1,4 @@
-//! DoctrineCouchDBHandlerTest.php at monolog/monolog d7059e4c. The
+//! DoctrineCouchDBHandlerTest.php at monolog/monolog e371dd28. The
 //! mocked `CouchDBClient` is a test client that keeps its
 //! `postDocument()` calls.
 //!

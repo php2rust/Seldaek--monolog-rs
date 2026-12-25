@@ -1,4 +1,4 @@
-//! Port of monolog/monolog 3.12.1: the `Logger`, its records and levels,
+//! Port of monolog/monolog 3.14.0: the `Logger`, its records and levels,
 //! the handler and formatter contracts, and the first handlers and
 //! formatters. See README.md for the contract; nothing outside it is
 //! claimed.

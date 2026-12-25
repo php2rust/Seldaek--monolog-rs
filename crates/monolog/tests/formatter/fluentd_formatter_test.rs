@@ -1,4 +1,4 @@
-//! FluentdFormatterTest.php at monolog/monolog d7059e4c.
+//! FluentdFormatterTest.php at monolog/monolog e371dd28.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/FluentdFormatterTest.php
 
@@ -40,5 +40,17 @@ fn testFormatWithTag() {
     assert_eq!(
         r#"["test.error",0,{"message":"test","context":[],"extra":[]}]"#,
         FluentdFormatter::new(true).format_message(&record).unwrap()
+    );
+}
+
+#[test]
+fn testFormatUsesRfc5424LevelWhenOptedIn() {
+    let mut formatter = FluentdFormatter::default();
+    formatter.use_rfc5424_level(true);
+    assert_eq!(
+        r#"["test",0,{"message":"test","context":[],"extra":[],"level":4,"level_name":"WARNING"}]"#,
+        formatter
+            .format_message(&record_at_epoch(Level::Warning))
+            .unwrap()
     );
 }

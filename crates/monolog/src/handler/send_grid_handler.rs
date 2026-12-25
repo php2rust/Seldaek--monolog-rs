@@ -134,7 +134,7 @@ impl MailHandler for SendGridHandler {
                 Value::Array(PhpArray::list([single("email", recipient.as_str().into())])),
             )
         }));
-        let content_type = if mail_handler::is_html_body(content) {
+        let content_type = if mail_handler::is_html_body(self, content)? {
             "text/html"
         } else {
             "text/plain"

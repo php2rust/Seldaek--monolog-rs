@@ -246,7 +246,7 @@ impl SymfonyMailerHandler {
             let subject = ops::to_string(&formatter.format(highest)?)?;
             message = message.subject(String::from_utf8_lossy(subject.as_bytes()));
         }
-        message = if mail_handler::is_html_body(content) {
+        message = if mail_handler::is_html_body(self, content)? {
             message.html(content)
         } else {
             message.text(content)

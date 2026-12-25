@@ -43,6 +43,7 @@ impl FormatterInterface for ScalarFormatter {
         for (key, value) in record.to_array().iter() {
             result.insert(key.clone(), self.to_scalar(value)?);
         }
+        result.insert("level", self.normalizer.level_field(record.level).into());
         Ok(Value::Array(result))
     }
 

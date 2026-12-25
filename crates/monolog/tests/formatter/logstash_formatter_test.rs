@@ -1,4 +1,4 @@
-//! LogstashFormatterTest.php at monolog/monolog d7059e4c.
+//! LogstashFormatterTest.php at monolog/monolog e371dd28.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/LogstashFormatterTest.php
 
@@ -145,6 +145,23 @@ fn testFormatWithLatin9Data() {
             get(&message, "type"),
             get(&message, "host"),
             section(&message, "extra", "user_agent"),
+        )
+    );
+}
+
+#[test]
+fn testRfc5424LevelOptInAddsSeverityWithoutRewritingMonologLevel() {
+    let mut formatter = LogstashFormatter::new("test", Some("hostname"), "extra", "context");
+    formatter.normalizer_mut().use_rfc5424_level(true);
+    let message = format(&formatter, &log_record(PhpArray::new(), PhpArray::new()));
+    assert_eq!(
+        (
+            Value::from(Level::Error.value()),
+            Value::from(Level::Error.to_rfc5424_level())
+        ),
+        (
+            get(&message, "monolog_level"),
+            get(&message, "rfc5424_level")
         )
     );
 }

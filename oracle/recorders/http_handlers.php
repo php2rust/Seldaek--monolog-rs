@@ -1,5 +1,5 @@
 <?php declare(strict_types=1);
-// The requests that monolog/monolog 3.12.1's IFTTT, Loggly, SendGrid and
+// The requests that monolog/monolog 3.14.0's IFTTT, Loggly, SendGrid and
 // Cube handlers make, for crates/monolog/tests/handler/http_handlers_test.rs.
 // It needs monolog/monolog with its vendor directory in /app, and the
 // sockets extension (`docker-php-ext-install sockets`). curl_setopt(),
@@ -116,11 +116,14 @@ namespace {
         $handler->setFormatter(new LineFormatter('%message%'));
         $handler->handle(record(Level::Error, 'plain text'));
     });
-    $cases['sendgrid_html'] = requests(function () {
-        $handler = new SendGridHandler('user', 'apikey', 'from@example.com', 'to@example.com', 'Subject', Level::Error, true, 'api.eu.sendgrid.com');
-        $handler->setFormatter(new LineFormatter('%message%'));
-        $handler->handleBatch([record(Level::Critical, '<b>html</b>'), record(Level::Error, 'second')]);
-    });
+    // the format decides the content type, not what the message starts with
+    foreach (['sendgrid_html' => '<p>%message%</p>', 'sendgrid_html_message' => '%message%'] as $name => $format) {
+        $cases[$name] = requests(function () use ($format) {
+            $handler = new SendGridHandler('user', 'apikey', 'from@example.com', 'to@example.com', 'Subject', Level::Error, true, 'api.eu.sendgrid.com');
+            $handler->setFormatter(new LineFormatter($format));
+            $handler->handleBatch([record(Level::Critical, '<b>html</b>'), record(Level::Error, 'second')]);
+        });
+    }
 
     $cases['cube_http'] = requests(function () {
         $handler = new CubeHandler('http://localhost:1080');

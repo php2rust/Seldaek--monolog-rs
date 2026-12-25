@@ -287,10 +287,18 @@ impl TelegramBotHandler {
         if html && message.len() > Self::MAX_MESSAGE_LENGTH {
             return split_html_message(message, Self::MAX_MESSAGE_LENGTH);
         }
-        message
-            .chunks(Self::MAX_MESSAGE_LENGTH)
-            .map(<[u8]>::to_vec)
-            .collect()
+        let mut chunks = Vec::new();
+        let mut rest = message;
+        while !rest.is_empty() {
+            // cut at a character boundary so no chunk ends in the middle of a multibyte character
+            let mut chunk = utils::substr(rest, 0, Some(Self::MAX_MESSAGE_LENGTH));
+            if chunk.is_empty() {
+                chunk = &rest[..rest.len().min(Self::MAX_MESSAGE_LENGTH)];
+            }
+            chunks.push(chunk.to_vec());
+            rest = &rest[chunk.len()..];
+        }
+        chunks
     }
 
     #[expect(

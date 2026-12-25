@@ -1,4 +1,4 @@
-//! RedisPubSubHandlerTest.php at monolog/monolog d7059e4c. The Predis
+//! RedisPubSubHandlerTest.php at monolog/monolog e371dd28. The Predis
 //! and phpredis mocks are one `redis_test::MockRedisConnection`, which
 //! checks the commands the handler sends.
 //!

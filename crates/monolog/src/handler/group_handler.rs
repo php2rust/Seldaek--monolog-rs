@@ -27,7 +27,7 @@ enum OnError {
     /// `WhatFailureGroupHandler`: the error is ignored.
     Ignore,
     /// `FallbackGroupHandler`: the next handler is tried; the first that
-    /// succeeds ends the loop.
+    /// takes the record ends the loop.
     Fallback,
 }
 
@@ -67,15 +67,10 @@ impl Group {
     }
 
     /// Runs `call` on each handler as `on_error` says.
-    fn each(
-        &self,
-        mut call: impl FnMut(&SharedHandler) -> Result<(), Thrown>,
-    ) -> Result<(), Thrown> {
+    fn each(&self, call: impl Fn(&SharedHandler) -> Result<(), Thrown>) -> Result<(), Thrown> {
         for handler in &self.handlers {
-            match (call(handler), self.on_error) {
-                (Ok(()), OnError::Fallback) => break,
-                (Err(e), OnError::Throw) => return Err(e),
-                _ => {}
+            if let (Err(e), OnError::Throw) = (call(handler), self.on_error) {
+                return Err(e);
             }
         }
         Ok(())
@@ -85,7 +80,15 @@ impl Group {
         if self.base.has_processors() {
             record = self.base.process_record(record)?;
         }
-        self.each(|handler| handler.handle(record.clone()).map(drop))?;
+        if self.on_error == OnError::Fallback {
+            for handler in &self.handlers {
+                if handler.is_handling(&record) && handler.handle(record.clone()).is_ok() {
+                    break;
+                }
+            }
+        } else {
+            self.each(|handler| handler.handle(record.clone()).map(drop))?;
+        }
         Ok(!self.bubble)
     }
 
@@ -96,7 +99,28 @@ impl Group {
                 .map(|record| self.base.process_record(record))
                 .collect::<Result<_, _>>()?;
         }
+        if self.on_error == OnError::Fallback {
+            self.handle_batch_with_fallback(records);
+            return Ok(());
+        }
         self.each(|handler| handler.handle_batch(records.clone()))
+    }
+
+    /// `FallbackGroupHandler::handleBatch()`: each handler gets the records
+    /// that it handles and that no handler before it took.
+    fn handle_batch_with_fallback(&self, mut records: Vec<LogRecord>) {
+        for handler in &self.handlers {
+            let (batch, others): (Vec<_>, Vec<_>) = records
+                .iter()
+                .cloned()
+                .partition(|record| handler.is_handling(record));
+            if !batch.is_empty() && handler.handle_batch(batch).is_ok() {
+                records = others;
+                if records.is_empty() {
+                    break;
+                }
+            }
+        }
     }
 
     fn reset(&self) {
@@ -200,7 +224,8 @@ group_handler!(
 
 group_handler!(
     /// `new FallbackGroupHandler($handlers, $bubble)`: the handlers are
-    /// tried in order until one takes the record without an error.
+    /// tried in order until one that handles the record's level takes it
+    /// without an error.
     FallbackGroupHandler,
     OnError::Fallback
 );

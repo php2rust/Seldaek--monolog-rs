@@ -212,6 +212,20 @@ impl Level {
         }
     }
 
+    /// `fromRFC5424Level($level)`: another severity than 0 to 7 is an
+    /// `InvalidArgumentException`.
+    pub fn from_rfc5424_level(level: i64) -> Result<Self, Thrown> {
+        Self::from_rfc5424(level).ok_or_else(|| {
+            Thrown::new(
+                "InvalidArgumentException",
+                format!(
+                    "RFC 5424 level \"{level}\" is not defined, use one of: 0, 1, 2, 3, 4, 5, 6, 7"
+                ),
+                0,
+            )
+        })
+    }
+
     /// The level of an RFC 5424 severity (0 to 7), as `Logger::log()` and
     /// `addRecord()` read an integer level first.
     pub(crate) const fn from_rfc5424(value: i64) -> Option<Self> {
@@ -302,13 +316,15 @@ impl LevelSpec {
 }
 
 /// `'Level "'.$level.'" is not defined, use one of: '.implode(', ',
-/// Level::NAMES + Level::VALUES)`. The array union keeps the names only.
+/// [...Level::NAMES, ...Level::VALUES])`.
 fn not_defined(level: &str) -> Thrown {
+    let names = Level::NAMES.map(str::to_owned);
+    let values = Level::CASES.map(|level| level.value().to_string());
     Thrown::new(
         "Psr\\Log\\InvalidArgumentException",
         format!(
             "Level \"{level}\" is not defined, use one of: {}",
-            Level::NAMES.join(", ")
+            [names, values].concat().join(", ")
         ),
         0,
     )

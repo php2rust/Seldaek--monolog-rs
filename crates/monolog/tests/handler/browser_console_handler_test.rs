@@ -1,4 +1,4 @@
-//! BrowserConsoleHandlerTest.php at monolog/monolog d7059e4c. The
+//! BrowserConsoleHandlerTest.php at monolog/monolog e371dd28. The
 //! records belong to a thread, so each test empties those of its own.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/BrowserConsoleHandlerTest.php

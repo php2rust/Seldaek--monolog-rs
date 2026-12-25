@@ -1,4 +1,4 @@
-//! ErrorHandlerTest.php at monolog/monolog 3.12.1. Errors are raised
+//! ErrorHandlerTest.php at monolog/monolog 3.14.0. Errors are raised
 //! with `php_error::trigger_error()`; each test runs on its own thread,
 //! which has its own error handlers, as a PHP test has its own process
 //! state. Panic hooks are process-wide, so the tests that set one take a
@@ -335,4 +335,55 @@ fn panic_is_logged_as_uncaught_exception() {
 #[case::e_all(E_ALL, "Unknown PHP error")]
 fn testCodeToString(#[case] code: i64, #[case] expected: &str) {
     assert_eq!(ErrorHandler::code_to_string(code), expected);
+}
+
+/// The scripts of `provideFatalErrors()`: whether an error handler that
+/// handles all errors is installed, a user error, a fatal error.
+#[rstest]
+#[case::user_error(false, true, false, &["Fatal Error (E_USER_ERROR): Foo"])]
+#[case::handled_user_error(true, true, false, &["Fatal Error (E_USER_ERROR): Foo"])]
+#[case::fatal_error(
+    false,
+    false,
+    true,
+    &["Fatal Error (E_COMPILE_ERROR): Class Bar cannot extend interface Foo"]
+)]
+#[case::fatal_error_after_a_handled_user_error(
+    true,
+    true,
+    true,
+    &[
+        "Fatal Error (E_COMPILE_ERROR): Class Bar cannot extend interface Foo",
+        "Fatal Error (E_USER_ERROR): Foo",
+    ]
+)]
+fn testFatalHandlerLogsEachFatalErrorOnce(
+    #[case] previous_handler: bool,
+    #[case] user_error: bool,
+    #[case] fatal_error: bool,
+    #[case] expected: &[&str],
+) {
+    php_error::set_error_reporting(E_ALL & !E_DEPRECATED);
+    if previous_handler {
+        php_error::set_error_handler(Some(phpunit_handler()), E_ALL);
+    }
+    let (logger, handler) = logger();
+    let error_handler = ErrorHandler::new(logger);
+    error_handler.register_error_handler(BTreeMap::new(), true, -1, true);
+    error_handler.register_fatal_handler(None, 20);
+
+    if user_error {
+        trigger_nested_error(E_USER_ERROR);
+    }
+    if fatal_error {
+        php_error::fatal_error(E_COMPILE_ERROR, "Class Bar cannot extend interface Foo");
+    }
+    error_handler.handle_fatal_error();
+
+    let messages: Vec<String> = handler
+        .get_records()
+        .into_iter()
+        .map(|record| record.message)
+        .collect();
+    assert_eq!(expected, messages);
 }

@@ -1,4 +1,4 @@
-//! SlackRecordTest.php at monolog/monolog d7059e4c.
+//! SlackRecordTest.php at monolog/monolog e371dd28.
 //!
 //! PHP's constructor takes eight arguments; [`slack_record`] builds the
 //! record the same way with the setters.
@@ -459,6 +459,36 @@ fn testExcludeExtraAndContextFields() {
     .unwrap();
     // PHP checks only the first expected field (the loop breaks).
     let expected = field("Info", "```{\n    \"author\": \"Jordi\"\n}```".into());
+    let Value::Array(fields) = fields(&data) else {
+        panic!("no fields");
+    };
+    assert!(fields.values().any(|field| *field == expected));
+}
+
+#[test]
+fn testExcludeFieldsIgnoresPathsThroughNonArrayValues() {
+    let record = Record {
+        context: array([("info", "monolog".into())]),
+        ..Record::default()
+    }
+    .build();
+    let data = slack_record(
+        None,
+        None,
+        true,
+        None,
+        false,
+        true,
+        &["datetime.foo", "message.0", "context.info.0"],
+        None,
+    )
+    .get_slack_data(&record)
+    .unwrap();
+    assert_eq!(
+        Value::from("test"),
+        at(&data, &[s("attachments"), Key::Int(0), s("fallback")])
+    );
+    let expected = field("Info", "monolog".into());
     let Value::Array(fields) = fields(&data) else {
         panic!("no fields");
     };

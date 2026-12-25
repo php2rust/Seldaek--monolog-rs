@@ -1,4 +1,4 @@
-//! LoggerTest.php at monolog/monolog d7059e4c. Names and assertions are
+//! LoggerTest.php at monolog/monolog e371dd28. Names and assertions are
 //! PHPUnit's. PHPUnit mocks are small handlers that count their calls.
 //! `testSetHandlers`' keyed array is a list here (Rust has no keys).
 //!
@@ -14,7 +14,7 @@ use monolog::handler::{
 use monolog::processor::{self, ProcessorInterface, UidProcessor};
 use monolog::{
     ClockInterface, ClockNow, ExceptionHandler, JsonSerializableDateTimeImmutable, Level,
-    LogRecord, Logger, SharedHandler, SharedProcessor,
+    LevelSpec, LogRecord, Logger, SharedHandler, SharedProcessor,
 };
 use php_date::{DateTimeImmutable, DateTimeZone, date_default_timezone_set};
 use php_value::{PhpArray, Thrown};
@@ -945,5 +945,22 @@ fn testReset() {
                 reset(vec![true, true, true]),
             ]
         )
+    );
+}
+
+#[rstest]
+#[case::unknown_name("foo".into(), "foo")]
+#[case::unknown_numeric_string("42".into(), "42")]
+#[case::unknown_integer(42_i64.into(), "42")]
+fn testToMonologLevelListsAllLevelNamesAndValuesForUndefinedLevel(
+    #[case] level: LevelSpec,
+    #[case] level_in_message: &str,
+) {
+    let thrown = Logger::to_monolog_level(level).unwrap_err();
+    assert_eq!(
+        format!(
+            "Level \"{level_in_message}\" is not defined, use one of: DEBUG, INFO, NOTICE, WARNING, ERROR, CRITICAL, ALERT, EMERGENCY, 100, 200, 250, 300, 400, 500, 550, 600"
+        ),
+        thrown.message.to_string()
     );
 }

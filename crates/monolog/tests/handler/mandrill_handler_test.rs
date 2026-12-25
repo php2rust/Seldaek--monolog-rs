@@ -35,7 +35,7 @@ fn client() -> Arc<RecordingClient> {
 }
 
 /// A Mandrill handler on `client` that formats records as their message.
-fn handler(client: &Arc<RecordingClient>) -> MandrillHandler {
+fn handler(client: &Arc<RecordingClient>, format: &str) -> MandrillHandler {
     let handler = MandrillHandler::with_client(
         "apikey",
         template(),
@@ -45,7 +45,7 @@ fn handler(client: &Arc<RecordingClient>) -> MandrillHandler {
     )
     .unwrap();
     handler
-        .set_formatter(Arc::new(LineFormatter::new(Some("%message%"), None)))
+        .set_formatter(Arc::new(LineFormatter::new(Some(format), None)))
         .unwrap();
     handler
 }
@@ -68,15 +68,20 @@ fn sent(client: &RecordingClient) -> (String, bool, bool, String) {
 }
 
 #[rstest]
-#[case::text("plain text", "Content-Type: text/plain; charset=utf-8")]
-#[case::html("<b>html</b>", "Content-Type: text/html; charset=utf-8")]
+#[case::text("%message%", "Content-Type: text/plain; charset=utf-8", "plain text")]
+#[case::html(
+    "<b>%message%",
+    "Content-Type: text/html; charset=utf-8",
+    "<b>plain text"
+)]
 fn mandrill_posts_the_raw_message(
     client: Arc<RecordingClient>,
-    #[case] message: &'static str,
+    #[case] format: &str,
     #[case] content_type: &str,
+    #[case] body: &str,
 ) {
-    handler(&client)
-        .handle(get_record(Level::Error, message))
+    handler(&client, format)
+        .handle(get_record(Level::Error, "plain text"))
         .unwrap();
     let (url, key, async_, raw) = sent(&client);
     assert_eq!(
@@ -87,7 +92,7 @@ fn mandrill_posts_the_raw_message(
             raw.contains(content_type),
             raw.contains("Subject: Alert"),
             raw.contains("Date: "),
-            raw.trim_end().ends_with(message),
+            raw.trim_end().ends_with(body),
         ),
         (
             "https://mandrillapp.com/api/1.0/messages/send-raw.json",

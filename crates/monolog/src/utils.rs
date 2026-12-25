@@ -402,20 +402,42 @@ fn export_string(s: &PhpString, out: &mut Vec<u8>) {
     out.push(b'\'');
 }
 
-/// `htmlspecialchars($string, ENT_NOQUOTES, 'UTF-8')`: `& < >` as
-/// `&amp; &lt; &gt;`, and `''` for a string that is not valid UTF-8.
+/// `htmlspecialchars($string, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8')`.
+///
+/// An invalid sequence becomes one U+FFFD. It has as many bytes as its
+/// first byte asks for, up to the next ASCII or first byte (seen in PHP 8.4
+/// with every mix of such bytes).
 pub fn htmlspecialchars_noquotes(string: &[u8]) -> Vec<u8> {
-    if str::from_utf8(string).is_err() {
-        return Vec::new();
-    }
     let mut out = Vec::with_capacity(string.len());
-    for &byte in string {
-        match byte {
-            b'&' => out.extend_from_slice(b"&amp;"),
-            b'<' => out.extend_from_slice(b"&lt;"),
-            b'>' => out.extend_from_slice(b"&gt;"),
-            _ => out.push(byte),
+    let mut rest = string;
+    while let Some(&first) = rest.first() {
+        let length = match first {
+            0xc2..=0xdf => 2,
+            0xe0..=0xef => 3,
+            0xf0..=0xf4 => 4,
+            _ => 1,
+        };
+        let character = rest
+            .get(..length)
+            .filter(|bytes| str::from_utf8(bytes).is_ok());
+        match character {
+            Some(b"&") => out.extend_from_slice(b"&amp;"),
+            Some(b"<") => out.extend_from_slice(b"&lt;"),
+            Some(b">") => out.extend_from_slice(b"&gt;"),
+            Some(bytes) => out.extend_from_slice(bytes),
+            None => out.extend_from_slice("\u{FFFD}".as_bytes()),
         }
+        let taken = if character.is_some() {
+            length
+        } else {
+            rest.iter()
+                .take(length)
+                .skip(1)
+                .take_while(|&&byte| !matches!(byte, 0..=0x7F | 0xC2..=0xF4))
+                .count()
+                + 1
+        };
+        rest = &rest[taken..];
     }
     out
 }

@@ -1,4 +1,4 @@
-//! PHPConsoleHandlerTest.php at monolog/monolog 3.12.1. PHP mocks the
+//! PHPConsoleHandlerTest.php at monolog/monolog 3.14.0. PHP mocks the
 //! connector and its dispatchers; here the connector is a real one for a
 //! request from an active PHP Console client, and the tests read the
 //! messages it keeps and its state. The helper registration and the

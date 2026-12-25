@@ -14,7 +14,6 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::{fmt, process};
 
-use php_date::DateTimeZone;
 use php_value::{Thrown, Value, ops};
 
 use super::AbstractHandler;
@@ -181,10 +180,13 @@ impl SyslogUdpHandler {
         let pid = process::id();
         let hostname = gethostname::gethostname().to_string_lossy().into_owned();
         if self.rfc == Self::RFC3164 {
-            let date = datetime
-                .date()
-                .set_timezone(&DateTimeZone::utc())
-                .format("M d H:i:s");
+            // RFC 3164 timestamps have no zone and receivers read them as
+            // local time, so they follow the record's time zone. A day
+            // below 10 is padded with a space, not a zero.
+            let mut date = datetime.format("M d H:i:s");
+            if date[4..].starts_with('0') {
+                date.replace_range(4..5, " ");
+            }
             return format!("<{priority}>{date} {hostname} {}[{pid}]: ", self.ident);
         }
         let format = if self.rfc == Self::RFC5424E {

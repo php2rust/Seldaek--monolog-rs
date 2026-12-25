@@ -313,7 +313,10 @@ impl SocketHandler {
             let Some(resource) = state.resource.as_mut() else {
                 break;
             };
+            // PHP leaves the stream's timed_out flag set after a write times
+            // out, so a failed socket is closed and the next write reconnects
             let Some(chunk) = resource.write(&data[sent..]) else {
+                state.resource = None;
                 return Err(Thrown::new(
                     "RuntimeException",
                     "Could not write to socket",
@@ -322,6 +325,7 @@ impl SocketHandler {
             };
             sent += chunk;
             if resource.timed_out() == Some(true) {
+                state.resource = None;
                 return Err(Thrown::new("RuntimeException", "Write timed-out", 0));
             }
             if Self::writing_is_timed_out(state, sent) {

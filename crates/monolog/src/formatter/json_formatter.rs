@@ -117,11 +117,14 @@ impl Normalize for JsonFormatter {
         &self.normalizer
     }
 
-    /// `JsonFormatter::normalize()`: scalars as they are (`json_encode()`
-    /// handles INF and NAN), `JsonSerializable` objects kept for
+    /// `JsonFormatter::normalize()`: scalars as they are, but INF and NAN
+    /// as text (JSON has neither), `JsonSerializable` objects kept for
     /// `json_encode()`, `Stringable` objects as their string.
     fn normalize(&self, data: &Value, depth: i64) -> Result<Value, Thrown> {
         match data {
+            Value::Float(f) if !f.is_finite() => {
+                return normalizer_formatter::normalize(&self.normalizer, data, depth);
+            }
             Value::Null | Value::Bool(_) | Value::Int(_) | Value::Float(_) | Value::String(_) => {
                 return Ok(data.clone());
             }
@@ -142,19 +145,17 @@ impl Normalize for JsonFormatter {
                 if object.json_serialize().is_some() {
                     return Ok(data.clone());
                 }
+                if let Some(name) = normalizer_formatter::unit_enum_name(object.as_ref()) {
+                    return Ok(name.into());
+                }
                 if let Some(string) = normalizer_formatter::to_string(object.as_ref()) {
                     return Ok(string.map_or_else(|_| Value::from(object.class()), Value::String));
                 }
                 if object.class() == normalizer_formatter::INCOMPLETE_CLASS {
-                    // `new \ArrayObject($data)`: json_encode() writes its
-                    // public properties.
-                    let properties = object
-                        .properties()
-                        .iter()
-                        .filter(|(key, _)| !key.bytes().starts_with(b"\0"))
-                        .map(|(key, value)| (key.clone(), value.clone()))
-                        .collect();
-                    return Ok(StdClass::object(properties));
+                    // `new \ArrayObject(get_object_vars($data))`
+                    return Ok(StdClass::object(normalizer_formatter::object_vars(
+                        object.as_ref(),
+                    )));
                 }
                 Ok(data.clone())
             }

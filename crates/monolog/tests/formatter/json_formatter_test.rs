@@ -1,4 +1,4 @@
-//! JsonFormatterTest.php at monolog/monolog d7059e4c. Names and
+//! JsonFormatterTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's; PHP's `json_encode($record->toArray(),
 //! JSON_FORCE_OBJECT)` is written out.
 //!
@@ -6,11 +6,13 @@
 
 use monolog::formatter::{BatchMode, FormatterInterface, JsonFormatter, NormalizerFormatter};
 use monolog::throwable::ThrowableObject;
-use monolog::{Level, LogRecord};
-use php_value::object::{GenericObject, StringableObject};
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, stream};
+use monolog::{Level, LogRecord, php_error};
+use php_value::object::{EnumCase, GenericObject, StringableObject};
+use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, ops, stream};
 
-use crate::support::{FailingToString, Record, array, date, incomplete_object};
+use crate::support::{
+    FailingToString, Record, array, date, get, get_record, incomplete_object, json_decode,
+};
 
 fn expected(record: &LogRecord) -> String {
     format!(
@@ -436,5 +438,145 @@ fn testNormalizeHandleExceptionInToString() {
             "{\"message\":\"bar\",\"context\":{\"object\":\"Monolog\\\\Formatter\\\\TestJsonNormWithFailingToString\"},\"level\":500,\"level_name\":\"CRITICAL\",\"channel\":\"test\",\"datetime\":\"2025-05-19T00:00:00+00:00\",\"extra\":{}}\n"
         ),
         formatter.format(&record).unwrap()
+    );
+}
+
+#[test]
+fn testFormatUsesRfc5424LevelWhenOptedIn() {
+    let mut formatter = JsonFormatter::new(BatchMode::Json, false);
+    formatter.normalizer_mut().use_rfc5424_level(true);
+    let record = Record::default().build();
+
+    let decoded = json_decode(&formatter.format_json(&record).unwrap());
+    assert_eq!(Value::Int(4), get(&decoded, "level"));
+    assert_eq!(Value::from("WARNING"), get(&decoded, "level_name"));
+
+    let batch = formatter
+        .format_batch(&[
+            get_record(Level::Debug, "test"),
+            get_record(Level::Emergency, "test"),
+        ])
+        .unwrap();
+    let batch = json_decode(&ops::to_string(&batch).unwrap().to_string_lossy());
+    let levels: Vec<Value> = batch
+        .values()
+        .map(|record| match record {
+            Value::Array(record) => get(record, "level"),
+            other => other.clone(),
+        })
+        .collect();
+    assert_eq!(vec![Value::Int(7), Value::Int(0)], levels);
+
+    formatter.normalizer_mut().use_rfc5424_level(false);
+    let decoded = json_decode(&formatter.format_json(&record).unwrap());
+    assert_eq!(Value::Int(300), get(&decoded, "level"));
+}
+
+/// `new class implements JsonSerializable`, whose `jsonSerialize()` throws.
+#[derive(Debug)]
+struct FailingJsonSerialize;
+
+impl PhpObject for FailingJsonSerialize {
+    fn class(&self) -> &'static str {
+        "JsonSerializable@anonymous"
+    }
+
+    fn properties(&self) -> PhpArray {
+        PhpArray::new()
+    }
+
+    fn json_serialize(&self) -> Option<Result<Value, Thrown>> {
+        Some(Err(Thrown::new(
+            "RuntimeException",
+            "Serialization failed",
+            0,
+        )))
+    }
+}
+
+#[test]
+fn testFormatBatchNewlinesRestoresNewlineWhenFormattingFails() {
+    let formatter = JsonFormatter::new(BatchMode::Newlines, true);
+    let failing = Record {
+        context: array([("foo", Value::new_object(FailingJsonSerialize))]),
+        ..Record::default()
+    };
+    let thrown = formatter
+        .format_batch(&[Record::default().build(), failing.build()])
+        .unwrap_err();
+    assert_eq!("Serialization failed", thrown.message.to_string());
+
+    let line = formatter.format_json(&Record::default().build()).unwrap();
+    assert!(line.ends_with('\n'), "{line}");
+}
+
+#[test]
+fn testNonFiniteFloatsAreNotEncodedAsZero() {
+    let formatter = JsonFormatter::new(BatchMode::Json, false);
+    let record = Record {
+        context: array([
+            ("inf", Value::Float(f64::INFINITY)),
+            ("-inf", Value::Float(f64::NEG_INFINITY)),
+            ("nan", Value::Float(f64::NAN)),
+            (
+                "nested",
+                Value::Array(array([("inf", Value::Float(f64::INFINITY))])),
+            ),
+            ("float", Value::Float(1.5)),
+        ]),
+        ..Record::default()
+    }
+    .build();
+
+    let decoded = json_decode(&formatter.format_json(&record).unwrap());
+    assert_eq!(
+        Value::Array(array([
+            ("inf", "INF".into()),
+            ("-inf", "-INF".into()),
+            ("nan", "NaN".into()),
+            ("nested", Value::Array(array([("inf", "INF".into())]))),
+            ("float", Value::Float(1.5)),
+        ])),
+        get(&decoded, "context")
+    );
+}
+
+#[test]
+fn testNormalizingIncompleteObjectTriggersNoDeprecation() {
+    let record = Record {
+        context: array([("object", incomplete_object())]),
+        ..Record::default()
+    }
+    .build();
+    php_error::error_clear_last();
+    JsonFormatter::default().format_json(&record).unwrap();
+    assert_eq!(None, php_error::error_get_last());
+}
+
+#[test]
+fn testFormatEnumsWithoutBackingValue() {
+    let class = |name: &str| format!("Monolog\\Formatter\\{name}");
+    let record = Record {
+        level: Level::Debug,
+        message: "Testing",
+        datetime: Some(date("2022-02-22 00:00:00")),
+        context: array([
+            (
+                "unit",
+                Value::Object(EnumCase::new(class("TestJsonUnitEnum"), "Foo", None).object()),
+            ),
+            (
+                "backed",
+                Value::Object(
+                    EnumCase::new(class("TestJsonBackedEnum"), "Bar", Some("bar".into())).object(),
+                ),
+            ),
+        ]),
+        ..Record::default()
+    }
+    .build();
+    assert_eq!(
+        "{\"message\":\"Testing\",\"context\":{\"unit\":\"Foo\",\"backed\":\"bar\"},\"level\":100,\"level_name\":\"DEBUG\",\"channel\":\"test\",\"datetime\":\"2022-02-22T00:00:00+00:00\",\"extra\":{}}\n",
+        JsonFormatter::default().format_json(&record).unwrap()
     );
 }

@@ -9,6 +9,10 @@ use crate::LogRecord;
 
 /// `LogstashFormatter`: one JSON Logstash event per record, with a
 /// newline.
+///
+/// With `NormalizerFormatter::use_rfc5424_level()` the RFC 5424
+/// severity is added as `rfc5424_level`; `level` stays the level name and
+/// `monolog_level` its value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LogstashFormatter {
     normalizer: NormalizerFormatter,
@@ -64,8 +68,9 @@ impl LogstashFormatter {
         if let Some(value) = field("level_name").filter(|v| !v.is_null()) {
             message.insert("level", value);
         }
-        if let Some(value) = field("level").filter(|v| !v.is_null()) {
-            message.insert("monolog_level", value);
+        message.insert("monolog_level", record.level.value().into());
+        if self.normalizer.uses_rfc5424_level() {
+            message.insert("rfc5424_level", record.level.to_rfc5424_level().into());
         }
         if !self.application_name.is_empty() {
             message.insert("type", self.application_name.as_str().into());
