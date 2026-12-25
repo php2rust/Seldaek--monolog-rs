@@ -27,8 +27,10 @@ psr-log = { workspace = true }
 rustls = { workspace = true }
 socket2 = { workspace = true }
 webpki-roots = { workspace = true }
+x509-parser = { workspace = true }
 
 [dev-dependencies]
+rcgen = { workspace = true }
 rstest = { workspace = true }
 
 [lints]
