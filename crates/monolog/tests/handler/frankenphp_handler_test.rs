@@ -1,4 +1,4 @@
-//! FrankenPhpHandlerTest.php at monolog/monolog d7059e4c.
+//! FrankenPhpHandlerTest.php at monolog/monolog e371dd28.
 //! `frankenphp_log()` is a test `FrankenPhpLog` that keeps its calls; the
 //! mocked `getDefaultFormatter()` is a formatter set on the handler. The
 //! mock of `writeFrankenPhpLog()` saw the whole formatted array; the

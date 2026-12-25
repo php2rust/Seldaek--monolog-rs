@@ -1,4 +1,4 @@
-//! GelfHandlerTest.php at monolog/monolog d7059e4c. The mocked
+//! GelfHandlerTest.php at monolog/monolog e371dd28. The mocked
 //! `Gelf\Publisher` is a test publisher that keeps the messages it gets.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/GelfHandlerTest.php

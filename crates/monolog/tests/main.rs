@@ -15,6 +15,7 @@ mod attribute;
 mod error_handler_test;
 mod formatter;
 mod handler;
+mod level_test;
 mod logger_test;
 mod processor;
 mod psr_log_compat_test;

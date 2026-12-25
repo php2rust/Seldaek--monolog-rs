@@ -24,11 +24,11 @@ graylog-gelf = { workspace = true }
 getrandom = { workspace = true }
 lapin = { workspace = true, optional = true }
 lettre = { workspace = true }
-md-5 = { workspace = true }
 memory-stats = { workspace = true }
 mongodb = { workspace = true, optional = true }
 php-console = { workspace = true }
 php-date = { workspace = true }
+php-hash = { workspace = true }
 php-regex = { workspace = true }
 php-value = { workspace = true }
 psr-log = { workspace = true }
@@ -40,6 +40,7 @@ ureq = { workspace = true }
 webpki-roots = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
+nix = { workspace = true, features = ["user"] }
 signal-hook = { workspace = true }
 
 [target.'cfg(unix)'.dev-dependencies]

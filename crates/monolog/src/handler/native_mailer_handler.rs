@@ -232,13 +232,11 @@ impl MailHandler for NativeMailerHandler {
     /// `send($content, $records)`: one `mail()` per recipient. Text that
     /// is not HTML is wrapped at the maximum column width.
     fn send(&self, content: &[u8], records: &[LogRecord]) -> Result<(), Thrown> {
-        let content_type = self.get_content_type().unwrap_or_else(|| {
-            if mail_handler::is_html_body(content) {
-                "text/html".to_owned()
-            } else {
-                "text/plain".to_owned()
-            }
-        });
+        let content_type = match self.get_content_type() {
+            Some(content_type) => content_type,
+            None if mail_handler::is_html_body(self, content)? => "text/html".to_owned(),
+            None => "text/plain".to_owned(),
+        };
         let content = if content_type == "text/html" {
             content.to_vec()
         } else {

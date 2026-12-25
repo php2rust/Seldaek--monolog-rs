@@ -2,4 +2,4 @@
 # the same pins as symfony--symfony-rs parity/packages.tsv.
 # Checked out at upstream/<package> by scripts/fetch-upstream.sh.
 # package	version	reference	repository
-monolog/monolog	3.12.1	d7059e4c691d05ea1222b5124bed0f961be46e15	https://github.com/Seldaek/monolog.git
+monolog/monolog	3.14.0	e371dd283fca4d46506428fef72ba85f49b60530	https://github.com/Seldaek/monolog.git

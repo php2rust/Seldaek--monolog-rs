@@ -1,4 +1,4 @@
-//! GelfMessageFormatterTest.php at monolog/monolog d7059e4c. The
+//! GelfMessageFormatterTest.php at monolog/monolog e371dd28. The
 //! messages are the `graylog-gelf` crate's port of graylog2/gelf-php 2
 //! (not the legacy 1.x API).
 //!

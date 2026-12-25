@@ -1,5 +1,5 @@
 //! `CubeHandler` has no upstream test. The requests and errors are checked
-//! against the ones monolog/monolog 3.12.1 gave on PHP 8.4.27
+//! against the ones monolog/monolog 3.14.0 gave on PHP 8.4.27
 //! (`oracle/recorders/http_handlers.php`); the UDP case sends to a local
 //! socket.
 //!

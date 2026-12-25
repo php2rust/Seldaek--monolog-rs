@@ -1,4 +1,4 @@
-//! FallbackGroupHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! FallbackGroupHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/FallbackGroupHandlerTest.php
@@ -132,5 +132,34 @@ fn testProcessorsDoNotInterfereBetweenHandlersWithBatch() {
     handler.handle_batch(vec![record()]).unwrap();
     assert!(
         Value::Array(t2.get_records()[0].extra.clone()).identical(&Value::Array(PhpArray::new()))
+    );
+}
+
+#[test]
+fn testFallbackHandlesRecordsBelowTheFirstHandlersLevel() {
+    let fallback = test_handler();
+    let handler =
+        FallbackGroupHandler::new(vec![test_handler_at(Level::Error), fallback.clone()], true);
+    handler.handle(get_record(Level::Warning, "test")).unwrap();
+    assert!(fallback.has_records(Level::Warning).unwrap());
+}
+
+#[test]
+fn testBatchForwardsOnlyTheRecordsSkippedByTheFirstHandler() {
+    let (primary, fallback) = (test_handler_at(Level::Error), test_handler());
+    let handler = FallbackGroupHandler::new(vec![primary.clone(), fallback.clone()], true);
+    handler
+        .handle_batch(vec![
+            get_record(Level::Error, "test"),
+            get_record(Level::Warning, "test"),
+        ])
+        .unwrap();
+    assert_eq!(
+        (true, true, false),
+        (
+            primary.has_records(Level::Error).unwrap(),
+            fallback.has_records(Level::Warning).unwrap(),
+            fallback.has_records(Level::Error).unwrap()
+        )
     );
 }

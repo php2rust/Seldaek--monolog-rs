@@ -11,14 +11,30 @@ use crate::{LogRecord, utils};
 /// JSON. The tag is the channel, with the PSR-3 level when levels are in
 /// the tag.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "PHP's two independent properties"
+)]
 pub struct FluentdFormatter {
     level_tag: bool,
+    use_rfc5424_level: bool,
 }
 
 impl FluentdFormatter {
     /// `new FluentdFormatter($levelTag)`.
     pub const fn new(level_tag: bool) -> Self {
-        Self { level_tag }
+        Self {
+            level_tag,
+            use_rfc5424_level: false,
+        }
+    }
+
+    /// `useRfc5424Level($use)`: writes the RFC 5424 severity (0 to 7) in
+    /// `level` instead of Monolog's own value. Has no effect when the
+    /// level is in the tag.
+    pub const fn use_rfc5424_level(&mut self, enable: bool) -> &mut Self {
+        self.use_rfc5424_level = enable;
+        self
     }
 
     /// `isUsingLevelsInTag()`.
@@ -38,7 +54,12 @@ impl FluentdFormatter {
         message.insert("context", Value::Array(record.context.clone()));
         message.insert("extra", Value::Array(record.extra.clone()));
         if !self.level_tag {
-            message.insert("level", record.level.value().into());
+            let level = if self.use_rfc5424_level {
+                record.level.to_rfc5424_level()
+            } else {
+                record.level.value()
+            };
+            message.insert("level", level.into());
             message.insert("level_name", record.level.get_name().into());
         }
         utils::json_encode(

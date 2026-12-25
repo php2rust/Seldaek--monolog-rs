@@ -1,5 +1,5 @@
 //! `LogglyHandler` has no upstream test. The requests are checked against
-//! the ones monolog/monolog 3.12.1 made on PHP 8.4.27
+//! the ones monolog/monolog 3.14.0 made on PHP 8.4.27
 //! (`oracle/recorders/http_handlers.php`).
 //!
 //! Upstream: none

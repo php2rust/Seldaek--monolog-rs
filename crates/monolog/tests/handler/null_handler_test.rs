@@ -1,4 +1,4 @@
-//! NullHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! NullHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/NullHandlerTest.php

@@ -1,4 +1,4 @@
-//! MailHandlerTest.php at monolog/monolog d7059e4c. PHPUnit's partial
+//! MailHandlerTest.php at monolog/monolog e371dd28. PHPUnit's partial
 //! mock of the abstract class is a test handler that counts its
 //! `send()` and `write()` calls, and the formatter mock counts its
 //! `formatBatch()` calls.

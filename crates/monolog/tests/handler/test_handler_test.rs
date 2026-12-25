@@ -1,4 +1,4 @@
-//! TestHandlerTest.php at monolog/monolog d7059e4c. Names and assertions
+//! TestHandlerTest.php at monolog/monolog e371dd28. Names and assertions
 //! are PHPUnit's. PHP's magic methods (`hasErrorThatContains()`) are the
 //! generic methods with the level.
 //!

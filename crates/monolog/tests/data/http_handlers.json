@@ -67,7 +67,18 @@
                 "Content-Type: application/json",
                 "Authorization: Bearer apikey"
             ],
-            "body": "{\"personalizations\":[{\"to\":[{\"email\":\"to@example.com\"}]}],\"from\":{\"email\":\"from@example.com\"},\"subject\":\"Subject\",\"content\":[{\"type\":\"text/html\",\"value\":\"<b>html</b>second\"}]}"
+            "body": "{\"personalizations\":[{\"to\":[{\"email\":\"to@example.com\"}]}],\"from\":{\"email\":\"from@example.com\"},\"subject\":\"Subject\",\"content\":[{\"type\":\"text/html\",\"value\":\"<p><b>html</b></p><p>second</p>\"}]}"
+        }
+    ],
+    "sendgrid_html_message": [
+        {
+            "url": "https://api.eu.sendgrid.com/v3/mail/send",
+            "method": "POST",
+            "headers": [
+                "Content-Type: application/json",
+                "Authorization: Bearer apikey"
+            ],
+            "body": "{\"personalizations\":[{\"to\":[{\"email\":\"to@example.com\"}]}],\"from\":{\"email\":\"from@example.com\"},\"subject\":\"Subject\",\"content\":[{\"type\":\"text/plain\",\"value\":\"<b>html</b>second\"}]}"
         }
     ],
     "cube_http": [

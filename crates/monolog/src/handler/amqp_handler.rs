@@ -170,7 +170,7 @@ impl AmqpHandler {
             && object.instance_of("Gelf\\Message")
             && let Some(array) = object.call_method("toArray", &[])
         {
-            return Ok(utils::json_encode(&array?, Some(0), true)?.into_bytes());
+            return Ok(utils::json_encode(&array?, None, false)?.into_bytes());
         }
         Ok(ops::to_string(formatted)?.as_bytes().to_vec())
     }

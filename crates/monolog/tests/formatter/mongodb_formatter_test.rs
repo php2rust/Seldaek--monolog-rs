@@ -1,4 +1,4 @@
-//! MongoDBFormatterTest.php at monolog/monolog d7059e4c. PHP's
+//! MongoDBFormatterTest.php at monolog/monolog e371dd28. PHP's
 //! `MongoDB\BSON` objects are `BsonObject`s around `bson` crate values;
 //! the reflection on private properties reads the formatter's getters.
 //!

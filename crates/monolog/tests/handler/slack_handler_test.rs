@@ -1,4 +1,4 @@
-//! SlackHandlerTest.php at monolog/monolog d7059e4c.
+//! SlackHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! PHPUnit mocks `fsockopen()`, `streamSetTimeout()` and `closeSocket()`
 //! and sets the connection string by reflection; here a

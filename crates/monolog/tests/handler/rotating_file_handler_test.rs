@@ -1,8 +1,9 @@
-//! RotatingFileHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! RotatingFileHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's. `__DIR__.'/Fixtures'` is a temporary
 //! directory for each test; `date()` is in UTC, PHP's default time zone.
 //!
-//! Not ported: the two tests that register a PHP stream wrapper
+//! Not ported: the test of a subclass with a `setDateFormat()` of its own
+//! (a Rust type cannot override it), and the two tests that register a PHP stream wrapper
 //! (`StreamWrapperPassthrough`); php-value has no user stream wrappers.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/RotatingFileHandlerTest.php
@@ -11,14 +12,15 @@ use std::fs;
 use std::path::Path;
 use std::sync::Arc;
 
+use monolog::Level;
 use monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, RotatingFileHandler, RotatingFileOptions,
 };
-use php_date::{DateTimeImmutable, DateTimeZone};
+use php_date::{DateError, DateTimeImmutable, DateTimeZone};
 use rstest::{fixture, rstest};
 use tempfile::TempDir;
 
-use crate::support::{IdentityFormatter, record};
+use crate::support::{IdentityFormatter, get_record, record};
 
 /// `__DIR__.'/Fixtures'`.
 #[fixture]
@@ -76,16 +78,13 @@ fn handler(filename: &str, max_files: usize) -> RotatingFileHandler {
 }
 
 /// `new \DateTimeImmutable($boundary, $timezone)`. php-date does not
-/// parse the `first day of` texts; they are set on today's date.
-fn boundary_date(boundary: &str, timezone: &DateTimeZone) -> DateTimeImmutable {
-    let now = DateTimeImmutable::new("now", Some(timezone)).unwrap();
-    let year = now.format("Y").parse::<i64>().unwrap();
-    let month = now.format("n").parse::<i64>().unwrap();
-    match boundary {
-        "first day of next month" => now.set_date(year, month + 1, 1).unwrap(),
-        "first day of January next year" => now.set_date(year + 1, 1, 1).unwrap(),
-        _ => DateTimeImmutable::new(boundary, Some(timezone)).unwrap(),
+/// parse `first day of January next year`.
+fn boundary_date(boundary: &str, timezone: &DateTimeZone) -> Result<DateTimeImmutable, DateError> {
+    if boundary != "first day of January next year" {
+        return DateTimeImmutable::new(boundary, Some(timezone));
     }
+    let now = DateTimeImmutable::new("now", Some(timezone))?;
+    now.set_date(now.format("Y").parse::<i64>().unwrap() + 1, 1, 1)
 }
 
 #[rstest]
@@ -111,6 +110,8 @@ fn boundary_date(boundary: &str, timezone: &DateTimeZone) -> DateTimeImmutable {
     RotatingFileHandler::FILE_PER_YEAR,
     "first day of January next year"
 )]
+#[case::auckland_month_without_separator("Pacific/Auckland", "Ym", "first day of next month")]
+#[case::los_angeles_short_year("America/Los_Angeles", "y", "first day of January next year")]
 fn testInitialRotationUsesTimezone(
     fixtures: TempDir,
     #[case] timezone_name: &str,
@@ -119,6 +120,7 @@ fn testInitialRotationUsesTimezone(
 ) {
     let timezone = DateTimeZone::new(timezone_name).unwrap();
     let expected_rotation = boundary_date(boundary, &timezone)
+        .unwrap()
         .set_time(0, 0, 0, 0)
         .unwrap();
     let handler = RotatingFileHandler::with_options(
@@ -550,4 +552,147 @@ fn testReuseCurrentFile(fixtures: TempDir) {
     let handler = handler(&path(&fixtures, "foo.rot"), 0);
     handler.handle(record()).unwrap();
     assert_eq!("footest", contents(&log));
+}
+
+/// A handler on `foo.rot` with these options.
+fn handler_with(dir: &TempDir, date_format: &str, timezone: DateTimeZone) -> RotatingFileHandler {
+    RotatingFileHandler::with_options(
+        &path(dir, "foo.rot"),
+        RotatingFileOptions {
+            date_format: date_format.to_owned(),
+            timezone: Some(timezone),
+            ..RotatingFileOptions::default()
+        },
+    )
+    .unwrap()
+}
+
+/// `$now->setTime((int) $now->format('G') + 1, 0, 0)`.
+fn next_hour(now: &DateTimeImmutable) -> i64 {
+    let hour: i64 = now.format("G").parse().unwrap();
+    now.set_time(hour + 1, 0, 0, 0).unwrap().get_timestamp()
+}
+
+/// From 23:00 on the next hour is midnight, which the daily rotation gets
+/// right by chance.
+fn timezone_before_eleven() -> DateTimeZone {
+    let name = if date("G") == "23" { "+01:00" } else { "UTC" };
+    DateTimeZone::new(name).unwrap()
+}
+
+/// The hour can turn while the handler is set up, so the next hour of either
+/// side is accepted.
+fn assert_next_rotation_is_the_next_hour(
+    timezone: &DateTimeZone,
+    set_up: impl FnOnce() -> RotatingFileHandler,
+) {
+    let now = || DateTimeImmutable::new("now", Some(timezone)).unwrap();
+    let before = now();
+    let handler = set_up();
+    let after = now();
+    let next_rotation = handler.next_rotation().get_timestamp();
+    assert!([next_hour(&before), next_hour(&after)].contains(&next_rotation));
+}
+
+#[rstest]
+fn testHourlyRotationIsDueAtTheNextHour(fixtures: TempDir) {
+    let timezone = DateTimeZone::utc();
+    assert_next_rotation_is_the_next_hour(&timezone, || {
+        handler_with(
+            &fixtures,
+            RotatingFileHandler::FILE_PER_HOUR,
+            timezone.clone(),
+        )
+    });
+}
+
+#[rstest]
+#[case::no_separators("YmdH")]
+#[case::dashes("Y-m-dH")]
+#[case::slashes("Y/m/dH")]
+#[case::short_year("y-m-d-H")]
+fn testOtherHourlyFormatsRotateAtTheNextHour(fixtures: TempDir, #[case] date_format: &str) {
+    let timezone = timezone_before_eleven();
+    assert_next_rotation_is_the_next_hour(&timezone, || {
+        handler_with(&fixtures, date_format, timezone.clone())
+    });
+}
+
+#[rstest]
+fn testChangingToAnHourlyFormatRotatesAtTheNextHour(fixtures: TempDir) {
+    let timezone = timezone_before_eleven();
+    assert_next_rotation_is_the_next_hour(&timezone, || {
+        let handler = handler_with(
+            &fixtures,
+            RotatingFileHandler::FILE_PER_DAY,
+            timezone.clone(),
+        );
+        handler
+            .set_filename_format("{filename}-{date}", RotatingFileHandler::FILE_PER_HOUR)
+            .unwrap();
+        handler
+    });
+}
+
+#[rstest]
+fn testRotationCountsTheNewFileTowardsMaxFiles(fixtures: TempDir) {
+    let old = touch(&path(&fixtures, "foo-2000-01-01.rot"));
+    let handler = handler(&path(&fixtures, "foo.rot"), 1);
+    handler.set_url(&old);
+    handler
+        .handle(get_record(Level::Warning, "before"))
+        .unwrap();
+
+    handler.set_next_rotation(DateTimeImmutable::new("yesterday", None).unwrap());
+    handler.handle(get_record(Level::Warning, "after")).unwrap();
+
+    assert_eq!(
+        ("after".to_owned(), false),
+        (contents(&handler.get_url().unwrap()), exists(&old))
+    );
+}
+
+#[rstest]
+#[case::directory("logs[1]/foo.rot", "", "logs[1]/foo-%s.rot", "logs1/foo-%s.rot")]
+#[case::filename("foo[1].rot", "", "foo[1]-%s.rot", "foo1-%s.rot")]
+#[case::extension("foo.r[1]", "", "foo-%s.r[1]", "foo-%s.r1")]
+#[case::filename_format("foo.rot", "[1]", "[1]foo-%s.rot", "1foo-%s.rot")]
+fn testRotationOfPathContainingGlobCharacters(
+    fixtures: TempDir,
+    #[case] filename: &str,
+    #[case] format_prefix: &str,
+    #[case] rotated_file: &str,
+    #[case] unrelated_file: &str,
+) {
+    fs::create_dir(path(&fixtures, "logs[1]")).unwrap();
+    fs::create_dir(path(&fixtures, "logs1")).unwrap();
+    let file = |format: &str, days_ago: i64| {
+        let day = date_at("Y-m-d", now() - days_ago * 86_400);
+        path(&fixtures, &format.replace("%s", &day))
+    };
+    let olds = [1, 2, 3].map(|days_ago| touch(&file(rotated_file, days_ago)));
+    let unrelated = [4, 5].map(|days_ago| touch(&file(unrelated_file, days_ago)));
+
+    let handler = RotatingFileHandler::with_options(
+        &path(&fixtures, filename),
+        RotatingFileOptions {
+            max_files: 2,
+            filename_format: format!("{format_prefix}{{filename}}-{{date}}"),
+            ..RotatingFileOptions::default()
+        },
+    )
+    .unwrap();
+    handler.set_formatter(Arc::new(IdentityFormatter)).unwrap();
+    handler.handle(record()).unwrap();
+    handler.close().unwrap();
+
+    assert_eq!(
+        (true, [true, false, false], [true, true]),
+        (
+            exists(&file(rotated_file, 0)),
+            olds.each_ref().map(|old| exists(old)),
+            unrelated.each_ref().map(|file| exists(file)),
+        ),
+        "a bracket in the path must not match the bare character"
+    );
 }

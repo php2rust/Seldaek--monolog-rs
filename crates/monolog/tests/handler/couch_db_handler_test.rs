@@ -1,4 +1,4 @@
-//! CouchDBHandlerTest.php at monolog/monolog d7059e4c. As in PHP, the
+//! CouchDBHandlerTest.php at monolog/monolog e371dd28. As in PHP, the
 //! test is skipped (it passes) when no `CouchDB` answers on
 //! localhost:5984.
 //!

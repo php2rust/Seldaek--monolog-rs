@@ -1,4 +1,4 @@
-//! MongoDBHandlerTest.php at monolog/monolog d7059e4c. The mocks of
+//! MongoDBHandlerTest.php at monolog/monolog e371dd28. The mocks of
 //! mongodb/mongodb's `Client` and `Collection` are test implementations
 //! of `MongoDBClient` and `MongoDBCollection`; the extension's `Manager`
 //! is the `mongodb` crate's client (feature `mongodb`). PHP's `TypeError`

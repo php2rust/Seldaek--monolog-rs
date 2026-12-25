@@ -1,4 +1,4 @@
-//! ChromePHPHandlerTest.php at monolog/monolog d7059e4c. The test
+//! ChromePHPHandlerTest.php at monolog/monolog e371dd28. The test
 //! subclass's `sendHeader()` and `isWebRequest()` are a
 //! [`RecordingRequest`]; the static state belongs to a thread, so each
 //! test resets that of its own.
@@ -142,5 +142,21 @@ fn another_request_has_rows_and_flags_of_its_own(request: Arc<RecordingRequest>)
     assert_eq!(
         (expected(vec!["mine".into()]), Vec::new()),
         (request.get_headers(), other)
+    );
+}
+
+#[rstest]
+fn testHandleBatchSkipsRecordsBelowHandlerLevel(request: Arc<RecordingRequest>) {
+    let handler = ChromePHPHandler::new(Level::Warning, true, request.shared()).unwrap();
+    handler
+        .handle_batch(vec![
+            get_record(Level::Debug, "test"),
+            get_record(Level::Warning, "test"),
+        ])
+        .unwrap();
+
+    assert_eq!(
+        expected(vec![list(["test", "test", "unknown", "warn"])]),
+        request.get_headers()
     );
 }

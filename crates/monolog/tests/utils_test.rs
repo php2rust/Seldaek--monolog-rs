@@ -1,4 +1,4 @@
-//! UtilsTest.php at monolog/monolog d7059e4c. Names and assertions are
+//! UtilsTest.php at monolog/monolog e371dd28. Names and assertions are
 //! PHPUnit's; the classes with `#[\SensitiveParameter]` parameters
 //! declare them with `utils::declare_sensitive_parameters`.
 //!

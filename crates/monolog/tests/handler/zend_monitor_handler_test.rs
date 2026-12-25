@@ -1,4 +1,4 @@
-//! ZendMonitorHandlerTest.php at monolog/monolog d7059e4c.
+//! ZendMonitorHandlerTest.php at monolog/monolog e371dd28.
 //! `zend_monitor_custom_event()` is a test `ZendMonitor` that keeps its
 //! calls (PHP skips these tests without Zend Server); the mocked
 //! `getDefaultFormatter()` is a formatter set on the handler.

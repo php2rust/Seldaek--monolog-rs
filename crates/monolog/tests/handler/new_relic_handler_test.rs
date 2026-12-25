@@ -1,4 +1,4 @@
-//! NewRelicHandlerTest.php at monolog/monolog d7059e4c. PHP's stub
+//! NewRelicHandlerTest.php at monolog/monolog e371dd28. PHP's stub
 //! `newrelic_*()` functions, which write the test's static properties,
 //! are a test `NewRelicAgent` that keeps the same three values;
 //! `StubNewRelicHandlerWithoutExtension` is a handler without an agent.

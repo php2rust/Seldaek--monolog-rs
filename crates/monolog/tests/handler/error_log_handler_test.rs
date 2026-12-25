@@ -1,4 +1,4 @@
-//! ErrorLogHandlerTest.php at monolog/monolog d7059e4c. The test's
+//! ErrorLogHandlerTest.php at monolog/monolog e371dd28. The test's
 //! `error_log()` (`$GLOBALS['error_log']`) is a writer that keeps its
 //! calls.
 //!

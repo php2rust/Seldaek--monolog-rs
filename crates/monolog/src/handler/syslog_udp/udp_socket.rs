@@ -3,7 +3,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/SyslogUdp/UdpSocket.php
 
-use std::net;
+use std::net::{self, ToSocketAddrs as _};
 #[cfg(unix)]
 use std::os::unix::net::UnixDatagram;
 use std::sync::Mutex;
@@ -60,6 +60,12 @@ impl UdpSocket {
         self.max_length
     }
 
+    /// Only an IPv6 address contains a colon, host names and IPv4
+    /// addresses do not.
+    fn is_ipv6(&self) -> bool {
+        self.ip.contains(':')
+    }
+
     /// `getSocket()`: a UDP socket, or a Unix datagram socket for port
     /// 0.
     fn open_socket(&self) -> Result<Socket, Thrown> {
@@ -73,7 +79,8 @@ impl UdpSocket {
                 None
             }
         } else {
-            net::UdpSocket::bind(("0.0.0.0", 0)).ok().map(Socket::Udp)
+            let any = if self.is_ipv6() { "::" } else { "0.0.0.0" };
+            net::UdpSocket::bind((any, 0)).ok().map(Socket::Udp)
         };
         created.ok_or_else(|| {
             Thrown::new(
@@ -95,7 +102,14 @@ impl UdpSocket {
         }
         match slot.as_ref() {
             Some(Socket::Udp(socket)) => {
-                let _ = socket.send_to(chunk, (self.ip.as_str(), self.port));
+                // a host name can have addresses of both families
+                let address = (self.ip.as_str(), self.port)
+                    .to_socket_addrs()
+                    .ok()
+                    .and_then(|mut all| all.find(|a| a.is_ipv6() == self.is_ipv6()));
+                if let Some(address) = address {
+                    let _ = socket.send_to(chunk, address);
+                }
             }
             #[cfg(unix)]
             Some(Socket::Unix(socket)) => {

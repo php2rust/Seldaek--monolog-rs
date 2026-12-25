@@ -8,9 +8,10 @@ use std::collections::HashSet;
 use std::{ptr, slice, str};
 
 use php_regex::{Pcre, PcreError};
+use php_value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
 use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value};
 
-use super::FormatterInterface;
+use super::{FormatterInterface, normalizer_formatter};
 use crate::{LogRecord, SharedFormatter, utils};
 
 /// How deep to walk the record and the output, mirrors
@@ -66,7 +67,8 @@ impl Default for RedactingOptions {
 ///
 /// It masks the values of sensitive keys in the record, then removes
 /// those values, the sensitive object properties and the configured
-/// patterns from the output. If a pattern cannot be applied, the record
+/// patterns from the output. Sensitive keys are also looked for in the
+/// public properties of objects and in what `jsonSerialize()` gives. If a pattern cannot be applied, the record
 /// is dropped.
 pub struct RedactingFormatter {
     formatter: SharedFormatter,
@@ -189,17 +191,31 @@ impl RedactingFormatter {
             return secrets;
         }
 
-        // a secret shows up escaped in json output (quotes/backslashes/newlines) and in html output
-        // (& < >), so every spelling the wrapped formatter can produce has to be looked for
+        // every spelling the wrapped formatter can produce has to be looked for: json-escaped with or
+        // without unicode/slash escaping, html-escaped, and with line breaks turned into spaces
         let mut escaped_secrets = Vec::new();
         for secret in &secrets {
-            let json = utils::json_encode(&Value::String(secret.clone().into()), None, true)
-                .unwrap_or_default();
-            let json = json.as_bytes();
-            let json = json
-                .get(1..json.len().saturating_sub(1))
-                .unwrap_or_default();
-            for escaped in [json.to_vec(), utils::htmlspecialchars_noquotes(secret)] {
+            let mut spellings = vec![
+                utils::htmlspecialchars_noquotes(secret),
+                utils::strtr(
+                    secret,
+                    &[
+                        (b"\r\n".to_vec(), b" ".to_vec()),
+                        (b"\r".to_vec(), b" ".to_vec()),
+                        (b"\n".to_vec(), b" ".to_vec()),
+                    ],
+                ),
+            ];
+            let string = Value::String(secret.clone().into());
+            let unescaped = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
+            for flags in [0, JSON_UNESCAPED_UNICODE, JSON_UNESCAPED_SLASHES, unescaped] {
+                let flags = (utils::DEFAULT_JSON_FLAGS & !unescaped) | flags;
+                let json = utils::json_encode(&string, Some(flags), true).unwrap_or_default();
+                let json = json.as_bytes();
+                let json = json.get(1..json.len().saturating_sub(1));
+                spellings.push(json.unwrap_or_default().to_vec());
+            }
+            for escaped in spellings {
                 if escaped != *secret && !escaped.is_empty() {
                     escaped_secrets.push(escaped);
                 }
@@ -242,24 +258,26 @@ impl RedactingFormatter {
             return;
         }
 
-        // the array walk above is essentially free, reflecting on objects is not
         let Value::Object(object) = data else {
             return;
         };
-        if !self.redact_sensitive_parameters {
-            return;
-        }
         if !seen.insert(object_address(&**object)) {
             return;
         }
-        for value in utils::sensitive_property_values(&**object) {
-            self.add_secret(&value, secrets);
+        // the array walks are essentially free, reflecting on objects is not
+        if self.redact_sensitive_parameters {
+            for value in utils::sensitive_property_values(&**object) {
+                self.add_secret(&value, secrets);
+            }
         }
 
-        // public properties only, matching what formatters get to see, but enough to reach
-        // objects nested inside this one
-        for value in object.properties().values() {
-            self.collect(value, secrets, seen, depth + 1);
+        // formatters normalize an object to its public properties or to jsonSerialize(), so sensitive
+        // keys are looked for in both, which also reaches the objects nested inside this one
+        let vars = Value::Array(normalizer_formatter::object_vars(&**object));
+        self.collect(&vars, secrets, seen, depth);
+        // the wrapped formatter deals with jsonSerialize() failing
+        if let Some(Ok(serialized)) = object.json_serialize() {
+            self.collect(&serialized, secrets, seen, depth);
         }
     }
 

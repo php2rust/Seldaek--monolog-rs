@@ -1,4 +1,4 @@
-//! SignalHandlerTest.php at monolog/monolog 3.12.1. Signals go through
+//! SignalHandlerTest.php at monolog/monolog 3.14.0. Signals go through
 //! `monolog::pcntl` (PHP's pcntl on the `signal-hook` crate). Signal
 //! handlers are process-wide, so the tests that set them take a lock and
 //! put the handlers and the asynchronous mode back. PHP's `pcntl_fork()`

@@ -2,6 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/SyslogFormatter.php
 
+use std::any::Any;
 use std::process;
 
 use php_value::{Thrown, Value};
@@ -36,14 +37,21 @@ impl SyslogFormatter {
     /// `new SyslogFormatter($applicationName)`: `-` (no name) in PHP.
     pub fn new(application_name: &str) -> Self {
         let mut line = LineFormatter::new(Some(FORMAT), Some("Y-m-d\\TH:i:s.uP"));
-        line.allow_inline_line_breaks(true)
-            .ignore_empty_context_and_extra(true);
+        // a raw line break would let a message start what line-based
+        // consumers read as a second record
+        line.ignore_empty_context_and_extra(true);
         Self {
             line,
             application_name: application_name.to_owned(),
             hostname: gethostname::gethostname().to_string_lossy().into_owned(),
             procid: i64::from(process::id()),
         }
+    }
+
+    /// The `LineFormatter` settings, such as `includeStacktraces()`, which
+    /// also allows line breaks.
+    pub const fn line_mut(&mut self) -> &mut LineFormatter {
+        &mut self.line
     }
 
     /// `format($record)` as a string.
@@ -70,6 +78,11 @@ impl SyslogFormatter {
 }
 
 impl FormatterInterface for SyslogFormatter {
+    /// As its parent class, `LineFormatter`.
+    fn as_any(&self) -> Option<&dyn Any> {
+        Some(&self.line)
+    }
+
     fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
         self.format_line(record).map(Value::from)
     }

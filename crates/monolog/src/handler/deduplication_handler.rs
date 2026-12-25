@@ -6,15 +6,18 @@
 //! Upstream: monolog/monolog src/Monolog/Handler/DeduplicationHandler.php
 
 use std::cmp::Ordering;
-use std::fmt::Write as _;
 use std::fs::{self, OpenOptions};
 use std::io::{self, BufRead, BufReader, Seek, Write};
+#[cfg(unix)]
+use std::os::unix::fs::MetadataExt as _;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{self, AtomicBool};
 use std::time::{SystemTime, UNIX_EPOCH};
 use std::{env, fmt};
 
-use md5::{Digest, Md5};
+#[cfg(unix)]
+use nix::unistd::geteuid;
+use php_hash::Output;
 use php_value::{Thrown, Value, ops};
 
 use super::{
@@ -26,6 +29,8 @@ use crate::{Level, LevelSpec, LogRecord, SharedHandler};
 #[derive(Debug)]
 pub(super) struct Deduplication {
     store: PathBuf,
+    /// `$usesDefaultStore`.
+    uses_default_store: bool,
     level: Level,
     time: i64,
     /// An entry older than a day was seen: the store is cleaned after the
@@ -79,9 +84,18 @@ impl Deduplication {
         )
     }
 
+    /// Whether `flush()` skips the deduplication: that beats trusting a
+    /// shared temporary file which another user may have put there.
+    pub(super) fn is_skipped(&self) -> bool {
+        self.uses_default_store && !is_safe_default_store(&self.store)
+    }
+
     /// `isDuplicate($store, $record)`.
     fn is_duplicate(&self, store: &[Vec<u8>], record: &LogRecord) -> bool {
         let timestamp_validity = record.datetime.date().get_timestamp() - self.time;
+        // the handler never writes entries this far ahead, so such entries
+        // were planted and would suppress forever
+        let max_timestamp = now().max(record.datetime.date().get_timestamp()) + self.time;
         let expected_message = first_line(&record.message).as_bytes();
         let yesterday = now() - 86400;
         for line in store.iter().rev() {
@@ -94,6 +108,7 @@ impl Deduplication {
             if level == record.level.get_name().as_bytes()
                 && message == expected_message
                 && compare(timestamp, timestamp_validity) == Ordering::Greater
+                && compare(timestamp, max_timestamp) != Ordering::Greater
             {
                 return true;
             }
@@ -152,12 +167,15 @@ impl Deduplication {
             return Ok(());
         }
         let timestamp_validity = now() - self.time;
+        let max_timestamp = now() + self.time;
         let valid: Vec<Vec<u8>> = BufReader::new(&file)
             .split(b'\n')
             .map_while(Result::ok)
             .filter(|line| {
+                let timestamp = &line[..line.len().min(10)];
                 !line.is_empty()
-                    && compare(&line[..line.len().min(10)], timestamp_validity) != Ordering::Less
+                    && compare(timestamp, timestamp_validity) != Ordering::Less
+                    && compare(timestamp, max_timestamp) != Ordering::Greater
             })
             .collect();
         // PHP ignores write errors here.
@@ -174,7 +192,12 @@ impl Deduplication {
 
 /// `file_put_contents($path, $data, FILE_APPEND | LOCK_EX)`.
 fn append_locked(path: &Path, data: &[u8]) -> io::Result<()> {
-    let mut file = OpenOptions::new().create(true).append(true).open(path)?;
+    let mut file = OpenOptions::new()
+        .create(true)
+        // Windows locks only a file that can be read or written in full.
+        .read(true)
+        .append(true)
+        .open(path)?;
     file.lock()?;
     let written = file.write_all(data);
     file.unlock()?;
@@ -185,7 +208,8 @@ fn append_locked(path: &Path, data: &[u8]) -> io::Result<()> {
 #[derive(Debug, Clone)]
 pub struct DeduplicationOptions {
     /// `$deduplicationStore`: the store file; by default one in the
-    /// system's temporary directory.
+    /// system's temporary directory. On shared hosts, use a path in a
+    /// directory only the application's user can write to.
     pub store: Option<PathBuf>,
     /// `$deduplicationLevel`: the least severe level checked.
     pub level: LevelSpec,
@@ -222,9 +246,9 @@ impl DeduplicationHandler {
     /// `new DeduplicationHandler($handler, ...)`;
     /// `Psr\Log\InvalidArgumentException` for an unknown level.
     pub fn new(handler: SharedHandler, options: DeduplicationOptions) -> Result<Self, Thrown> {
-        let store = options.store.unwrap_or_else(default_store);
         let dedup = Deduplication {
-            store,
+            uses_default_store: options.store.is_none(),
+            store: options.store.unwrap_or_else(default_store),
             level: options.level.to_level()?,
             time: options.time,
             gc: AtomicBool::new(false),
@@ -234,6 +258,13 @@ impl DeduplicationHandler {
             options.bubble,
             dedup,
         )))
+    }
+
+    /// The protected `$deduplicationStore`.
+    pub fn deduplication_store(&self) -> &Path {
+        self.0
+            .deduplication()
+            .map_or_else(|| Path::new(""), |dedup| &dedup.store)
     }
 
     /// `flush()`.
@@ -247,15 +278,44 @@ impl DeduplicationHandler {
     }
 }
 
-/// `sys_get_temp_dir() . '/monolog-dedup-' . substr(md5(__FILE__), 0,
-/// 20) . '.log'`, with this Rust file's path.
+/// `sys_get_temp_dir() . '/monolog-dedup-' . hash('xxh3', __FILE__) . '-' .
+/// $uid . '.log'`, with this Rust file's path. The user id keeps users who
+/// share a host from sharing a store.
 fn default_store() -> PathBuf {
-    let mut hash = String::new();
-    for byte in Md5::digest(file!().as_bytes()) {
-        // Writing to a String cannot fail.
-        let _ = write!(hash, "{byte:02x}");
+    let hash = php_hash::hash(b"xxh3", file!().as_bytes(), Output::Hex).unwrap_or_default();
+    env::temp_dir().join(format!(
+        "monolog-dedup-{}-{}.log",
+        hash.to_string_lossy(),
+        user_id()
+    ))
+}
+
+/// `posix_geteuid()`.
+#[cfg(unix)]
+fn user_id() -> u32 {
+    geteuid().as_raw()
+}
+
+/// `(int) getmyuid()`, which is 0 on Windows.
+#[cfg(not(unix))]
+const fn user_id() -> u32 {
+    0
+}
+
+/// `isSafeDefaultStore($path)`: not a symbolic link, and (on Unix) not a
+/// file of another user.
+fn is_safe_default_store(path: &Path) -> bool {
+    let Ok(metadata) = fs::symlink_metadata(path) else {
+        return true;
+    };
+    if metadata.is_symlink() {
+        return false;
     }
-    env::temp_dir().join(format!("monolog-dedup-{}.log", &hash[..20]))
+    #[cfg(unix)]
+    let is_own = metadata.uid() == user_id();
+    #[cfg(not(unix))]
+    let is_own = true;
+    is_own
 }
 
 impl HandlerInterface for DeduplicationHandler {

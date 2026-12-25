@@ -1,4 +1,4 @@
-//! NativeMailerHandlerTest.php at monolog/monolog d7059e4c. The test's
+//! NativeMailerHandlerTest.php at monolog/monolog e371dd28. The test's
 //! `mail()` (the subclass's method, or the namespaced function that
 //! fills `$GLOBALS['mail']`) is a mail function that keeps its calls.
 //!
@@ -6,11 +6,11 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::Level;
-use monolog::formatter::LineFormatter;
+use monolog::formatter::{HtmlFormatter, LineFormatter};
 use monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, MailFunction, NativeMailerHandler,
 };
+use monolog::{Level, SharedFormatter};
 use rstest::rstest;
 
 use crate::support::{get_record, record_with};
@@ -171,4 +171,58 @@ fn testMail() {
             params.4.as_str()
         )
     );
+}
+
+/// The headers of the mail for a record at level ERROR.
+fn mail_headers(
+    formatter: SharedFormatter,
+    content_type: Option<&str>,
+    message: &'static str,
+) -> String {
+    let (calls, mailer) =
+        new_native_mailer_handler("to@example.org", "subject", "from@example.org");
+    mailer.set_formatter(formatter).unwrap();
+    if let Some(content_type) = content_type {
+        mailer.set_content_type(content_type).unwrap();
+    }
+    mailer.handle(get_record(Level::Error, message)).unwrap();
+    let calls = calls.lock().unwrap();
+    assert_eq!(1, calls.len());
+    calls[0].3.clone()
+}
+
+#[test]
+fn testPlainTextFormatterSendsPlainTextWhateverTheMessageStartsWith() {
+    let headers = mail_headers(
+        Arc::new(LineFormatter::new(Some("%message%\n%context%\n"), None)),
+        None,
+        r#"<a href="https://example.org/reset">Your password expired</a>"#,
+    );
+    assert!(headers.contains("Content-type: text/plain;"), "{headers}");
+}
+
+#[test]
+fn testHtmlFormatterSendsHtml() {
+    let headers = mail_headers(Arc::new(HtmlFormatter::default()), None, "plain message");
+    assert!(headers.contains("Content-type: text/html;"), "{headers}");
+}
+
+#[test]
+fn testLineFormatterWithHtmlFormatSendsHtml() {
+    let headers = mail_headers(
+        Arc::new(LineFormatter::new(Some("<p>%message%</p>\n"), None)),
+        None,
+        "plain message",
+    );
+    assert!(headers.contains("Content-type: text/html;"), "{headers}");
+}
+
+#[test]
+fn testExplicitContentTypeWins() {
+    let headers = mail_headers(
+        Arc::new(LineFormatter::new(Some("%message%\n"), None)),
+        Some("text/plain"),
+        "<b>bold</b>",
+    );
+    assert!(headers.contains("Content-type: text/plain;"), "{headers}");
 }

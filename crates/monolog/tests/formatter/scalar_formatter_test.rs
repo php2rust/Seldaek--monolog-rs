@@ -1,10 +1,10 @@
-//! ScalarFormatterTest.php at monolog/monolog d7059e4c.
+//! ScalarFormatterTest.php at monolog/monolog e371dd28.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/ScalarFormatterTest.php
 
 use monolog::formatter::{FormatterInterface, NormalizerFormatter, ScalarFormatter};
 use monolog::throwable::{Frame, ThrowableObject};
-use monolog::{JsonSerializableDateTimeImmutable, LogRecord, utils};
+use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord, utils};
 use php_value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
 use php_value::{PhpArray, Thrown, Value};
 use rstest::{fixture, rstest};
@@ -130,5 +130,21 @@ fn testFormatWithExceptionContext(formatter: ScalarFormatter) {
     assert_eq!(
         encode_json(array([("exception", exception_array(&exception))])),
         get(&formatted, "context")
+    );
+}
+
+#[rstest]
+fn testRfc5424LevelOptIn(mut formatter: ScalarFormatter) {
+    let level =
+        |formatter: &ScalarFormatter| match formatter.format(&Record::default().build()).unwrap() {
+            Value::Array(record) => get(&record, "level"),
+            other => other,
+        };
+    assert_eq!(Value::from(Level::Warning.value()), level(&formatter));
+
+    formatter.normalizer_mut().use_rfc5424_level(true);
+    assert_eq!(
+        Value::from(Level::Warning.to_rfc5424_level()),
+        level(&formatter)
     );
 }

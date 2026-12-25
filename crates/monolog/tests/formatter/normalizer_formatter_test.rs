@@ -1,4 +1,4 @@
-//! NormalizerFormatterTest.php at monolog/monolog d7059e4c (all but the
+//! NormalizerFormatterTest.php at monolog/monolog e371dd28 (all but the
 //! tests of PHP references). Names and assertions are PHPUnit's; the tests
 //! that need PHP's own traces check recorded traces.
 //!
@@ -6,12 +6,13 @@
 
 use monolog::formatter::{FormatterInterface, NormalizerFormatter};
 use monolog::throwable::{Frame, ThrowableObject};
-use monolog::{Level, LogRecord};
-use php_value::object::{GenericObject, StdClass, StringableObject};
+use monolog::{Level, LogRecord, php_error};
+use php_value::object::{EnumCase, GenericObject, StdClass, StringableObject};
 use php_value::{PhpArray, Thrown, Value, stream};
 
 use crate::support::{
-    FailingToString, Record, array, date, incomplete_object, soap_detail_object, soap_fault, today,
+    FailingToString, Record, array, date, get, incomplete_object, soap_detail_object, soap_fault,
+    today,
 };
 
 fn record_with_exception(formatter: &NormalizerFormatter, e: ThrowableObject) -> PhpArray {
@@ -584,7 +585,7 @@ fn testFormatSoapFaultException() {
 /// The tests that need PHP's own traces: the exceptions are rebuilt from
 /// the traces PHP 8.4.27 gave them (`oracle/recorders/normalizer_traces.php`,
 /// in `tests/data/normalizer_traces.json`), and the formatter must
-/// normalize them as monolog/monolog 3.12.1 did. The paths are the
+/// normalize them as monolog/monolog 3.14.0 did. The paths are the
 /// recorder's Linux paths, so these run on Unix only.
 #[cfg(unix)]
 mod recorded_traces {
@@ -709,4 +710,50 @@ mod recorded_traces {
             data.get(&"formatted".into())
         );
     }
+}
+
+#[test]
+fn testFormatEnumsWithoutBackingValue() {
+    let (unit, backed) = (
+        "Monolog\\Formatter\\TestUnitEnumNorm",
+        "Monolog\\Formatter\\TestBackedEnumNorm",
+    );
+    let record = Record {
+        message: "foo",
+        channel: "meh",
+        context: array([
+            (
+                "unit",
+                Value::Object(EnumCase::new(unit, "Foo", None).object()),
+            ),
+            (
+                "backed",
+                Value::Object(EnumCase::new(backed, "Bar", Some("bar".into())).object()),
+            ),
+        ]),
+        ..Record::default()
+    }
+    .build();
+    let formatted = NormalizerFormatter::new(Some("Y-m-d"))
+        .normalize_record(&record)
+        .unwrap();
+    assert_eq!(
+        Value::Array(array([
+            ("unit", Value::Array(array([(unit, "Foo".into())]))),
+            ("backed", Value::Array(array([(backed, "bar".into())]))),
+        ])),
+        get(&formatted, "context")
+    );
+}
+
+#[test]
+fn testNormalizingIncompleteObjectTriggersNoDeprecation() {
+    let record = Record {
+        context: array([("object", incomplete_object())]),
+        ..Record::default()
+    }
+    .build();
+    php_error::error_clear_last();
+    NormalizerFormatter::default().format(&record).unwrap();
+    assert_eq!(None, php_error::error_get_last());
 }

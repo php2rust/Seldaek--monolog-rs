@@ -1,4 +1,4 @@
-//! FilterHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! FilterHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/FilterHandlerTest.php
@@ -180,4 +180,31 @@ fn testResetTestHandler() {
     assert!(!test.has_records(Level::Info).unwrap());
     assert!(!test.has_records(Level::Info).unwrap());
     assert_eq!(test.get_records().len(), 0);
+}
+
+#[test]
+fn testHandleBatchUsesProcessors() {
+    let test = test_handler();
+    let handler =
+        FilterHandler::new(test.clone() as SharedHandler, info_to_notice(), true).unwrap();
+    handler.push_processor(extra_processor("foo", Value::Bool(true)));
+    handler
+        .handle_batch(vec![
+            get_record(Level::Debug, "test"),
+            get_record(Level::Info, "test"),
+            get_record(Level::Notice, "test"),
+        ])
+        .unwrap();
+    let records: Vec<(Level, Value)> = test
+        .get_records()
+        .iter()
+        .map(|record| (record.level, extra(record, "foo")))
+        .collect();
+    assert_eq!(
+        vec![
+            (Level::Info, Value::Bool(true)),
+            (Level::Notice, Value::Bool(true))
+        ],
+        records
+    );
 }

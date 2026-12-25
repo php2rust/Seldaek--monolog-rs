@@ -1,4 +1,4 @@
-//! RedactingFormatterTest.php at monolog/monolog d7059e4c.
+//! RedactingFormatterTest.php at monolog/monolog e371dd28.
 //!
 //! The test classes with `#[\SensitiveParameter]` constructor parameters
 //! declare them with `utils::declare_sensitive_parameters`, and read
@@ -25,6 +25,7 @@ use monolog::processor::{ProcessorInterface, PsrLogMessageProcessor};
 use monolog::throwable::ThrowableObject;
 use monolog::utils::{self, SensitiveParameterValue};
 use monolog::{LogRecord, SharedFormatter, shared};
+use php_value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
 use php_value::object::{EnumCase, GenericObject, StdClass, StringableObject};
 use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, ops};
 use rstest::rstest;
@@ -875,4 +876,168 @@ fn testGetWrappedFormatter() {
         &inner,
         &formatter.get_wrapped_formatter().unwrap()
     ));
+}
+
+#[test]
+fn testRedactsSecretContainingInvalidUtf8WhenTheWrappedFormatterHtmlEscapesIt() {
+    // HtmlFormatter substitutes invalid UTF-8 with U+FFFD on top of escaping & < >, a spelling
+    // neither the raw secret nor its json encoding matches; the message is a Rust `String`, so
+    // the secret is repeated in the context
+    let secret = PhpString::from(b"tok-caf\xE9&b-supersecret".to_vec());
+    let formatter = redacting(
+        HtmlFormatter::new(Some("Y-m-d")),
+        RedactingOptions::default(),
+    );
+    let output = format(
+        &formatter,
+        &log(
+            "calling api",
+            array([("token", secret.clone().into()), ("copy", secret.into())]),
+        ),
+    );
+    assert_eq!(
+        (false, true),
+        (
+            output.contains("tok-caf\u{FFFD}&amp;b-supersecret"),
+            output.contains("<pre>[REDACTED]</pre>")
+        ),
+        "{output}"
+    );
+}
+
+/// `provideWrappedFormatters()`.
+#[rstest]
+#[case::line(shared(line("%message% %context%")))]
+#[case::json(shared(JsonFormatter::default()))]
+fn testRedactsSensitivePublicPropertiesOfObjects(#[case] inner: SharedFormatter) {
+    let user = StdClass::object(array([
+        ("name", "bob".into()),
+        ("password", "hunter22-secret".into()),
+    ]));
+    let formatter = RedactingFormatter::new(inner, RedactingOptions::default()).unwrap();
+    let output = format(&formatter, &log("login", array([("user", user)])));
+    assert_eq!(
+        (false, true),
+        (output.contains("hunter22-secret"), output.contains("bob")),
+        "{output}"
+    );
+}
+
+/// A `JsonSerializable` class: its public properties and `jsonSerialize()`.
+#[derive(Debug)]
+struct JsonSerializableObject {
+    public: PhpArray,
+    serialized: Result<Value, Thrown>,
+}
+
+impl PhpObject for JsonSerializableObject {
+    fn class(&self) -> &'static str {
+        "JsonSerializable@anonymous"
+    }
+
+    fn properties(&self) -> PhpArray {
+        self.public.clone()
+    }
+
+    fn json_serialize(&self) -> Option<Result<Value, Thrown>> {
+        Some(self.serialized.clone())
+    }
+}
+
+#[rstest]
+#[case::line(shared(line("%message% %context%")))]
+#[case::json(shared(JsonFormatter::default()))]
+fn testRedactsSensitiveKeysReturnedByJsonSerialize(#[case] inner: SharedFormatter) {
+    let client = Value::new_object(JsonSerializableObject {
+        public: PhpArray::new(),
+        serialized: Ok(Value::Array(array([
+            ("id", 42_i64.into()),
+            ("token", "tok_ABCDEFGH123456".into()),
+        ]))),
+    });
+    let formatter = RedactingFormatter::new(inner, RedactingOptions::default()).unwrap();
+    let output = format(&formatter, &log("call", array([("client", client)])));
+    assert!(!output.contains("tok_ABCDEFGH123456"), "{output}");
+}
+
+#[test]
+fn testRedactsSensitiveKeysInNestedObjectsWithSensitiveParameterSupportDisabled() {
+    let account = StdClass::object(array([(
+        "credentials",
+        StdClass::object(array([("api_key", "key-abcdef-123456".into())])),
+    )]));
+    let formatter = redacting(
+        JsonFormatter::default(),
+        RedactingOptions {
+            redact_sensitive_parameters: false,
+            ..RedactingOptions::default()
+        },
+    );
+    let output = format(&formatter, &log("test", array([("account", account)])));
+    assert!(!output.contains("key-abcdef-123456"), "{output}");
+}
+
+/// An inner formatter which does not normalize the context, so only the
+/// collection runs `jsonSerialize()`.
+#[derive(Debug)]
+struct MessageFormatter;
+
+impl FormatterInterface for MessageFormatter {
+    fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
+        Ok(record.message.as_str().into())
+    }
+
+    fn format_batch(&self, _: &[LogRecord]) -> Result<Value, Thrown> {
+        Ok("".into())
+    }
+}
+
+#[test]
+fn testAThrowingJsonSerializeDoesNotBreakCollection() {
+    let object = Value::new_object(JsonSerializableObject {
+        public: array([("token", "tok-supersecret-value".into())]),
+        serialized: Err(Thrown::new("RuntimeException", "nope", 0)),
+    });
+    let formatter = redacting(MessageFormatter, RedactingOptions::default());
+    let output = format(
+        &formatter,
+        &log("got tok-supersecret-value", array([("o", object)])),
+    );
+    assert_eq!("got [REDACTED]", output);
+}
+
+#[test]
+fn testRedactsSecretsWhenTheWrappedFormatterEscapesUnicodeAndSlashes() {
+    let mut json = JsonFormatter::default();
+    json.normalizer_mut()
+        .remove_json_encode_option(JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    let formatter = redacting(json, RedactingOptions::default());
+    let output = format(
+        &formatter,
+        &log(
+            "token is sécret/éé-1234",
+            array([("token", "sécret/éé-1234".into())]),
+        ),
+    );
+    assert_eq!(
+        (false, 2),
+        (
+            output.contains("1234"),
+            output.matches("[REDACTED]").count()
+        ),
+        "{output}"
+    );
+}
+
+#[test]
+fn testRedactsMultilineSecretsWhoseLineBreaksTheLineFormatterReplaced() {
+    let formatter = redacting(line("%message%"), RedactingOptions::default());
+    let output = format(
+        &formatter,
+        &log(
+            "pw: line1\nline2xx",
+            array([("password", "line1\nline2xx".into())]),
+        ),
+    );
+    assert_eq!("pw: [REDACTED]", output);
 }

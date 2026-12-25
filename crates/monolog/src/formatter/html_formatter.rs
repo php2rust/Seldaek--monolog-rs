@@ -115,6 +115,9 @@ impl HtmlFormatter {
     /// `convertToString($data)`: scalars as PHP casts them, anything else
     /// normalized and pretty-printed as JSON.
     fn convert_to_string(&self, data: &Value) -> Result<Vec<u8>, Thrown> {
+        if matches!(data, Value::Float(f) if f.is_nan()) {
+            return Ok(b"NaN".to_vec());
+        }
         if let Some(string) = data
             .to_php_string()
             .filter(|_| !matches!(data, Value::Resource(_)))

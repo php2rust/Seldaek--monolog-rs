@@ -1,4 +1,4 @@
-//! DeduplicationHandlerTest.php at monolog/monolog d7059e4c. Names and
+//! DeduplicationHandlerTest.php at monolog/monolog e371dd28. Names and
 //! assertions are PHPUnit's.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/DeduplicationHandlerTest.php
@@ -8,11 +8,15 @@
 //! test's steps first.
 
 use std::fs;
+#[cfg(unix)]
+use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use monolog::handler::{DeduplicationHandler, DeduplicationOptions, HandlerInterface, TestHandler};
 use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
+#[cfg(unix)]
+use nix::unistd::geteuid;
 use php_date::DateTimeImmutable;
 use rstest::{fixture, rstest};
 use tempfile::TempDir;
@@ -171,4 +175,58 @@ fn testGcOldLogs(dir: TempDir) {
     assert!(test.has_records(Level::Error).unwrap());
     assert!(test.has_records(Level::Critical).unwrap());
     assert!(!test.has_records(Level::Warning).unwrap());
+}
+
+#[rstest]
+fn testFutureDatedEntriesDoNotSuppressRecords(dir: TempDir) {
+    fs::write(store(dir.path()), "9999999999:ERROR:test\n").unwrap();
+
+    let test = test_handler();
+    let handler = handler(&test, dir.path());
+    handler.handle(get_record(Level::Error, "test")).unwrap();
+    handler.flush().unwrap();
+
+    assert!(test.has_records(Level::Error).unwrap());
+}
+
+/// `new DeduplicationHandler($test)`.
+fn default_handler(test: &Arc<TestHandler>) -> DeduplicationHandler {
+    DeduplicationHandler::new(test.clone(), DeduplicationOptions::default()).unwrap()
+}
+
+#[test]
+fn testDefaultStoreIsSpecificToTheCurrentUser() {
+    #[cfg(unix)]
+    let uid = geteuid().as_raw();
+    #[cfg(not(unix))]
+    let uid = 0;
+    let handler = default_handler(&test_handler());
+    let store = handler.deduplication_store().to_string_lossy();
+    assert!(store.ends_with(&format!("-{uid}.log")), "{store}");
+}
+
+/// Making a symbolic link needs a special right on Windows.
+#[cfg(unix)]
+#[rstest]
+fn testDefaultStoreIsNotUsedWhenItIsASymlink(dir: TempDir) {
+    let test = test_handler();
+    let handler = default_handler(&test);
+    let store = handler.deduplication_store();
+    let target = dir.path().join("monolog_dedup_target.log");
+    fs::write(&target, "").unwrap();
+    let _ = fs::remove_file(store);
+    symlink(&target, store).unwrap();
+
+    handler.handle(get_record(Level::Error, "test")).unwrap();
+    let flushed = handler.flush();
+    fs::remove_file(store).unwrap();
+    flushed.unwrap();
+
+    assert_eq!(
+        (true, ""),
+        (
+            test.has_records(Level::Error).unwrap(),
+            fs::read_to_string(&target).unwrap().as_str()
+        )
+    );
 }

@@ -135,7 +135,7 @@ impl MailHandler for MandrillHandler {
     /// (HTML or text) and the current date, posted raw.
     fn send(&self, content: &[u8], _records: &[LogRecord]) -> Result<(), Thrown> {
         let message = self.message.clone();
-        let message = if mail_handler::is_html_body(content) {
+        let message = if mail_handler::is_html_body(self, content)? {
             message.html(content)
         } else {
             message.text(content)

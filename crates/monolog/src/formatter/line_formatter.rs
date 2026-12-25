@@ -3,7 +3,9 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/LineFormatter.php
 
+use std::any::Any;
 use std::fmt::{self, Write};
+use std::mem;
 use std::path::MAIN_SEPARATOR;
 #[expect(
     clippy::disallowed_types,
@@ -11,7 +13,7 @@ use std::path::MAIN_SEPARATOR;
 )]
 use std::sync::Arc;
 
-use php_value::{PhpObject as _, Thrown, Value, string};
+use php_value::{Key, PhpObject as _, Thrown, Value, string};
 
 use super::FormatterInterface;
 use super::normalizer_formatter::{self, Normalize, NormalizerFormatter};
@@ -36,6 +38,7 @@ pub type StacktracesParser = Arc<dyn Fn(&str) -> Option<String> + Send + Sync>;
 pub struct LineFormatter {
     normalizer: NormalizerFormatter,
     format: String,
+    format_parts: Vec<FormatPart>,
     allow_inline_line_breaks: bool,
     ignore_empty_context_and_extra: bool,
     include_stacktraces: bool,
@@ -72,9 +75,11 @@ impl LineFormatter {
     /// [`Self::ignore_empty_context_and_extra`] and
     /// [`Self::include_stacktraces`].
     pub fn new(format: Option<&str>, date_format: Option<&str>) -> Self {
+        let format = format.unwrap_or(Self::SIMPLE_FORMAT);
         Self {
             normalizer: NormalizerFormatter::new(date_format),
-            format: format.unwrap_or(Self::SIMPLE_FORMAT).to_owned(),
+            format: format.to_owned(),
+            format_parts: parse_format(format),
             allow_inline_line_breaks: false,
             ignore_empty_context_and_extra: false,
             include_stacktraces: false,
@@ -83,6 +88,18 @@ impl LineFormatter {
             stacktraces_parser: None,
             base_path: String::new(),
         }
+    }
+
+    /// `getFormat()`: the format the records are written with.
+    pub fn get_format(&self) -> &str {
+        &self.format
+    }
+
+    /// Changes the protected `$format`, as a subclass may do.
+    pub fn set_format(&mut self, format: &str) -> &mut Self {
+        format.clone_into(&mut self.format);
+        self.format_parts = parse_format(format);
+        self
     }
 
     /// The normalizer settings (`NormalizerFormatter`'s methods).
@@ -148,41 +165,39 @@ impl LineFormatter {
                 });
             vars.insert("level_name", Value::String(name.into()));
         }
-        let mut output = self.format.clone();
-        for section in ["extra", "context"] {
-            let Some(Value::Array(values)) = vars.get(&section.into()).cloned() else {
-                continue;
-            };
-            let mut kept = values.clone();
-            for (key, value) in values.iter() {
-                let placeholder = format!("%{section}.{}%", String::from_utf8_lossy(&key.bytes()));
-                if output.contains(&placeholder) {
-                    output = output.replace(&placeholder, &self.stringify(value)?);
-                    kept.remove(key);
+        // keys printed on their own are left out of %context% and %extra%
+        let mut remaining = vars.clone();
+        for part in &self.format_parts {
+            if let FormatPart::Item(section, key) = part
+                && let Some(Value::Array(values)) = remaining.get_mut(&(*section).into())
+            {
+                values.remove(&Key::from(key.as_str()));
+            }
+        }
+
+        // the line is built from the parsed format, so placeholders in
+        // logged values are never expanded
+        let mut output = String::new();
+        for part in &self.format_parts {
+            match part {
+                FormatPart::Text(text) => output.push_str(text),
+                // %context.x% and %extra.x% of a missing key are removed
+                FormatPart::Item(section, key) => {
+                    if let Some(Value::Array(values)) = vars.get(&(*section).into())
+                        && let Some(value) = values.get(&Key::from(key.as_str()))
+                    {
+                        output.push_str(&self.stringify(value)?);
+                    }
+                }
+                FormatPart::Field(name) => {
+                    let value = remaining.get(&(*name).into()).unwrap_or(&Value::Null);
+                    let is_empty_section = SECTIONS.contains(name)
+                        && matches!(value, Value::Array(values) if values.is_empty());
+                    if !(self.ignore_empty_context_and_extra && is_empty_section) {
+                        output.push_str(&self.stringify(value)?);
+                    }
                 }
             }
-            vars.insert(section, Value::Array(kept));
-        }
-        if self.ignore_empty_context_and_extra {
-            for section in ["context", "extra"] {
-                let empty = matches!(
-                    vars.get(&section.into()),
-                    Some(Value::Array(values)) if values.is_empty()
-                );
-                if empty {
-                    vars.remove(&section.into());
-                    output = output.replace(&format!("%{section}%"), "");
-                }
-            }
-        }
-        for (key, value) in vars.iter() {
-            let placeholder = format!("%{}%", String::from_utf8_lossy(&key.bytes()));
-            if output.contains(&placeholder) {
-                output = output.replace(&placeholder, &self.stringify(value)?);
-            }
-        }
-        if output.contains('%') {
-            output = remove_unused_placeholders(&output);
         }
         Ok(output)
     }
@@ -311,6 +326,10 @@ impl Normalize for LineFormatter {
 }
 
 impl FormatterInterface for LineFormatter {
+    fn as_any(&self) -> Option<&dyn Any> {
+        Some(self)
+    }
+
     fn format(&self, record: &LogRecord) -> Result<Value, Thrown> {
         self.format_line(record).map(Value::from)
     }
@@ -324,44 +343,70 @@ impl FormatterInterface for LineFormatter {
     }
 }
 
-/// `preg_replace('/%(?:extra|context)\..+?%/', '', $output)`.
-fn remove_unused_placeholders(output: &str) -> String {
-    let mut out = String::with_capacity(output.len());
-    let mut rest = output;
+/// The record fields whose items have placeholders of their own.
+const SECTIONS: [&str; 2] = ["context", "extra"];
+
+/// The record fields (`LogRecord::toArray()`). Only those are placeholders,
+/// so a stray `%` does not take the next one.
+const FIELDS: [&str; 7] = [
+    "message",
+    "context",
+    "level",
+    "level_name",
+    "channel",
+    "datetime",
+    "extra",
+];
+
+/// A part of the format (`$formatParts`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum FormatPart {
+    /// Text between placeholders.
+    Text(String),
+    /// `%name%`.
+    Field(&'static str),
+    /// `%context.key%` or `%extra.key%`.
+    Item(&'static str, String),
+}
+
+/// `parseFormat($names)`.
+fn parse_format(format: &str) -> Vec<FormatPart> {
+    let mut parts = Vec::new();
+    let mut text = String::new();
+    let mut rest = format;
     while let Some(start) = rest.find('%') {
         let after = &rest[start + 1..];
-        let name = ["extra.", "context."]
-            .into_iter()
-            .find(|prefix| after.starts_with(prefix));
-        let end = name.and_then(|prefix| {
-            let tail = &after[prefix.len()..];
-            // `.+?%`: at least one character, then the nearest `%`
-            // (`.` does not match a line break).
-            let mut chars = tail.char_indices();
-            let (_, first) = chars.next()?;
-            if first == '\n' {
-                return None;
-            }
-            for (index, c) in chars {
-                if c == '\n' {
-                    return None;
-                }
-                if c == '%' {
-                    return Some(prefix.len() + index + 1);
-                }
-            }
-            None
+        let placeholder = after.find('%').and_then(|end| {
+            let name = &after[..end];
+            let part = SECTIONS
+                .into_iter()
+                .find_map(|section| {
+                    let key = name.strip_prefix(section)?.strip_prefix('.')?;
+                    Some(FormatPart::Item(section, key.to_owned()))
+                })
+                .or_else(|| {
+                    let field = FIELDS.into_iter().find(|field| *field == name)?;
+                    Some(FormatPart::Field(field))
+                })?;
+            Some((part, &after[end + 1..]))
         });
-        if let Some(end) = end {
-            out.push_str(&rest[..start]);
-            rest = &after[end..];
+        if let Some((part, next)) = placeholder {
+            text.push_str(&rest[..start]);
+            if !text.is_empty() {
+                parts.push(FormatPart::Text(mem::take(&mut text)));
+            }
+            parts.push(part);
+            rest = next;
         } else {
-            out.push_str(&rest[..=start]);
+            text.push_str(&rest[..=start]);
             rest = after;
         }
     }
-    out.push_str(rest);
-    out
+    text.push_str(rest);
+    if !text.is_empty() {
+        parts.push(FormatPart::Text(text));
+    }
+    parts
 }
 
 /// `preg_replace('/(?<!\\\\)\\\\[rn]/', "\n", $str)`: JSON's `\n` and

@@ -1,4 +1,4 @@
-//! ProcessHandlerTest.php at monolog/monolog d7059e4c.
+//! ProcessHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! `DUMMY_COMMAND` is `php -r "echo fgets(STDIN);"`; here `head -n 1`
 //! does the same without PHP. The tests that need a running command are

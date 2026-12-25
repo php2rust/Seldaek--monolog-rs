@@ -1,4 +1,4 @@
-//! RollbarHandlerTest.php at monolog/monolog d7059e4c. The mocked
+//! RollbarHandlerTest.php at monolog/monolog e371dd28. The mocked
 //! `RollbarLogger` is a test logger that keeps the arguments of its last
 //! `log()` call.
 //!

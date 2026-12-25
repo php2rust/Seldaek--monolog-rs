@@ -1,4 +1,4 @@
-//! SocketHandlerTest.php at monolog/monolog d7059e4c.
+//! SocketHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! PHPUnit mocks the protected stream methods; here a [`MockTransport`]
 //! replaces them, and `testInvalidHostname` uses the real transport.
@@ -317,6 +317,46 @@ fn testWritingTimeoutIsActuallyWaitedOutBeforeThrowing() {
                 .to_string()
                 .contains("Write timed-out, no data sent"),
             elapsed > 0.15
+        )
+    );
+}
+
+#[test]
+fn testSocketIsClosedWhenFwriteReturnsFalse() {
+    let transport = MockTransport {
+        fwrite: Some(Arc::new(|_, _| None)),
+        ..MockTransport::default()
+    };
+    let handler = set_mock_handler(&transport);
+    let thrown = write_record(&handler, "Hello world").unwrap_err();
+    // the next write must reconnect instead of reusing the failed socket
+    assert_eq!(
+        ("RuntimeException", 1, false),
+        (
+            thrown.class.as_str(),
+            transport.memory.writes.load(Ordering::SeqCst),
+            handler.is_connected()
+        )
+    );
+}
+
+#[test]
+fn testSocketIsClosedWhenStreamTimesOut() {
+    let transport = MockTransport {
+        fwrite: Some(Arc::new(|_, _| Some(6))),
+        timed_out: Some(true),
+        ..MockTransport::default()
+    };
+    let handler = set_mock_handler(&transport);
+    let thrown = write_record(&handler, "Hello world").unwrap_err();
+    // the next write must reconnect instead of reusing the timed-out socket
+    assert_eq!(
+        ("RuntimeException", 1, 1, false),
+        (
+            thrown.class.as_str(),
+            transport.memory.writes.load(Ordering::SeqCst),
+            transport.memory.metadata_calls.load(Ordering::SeqCst),
+            handler.is_connected()
         )
     );
 }

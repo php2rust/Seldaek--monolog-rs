@@ -121,10 +121,16 @@ impl HandlerInterface for FilterHandler {
     }
 
     fn handle_batch(&self, records: Vec<LogRecord>) -> Result<(), Thrown> {
-        let filtered: Vec<LogRecord> = records
-            .into_iter()
-            .filter(|record| self.is_handling(record))
-            .collect();
+        let mut filtered = Vec::with_capacity(records.len());
+        for record in records {
+            if self.is_handling(&record) {
+                filtered.push(if self.base.has_processors() {
+                    self.base.process_record(record)?
+                } else {
+                    record
+                });
+            }
+        }
         let Some(last) = filtered.last() else {
             return Ok(());
         };

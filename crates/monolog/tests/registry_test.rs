@@ -1,4 +1,4 @@
-//! RegistryTest.php at monolog/monolog d7059e4c.
+//! RegistryTest.php at monolog/monolog e371dd28.
 //!
 //! The registry is global, so these tests hold one lock while they run
 //! (PHPUnit runs them one after another). `Registry::test2()` goes

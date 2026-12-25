@@ -10,8 +10,8 @@
 use php_value::{Thrown, ops};
 
 use super::AbstractProcessingHandler;
-use crate::formatter::HtmlFormatter;
-use crate::{LogRecord, SharedFormatter, shared};
+use crate::formatter::{HtmlFormatter, LineFormatter};
+use crate::{LogRecord, SharedFormatter, shared, utils};
 
 /// `MailHandler`'s abstract method.
 pub trait MailHandler: AbstractProcessingHandler {
@@ -66,9 +66,29 @@ pub fn get_highest_record(records: &[LogRecord]) -> Option<&LogRecord> {
     highest
 }
 
-/// `isHtmlBody($body)`: the body starts with `<`.
-pub fn is_html_body(body: &[u8]) -> bool {
-    body.first() == Some(&b'<')
+/// `isHtmlBody($body)`: whether the body is sent as `text/html`.
+///
+/// The formatter tells where possible: a plain-text `LineFormatter`'s body
+/// can start with whatever the log message starts with, so its first byte
+/// would let a message choose the content type of the mail.
+pub fn is_html_body<H>(handler: &H, body: &[u8]) -> Result<bool, Thrown>
+where
+    H: MailHandler + ?Sized,
+{
+    let formatter = utils::unwrap_formatter(&handler.get_formatter()?);
+    if let Some(formatter) = formatter.as_any() {
+        if formatter.is::<HtmlFormatter>() {
+            return Ok(true);
+        }
+        if let Some(formatter) = formatter.downcast_ref::<LineFormatter>() {
+            // ltrim()
+            let format = formatter
+                .get_format()
+                .trim_start_matches([' ', '\n', '\r', '\t', '\x0B', '\0']);
+            return Ok(format.starts_with('<'));
+        }
+    }
+    Ok(body.first() == Some(&b'<'))
 }
 
 /// `getDefaultFormatter()`: an [`HtmlFormatter`].

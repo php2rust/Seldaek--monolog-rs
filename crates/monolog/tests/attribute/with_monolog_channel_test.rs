@@ -1,4 +1,4 @@
-//! WithMonologChannelTest.php at monolog/monolog d7059e4c.
+//! WithMonologChannelTest.php at monolog/monolog e371dd28.
 //!
 //! Not ported: `testOnConstructorParameter`, which reads the attribute
 //! from a constructor parameter through PHP reflection.

@@ -1,4 +1,4 @@
-//! ElasticsearchHandlerTest.php at monolog/monolog d7059e4c.
+//! ElasticsearchHandlerTest.php at monolog/monolog e371dd28.
 //!
 //! PHP builds an elasticsearch-php client and skips every test when no
 //! Elasticsearch answers on 127.0.0.1:9200. Here the tests that only

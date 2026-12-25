@@ -15,6 +15,7 @@ resolver = "3"
 [workspace.dependencies]
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php-hash = { package = "php2rust-hash", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 php-regex = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
 aws-sdk-dynamodb = "1.141.0"
@@ -30,7 +31,6 @@ graylog-gelf = { path = "crates/gelf" }
 lapin = "4.13.0"
 lettre = { version = "0.11.25", default-features = false, features = ["builder"] }
 bson = "3.1.0"
-md-5 = "0.11.0"
 nix = { version = "0.32.0", default-features = false, features = ["signal"] }
 mongodb = { version = "3.10.2", default-features = false, features = ["bson-3", "compat-3-0-0", "dns-resolver", "rustls-tls", "sync"] }
 redis = { version = "1.8.4", default-features = false }
