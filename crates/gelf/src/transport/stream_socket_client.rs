@@ -23,16 +23,18 @@ use std::time::Duration;
 use std::{fmt, fs};
 
 use php_value::{Key, PhpArray, Thrown, Value, ops};
-use rustls::client::WebPkiServerVerifier;
+use rustls::client::{WebPkiServerVerifier, verify_server_name};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::crypto::{CryptoProvider, aws_lc_rs, verify_tls12_signature, verify_tls13_signature};
 use rustls::pki_types::pem::PemObject as _;
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
+use rustls::server::ParsedCertificate;
 use rustls::{
     CertificateError, ClientConfig, ClientConnection, DigitallySignedStruct, RootCertStore,
     SignatureScheme, StreamOwned,
 };
 use socket2::{Domain, Protocol, SockAddr, Socket, Type};
+use x509_parser::prelude::{ASN1Time, FromDer as _, X509Certificate};
 
 /// The socket of a transport: what `StreamSocketClient` does.
 pub trait SocketClient: fmt::Debug + Send {
@@ -279,8 +281,8 @@ impl StreamSocketClient {
             .build()
             .map_err(|error| socket_error(error.to_string()))?,
             provider: Arc::clone(&provider),
-            verify_peer: verify_peer
-                && !bool_option(&self.context, "ssl", "allow_self_signed", false),
+            verify_peer,
+            allow_self_signed: bool_option(&self.context, "ssl", "allow_self_signed", false),
             verify_peer_name: bool_option(&self.context, "ssl", "verify_peer_name", true),
         };
         let config = ClientConfig::builder_with_provider(provider)
@@ -338,7 +340,29 @@ struct Verifier {
     #[expect(clippy::disallowed_types, reason = "rustls's provider type")]
     provider: Arc<CryptoProvider>,
     verify_peer: bool,
+    /// `allow_self_signed`: with `verify_peer`, a certificate that is its
+    /// own issuer needs no authority. Its dates, its own signature and
+    /// (with `verify_peer_name`) its name are still checked, as OpenSSL
+    /// does.
+    allow_self_signed: bool,
     verify_peer_name: bool,
+}
+
+/// Whether the certificate is its own issuer, signed with its own key and
+/// valid at `now`. What cannot be read counts against it.
+fn is_self_signed(certificate: &CertificateDer<'_>, now: UnixTime) -> bool {
+    let Ok((_, parsed)) = X509Certificate::from_der(certificate) else {
+        return false;
+    };
+    let Some(now) = i64::try_from(now.as_secs())
+        .ok()
+        .and_then(|seconds| ASN1Time::from_timestamp(seconds).ok())
+    else {
+        return false;
+    };
+    parsed.subject().as_raw() == parsed.issuer().as_raw()
+        && parsed.verify_signature(None).is_ok()
+        && parsed.validity().is_valid_at(now)
 }
 
 impl ServerCertVerifier for Verifier {
@@ -351,6 +375,13 @@ impl ServerCertVerifier for Verifier {
         now: UnixTime,
     ) -> Result<ServerCertVerified, rustls::Error> {
         if !self.verify_peer {
+            return Ok(ServerCertVerified::assertion());
+        }
+        if self.allow_self_signed && is_self_signed(end_entity, now) {
+            if self.verify_peer_name {
+                let certificate = ParsedCertificate::try_from(end_entity)?;
+                verify_server_name(&certificate, server_name)?;
+            }
             return Ok(ServerCertVerified::assertion());
         }
         match self.webpki.verify_server_cert(
@@ -482,5 +513,101 @@ impl SocketClient for StreamSocketClient {
         }
         self.context = context;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use rcgen::{BasicConstraints, CertificateParams, CertifiedIssuer, IsCa, KeyPair};
+    use rstest::{fixture, rstest};
+
+    use super::*;
+
+    /// A certificate for `localhost`, and the same from an authority that
+    /// nobody trusts.
+    struct Certificates {
+        self_signed: CertificateDer<'static>,
+        expired: CertificateDer<'static>,
+        from_unknown_authority: CertificateDer<'static>,
+    }
+
+    #[fixture]
+    fn certificates() -> Certificates {
+        let key = KeyPair::generate().expect("a key");
+        let params = || CertificateParams::new(["localhost".to_owned()]).expect("parameters");
+        let self_signed = params().self_signed(&key).expect("a certificate");
+        let mut old = params();
+        old.not_after = rcgen::date_time_ymd(2001, 1, 1);
+        let expired = old.self_signed(&key).expect("a certificate");
+        let mut authority = CertificateParams::new([]).expect("parameters");
+        authority.is_ca = IsCa::Ca(BasicConstraints::Unconstrained);
+        let authority = CertifiedIssuer::self_signed(authority, KeyPair::generate().expect("a key"))
+            .expect("an authority");
+        let signed = params().signed_by(&key, &authority).expect("a certificate");
+        Certificates {
+            self_signed: self_signed.der().clone(),
+            expired: expired.der().clone(),
+            from_unknown_authority: signed.der().clone(),
+        }
+    }
+
+    #[expect(
+        clippy::disallowed_types,
+        reason = "rustls takes its provider and roots as Arcs"
+    )]
+    fn verify(
+        certificate: &CertificateDer<'_>,
+        name: &str,
+        allow_self_signed: bool,
+        verify_peer_name: bool,
+    ) -> bool {
+        let provider = Arc::new(aws_lc_rs::default_provider());
+        let roots = RootCertStore {
+            roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
+        };
+        let verifier = Verifier {
+            webpki: WebPkiServerVerifier::builder_with_provider(
+                Arc::new(roots),
+                Arc::clone(&provider),
+            )
+            .build()
+            .expect("a verifier"),
+            provider,
+            verify_peer: true,
+            allow_self_signed,
+            verify_peer_name,
+        };
+        let name = ServerName::try_from(name.to_owned()).expect("a name");
+        verifier
+            .verify_server_cert(certificate, &[], &name, &[], UnixTime::now())
+            .is_ok()
+    }
+
+    #[rstest]
+    #[case::self_signed_is_refused_by_default(false, true, "localhost", false)]
+    #[case::self_signed_is_accepted_when_allowed(true, true, "localhost", true)]
+    #[case::self_signed_for_another_name_is_refused(true, true, "example.com", false)]
+    #[case::self_signed_for_another_name_without_name_check(true, false, "example.com", true)]
+    fn allow_self_signed_accepts_a_self_signed_certificate(
+        certificates: Certificates,
+        #[case] allow_self_signed: bool,
+        #[case] verify_peer_name: bool,
+        #[case] name: &str,
+        #[case] accepted: bool,
+    ) {
+        assert_eq!(
+            verify(&certificates.self_signed, name, allow_self_signed, verify_peer_name),
+            accepted
+        );
+    }
+
+    #[rstest]
+    fn allow_self_signed_still_refuses_an_unknown_authority(certificates: Certificates) {
+        assert!(!verify(&certificates.from_unknown_authority, "localhost", true, true));
+    }
+
+    #[rstest]
+    fn allow_self_signed_still_refuses_an_expired_certificate(certificates: Certificates) {
+        assert!(!verify(&certificates.expired, "localhost", true, true));
     }
 }
