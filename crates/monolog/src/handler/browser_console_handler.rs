@@ -1,16 +1,17 @@
 //! `BrowserConsoleHandler`: sends records to the browser's JavaScript
 //! console, in a script at the end of the response.
 //!
-//! The records of all instances collect in one process-wide list, as in
-//! PHP's static `$records`. PHP prints the script from a shutdown
-//! function on a web request; a Rust server calls
-//! [`BrowserConsoleHandler::send`] with its [`WebRequest`] when the
-//! response body is complete.
+//! The records of all instances collect in one list, as in PHP's static
+//! `$records`. A PHP static lives for one request, so the list is
+//! thread-local: a server that handles a request on one thread keeps the
+//! records of parallel visitors apart. PHP prints the script from a
+//! shutdown function on a web request; a Rust server calls
+//! [`BrowserConsoleHandler::send`] with its [`WebRequest`] on the thread of
+//! the request, when the response body is complete.
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/BrowserConsoleHandler.php
 
-use std::sync::Mutex;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::cell::RefCell;
 
 use php_regex::Pcre;
 use php_value::json::JSON_HEX_TAG;
@@ -20,18 +21,16 @@ use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
 use super::web_request::WebRequest;
 use crate::formatter::LineFormatter;
-use crate::shared::lock;
 use crate::utils::{self, DEFAULT_JSON_FLAGS};
 use crate::{Level, LevelSpec, LogRecord, SharedFormatter, shared};
 
-/// `static::$initialized`.
-static INITIALIZED: AtomicBool = AtomicBool::new(false);
+thread_local! {
+    /// `static::$records`.
+    static RECORDS: RefCell<Vec<LogRecord>> = const { RefCell::new(Vec::new()) };
 
-/// `static::$records`.
-static RECORDS: Mutex<Vec<LogRecord>> = Mutex::new(Vec::new());
-
-/// `handleCustomStyles()`'s `static $labels`: a label and its color.
-static LABELS: Mutex<Vec<(Vec<u8>, &'static str)>> = Mutex::new(Vec::new());
+    /// `handleCustomStyles()`'s `static $labels`: a label and its color.
+    static LABELS: RefCell<Vec<(Vec<u8>, &'static str)>> = const { RefCell::new(Vec::new()) };
+}
 
 /// `handleCustomStyles()`'s `static $colors`.
 const COLORS: [&str; 7] = ["blue", "green", "red", "magenta", "orange", "black", "grey"];
@@ -75,7 +74,7 @@ impl BrowserConsoleHandler {
         if format == ResponseFormat::Unknown {
             return Ok(());
         }
-        if lock(&RECORDS).is_empty() {
+        if RECORDS.with_borrow(Vec::is_empty) {
             return Ok(());
         }
         let script = Self::generate_script()?;
@@ -106,7 +105,7 @@ impl BrowserConsoleHandler {
 
     /// `resetStatic()`.
     pub fn reset_static() {
-        lock(&RECORDS).clear();
+        RECORDS.with_borrow_mut(Vec::clear);
     }
 
     /// `getResponseFormat()`: from the first `Content-Type` header; HTML
@@ -138,7 +137,7 @@ impl BrowserConsoleHandler {
 
     /// `generateScript()`: the JavaScript for the collected records.
     pub fn generate_script() -> Result<String, Thrown> {
-        let records = lock(&RECORDS).clone();
+        let records = RECORDS.with_borrow(Clone::clone);
         let mut script = Vec::new();
         for record in &records {
             let context = dump("Context", &record.context)?;
@@ -251,8 +250,7 @@ fn handle_custom_styles(style: &[u8], string: &[u8]) -> Result<Vec<u8>, Thrown> 
             if name.trim_ascii() == b"autolabel" {
                 // Format the string as a label with consistent auto
                 // assigned background color.
-                let color = {
-                    let mut labels = lock(&LABELS);
+                let color = LABELS.with_borrow_mut(|labels| {
                     if let Some((_, color)) =
                         labels.iter().find(|(label, _)| label.as_slice() == string)
                     {
@@ -262,7 +260,7 @@ fn handle_custom_styles(style: &[u8], string: &[u8]) -> Result<Vec<u8>, Thrown> 
                         labels.push((string.to_vec(), color));
                         color
                     }
-                };
+                });
                 return format!(
                     "background-color: {color}; color: white; border-radius: 3px; padding: 0 2px 0 2px"
                 )
@@ -342,8 +340,7 @@ impl AbstractProcessingHandler for BrowserConsoleHandler {
     /// [`BrowserConsoleHandler::send`] as a shutdown function on a web
     /// request; the server calls it here.
     fn write(&self, record: LogRecord) -> Result<(), Thrown> {
-        lock(&RECORDS).push(record);
-        INITIALIZED.store(true, Ordering::Relaxed);
+        RECORDS.with_borrow_mut(|records| records.push(record));
         Ok(())
     }
 }

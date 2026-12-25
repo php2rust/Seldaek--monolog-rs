@@ -22,6 +22,7 @@
 //!
 //! Upstream: php-console/php-console src/PhpConsole/Connector.php
 
+use std::cell::RefCell;
 use std::fs;
 #[expect(
     clippy::disallowed_types,
@@ -261,10 +262,15 @@ pub struct Connector {
     state: Mutex<State>,
 }
 
-/// `Connector::$instance`.
-static INSTANCE: Mutex<Option<SharedConnector>> = Mutex::new(None);
-/// `Connector::$postponeStorage`.
-static POSTPONE_STORAGE: Mutex<Option<SharedStorage>> = Mutex::new(None);
+// A PHP static lives for one request, so these are thread-local: a server
+// that handles a request on one thread gives each visitor a connector of
+// their own.
+thread_local! {
+    /// `Connector::$instance`.
+    static INSTANCE: RefCell<Option<SharedConnector>> = const { RefCell::new(None) };
+    /// `Connector::$postponeStorage`.
+    static POSTPONE_STORAGE: RefCell<Option<SharedStorage>> = const { RefCell::new(None) };
+}
 
 /// Locks a mutex.
 #[expect(
@@ -313,52 +319,48 @@ impl Connector {
         Ok(connector)
     }
 
-    /// `getInstance()`: the process-wide connector.
-    #[expect(
-        clippy::significant_drop_tightening,
-        reason = "the check and the change are one step under the lock"
-    )]
+    /// `getInstance()`: the connector of the thread.
     pub fn get_instance() -> Result<SharedConnector, Thrown> {
-        let mut instance = lock(&INSTANCE);
-        if let Some(connector) = &*instance {
-            return Ok(connector.clone());
+        if let Some(connector) = INSTANCE.with_borrow(Clone::clone) {
+            return Ok(connector);
         }
         #[expect(clippy::disallowed_types, reason = "see the import")]
         let connector = Self::new(Arc::new(CliEnvironment::default()))?;
-        *instance = Some(connector.clone());
+        INSTANCE.set(Some(connector.clone()));
         Ok(connector)
     }
 
     /// Makes `connector` the one `getInstance()` gives.
     pub fn set_instance(connector: Option<SharedConnector>) {
-        *lock(&INSTANCE) = connector;
+        INSTANCE.set(connector);
     }
 
     /// `setPostponeStorage($storage)`: where responses that do not fit in
     /// the headers wait for the client.
     pub fn set_postpone_storage(storage: SharedStorage) -> Result<(), Thrown> {
-        if lock(&INSTANCE).is_some() {
+        if INSTANCE.with_borrow(Option::is_some) {
             return Err(exception(
                 "PhpConsole\\Connector::setPostponeStorage can be called only before PhpConsole\\Connector::getInstance()",
             ));
         }
-        *lock(&POSTPONE_STORAGE) = Some(storage);
+        POSTPONE_STORAGE.set(Some(storage));
         Ok(())
     }
 
     /// `getPostponeStorage()`: the session by default.
     fn get_postpone_storage(&self) -> SharedStorage {
-        let mut storage = lock(&POSTPONE_STORAGE);
-        storage
-            .get_or_insert_with(|| {
-                #[expect(clippy::disallowed_types, reason = "see the import")]
-                let session: SharedStorage = Arc::new(Session::new(
-                    "__PHP_Console_postponed",
-                    self.environment.clone(),
-                ));
-                session
-            })
-            .clone()
+        POSTPONE_STORAGE.with_borrow_mut(|storage| {
+            storage
+                .get_or_insert_with(|| {
+                    #[expect(clippy::disallowed_types, reason = "see the import")]
+                    let session: SharedStorage = Arc::new(Session::new(
+                        "__PHP_Console_postponed",
+                        self.environment.clone(),
+                    ));
+                    session
+                })
+                .clone()
+        })
     }
 
     fn state(&self) -> MutexGuard<'_, State> {

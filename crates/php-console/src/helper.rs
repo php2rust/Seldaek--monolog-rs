@@ -6,16 +6,19 @@
 //!
 //! Upstream: php-console/php-console src/PhpConsole/Helper.php
 
-use std::sync::Mutex;
+use std::cell::RefCell;
 
 use php_value::{Thrown, Value};
 
-use crate::connector::{Connector, SharedConnector, exception, lock};
+use crate::connector::{Connector, SharedConnector, exception};
 use crate::dispatcher::IgnoreTraceCalls;
 use crate::php::text;
 
-/// `Helper::$connector` and `Helper::$isActive`.
-static REGISTERED: Mutex<Option<(SharedConnector, bool)>> = Mutex::new(None);
+thread_local! {
+    /// `Helper::$connector` and `Helper::$isActive`, for the request of the
+    /// thread.
+    static REGISTERED: RefCell<Option<(SharedConnector, bool)>> = const { RefCell::new(None) };
+}
 
 /// `Helper`.
 #[derive(Debug)]
@@ -24,39 +27,33 @@ pub struct Helper;
 impl Helper {
     /// `register($connector)`: the given connector, or
     /// `Connector::getInstance()`.
-    #[expect(
-        clippy::significant_drop_tightening,
-        reason = "the check and the change are one step under the lock"
-    )]
     pub fn register(connector: Option<SharedConnector>) -> Result<SharedConnector, Thrown> {
-        let mut registered = lock(&REGISTERED);
-        if registered.is_some() {
+        if Self::is_registered() {
             return Err(exception("Helper already registered"));
         }
         let connector = match connector {
             Some(connector) => connector,
             None => Connector::get_instance()?,
         };
-        *registered = Some((connector.clone(), connector.is_active_client()));
+        REGISTERED.set(Some((connector.clone(), connector.is_active_client())));
         Ok(connector)
     }
 
     /// Forgets the registered connector, as a new PHP process starts
     /// without one.
     pub fn unregister() {
-        *lock(&REGISTERED) = None;
+        REGISTERED.set(None);
     }
 
     /// `isRegistered()`.
     pub fn is_registered() -> bool {
-        lock(&REGISTERED).is_some()
+        REGISTERED.with_borrow(Option::is_some)
     }
 
     /// `getConnector()`.
     pub fn get_connector() -> Result<SharedConnector, Thrown> {
-        lock(&REGISTERED)
-            .as_ref()
-            .map(|(connector, _)| connector.clone())
+        REGISTERED
+            .with_borrow(|registered| registered.as_ref().map(|(connector, _)| connector.clone()))
             .ok_or_else(|| {
                 exception("Helper is not registered. Call PhpConsole\\Helper::register()")
             })
@@ -64,7 +61,7 @@ impl Helper {
 
     /// `debug($data, $tags, $ignoreTraceCalls)`.
     pub fn debug(data: &Value, tags: &Value, ignore_trace_calls: &IgnoreTraceCalls) {
-        let registered = lock(&REGISTERED).clone();
+        let registered = REGISTERED.with_borrow(Clone::clone);
         if let Some((connector, true)) = registered {
             let ignore = match ignore_trace_calls {
                 IgnoreTraceCalls::Number(number) => IgnoreTraceCalls::Number(number + 1),

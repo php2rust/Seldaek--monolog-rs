@@ -1,14 +1,10 @@
 //! BrowserConsoleHandlerTest.php at monolog/monolog d7059e4c. The
-//! records are process-wide, so the tests run one at a time.
+//! records belong to a thread, so each test empties those of its own.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/BrowserConsoleHandlerTest.php
 
-#![expect(
-    clippy::used_underscore_binding,
-    reason = "the fixture's lock guard is held for the test, not read"
-)]
-
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::Arc;
+use std::thread;
 
 use monolog::Level;
 use monolog::handler::{BrowserConsoleHandler, FormattableHandlerInterface, HandlerInterface};
@@ -18,18 +14,14 @@ use rstest::{fixture, rstest};
 use super::web_support::RecordingRequest;
 use crate::support::{IdentityFormatter, Record, get_record, record_with};
 
-/// The browser console tests, one at a time.
-static SERIAL: Mutex<()> = Mutex::new(());
-
-/// `setUp()`: `BrowserConsoleHandler::resetStatic()`, under the lock.
+/// `setUp()`: a handler, after `BrowserConsoleHandler::resetStatic()`.
 #[fixture]
-fn serial() -> MutexGuard<'static, ()> {
-    let guard = SERIAL.lock().unwrap();
+fn handler() -> BrowserConsoleHandler {
     BrowserConsoleHandler::reset_static();
-    guard
+    new_handler()
 }
 
-fn handler() -> BrowserConsoleHandler {
+fn new_handler() -> BrowserConsoleHandler {
     let handler = BrowserConsoleHandler::new(Level::Debug, true).unwrap();
     handler.set_formatter(Arc::new(IdentityFormatter)).unwrap();
     handler
@@ -75,20 +67,14 @@ fn script(lines: &str) -> String {
     "foo\u{2028}bar\u{2029}baz",
     r#"c.debug("%cfoo\u2028bar\u2029baz", "font-weight: normal");"#
 )]
-fn testStyling(
-    #[from(serial)] _serial: MutexGuard<'static, ()>,
-    #[case] message: &str,
-    #[case] line: &str,
-) {
-    let handler = handler();
+fn testStyling(handler: BrowserConsoleHandler, #[case] message: &str, #[case] line: &str) {
     handler.handle(record_with(Level::Debug, message)).unwrap();
 
     assert_eq!(script(line), generate_script());
 }
 
 #[rstest]
-fn testAutolabel(#[from(serial)] _serial: MutexGuard<'static, ()>) {
-    let handler = handler();
+fn testAutolabel(handler: BrowserConsoleHandler) {
     handler
         .handle(get_record(Level::Debug, "[[foo]]{macro: autolabel}"))
         .unwrap();
@@ -137,12 +123,7 @@ fn context(pairs: &[(Key, &str)]) -> PhpArray {
         "c.groupEnd();",
     )
 )]
-fn testContext(
-    #[from(serial)] _serial: MutexGuard<'static, ()>,
-    #[case] context: PhpArray,
-    #[case] lines: &str,
-) {
-    let handler = handler();
+fn testContext(handler: BrowserConsoleHandler, #[case] context: PhpArray, #[case] lines: &str) {
     handler
         .handle(
             Record {
@@ -158,9 +139,9 @@ fn testContext(
 }
 
 #[rstest]
-fn testConcurrentHandlers(#[from(serial)] _serial: MutexGuard<'static, ()>) {
-    let handler1 = handler();
-    let handler2 = handler();
+fn testConcurrentHandlers(handler: BrowserConsoleHandler) {
+    let handler1 = handler;
+    let handler2 = new_handler();
 
     handler1.handle(get_record(Level::Debug, "test1")).unwrap();
     handler2.handle(get_record(Level::Debug, "test2")).unwrap();
@@ -180,9 +161,7 @@ fn testConcurrentHandlers(#[from(serial)] _serial: MutexGuard<'static, ()>) {
 }
 
 #[rstest]
-fn testGeneratedScriptContainsNoAngleBracket(#[from(serial)] _serial: MutexGuard<'static, ()>) {
-    let handler = handler();
-
+fn testGeneratedScriptContainsNoAngleBracket(handler: BrowserConsoleHandler) {
     let payload = "</script><!--<script>";
     handler
         .handle(
@@ -209,12 +188,7 @@ fn testGeneratedScriptContainsNoAngleBracket(#[from(serial)] _serial: MutexGuard
 #[case::html(&["Content-Type: text/html; charset=UTF-8"], "<script>")]
 #[case::javascript(&["content-type: application/javascript"], "(function")]
 #[case::json(&["Content-Type: application/json"], "")]
-fn send(
-    #[from(serial)] _serial: MutexGuard<'static, ()>,
-    #[case] response_headers: &[&str],
-    #[case] prefix: &str,
-) {
-    let handler = handler();
+fn send(handler: BrowserConsoleHandler, #[case] response_headers: &[&str], #[case] prefix: &str) {
     handler.handle(get_record(Level::Debug, "test")).unwrap();
     let request = RecordingRequest {
         response_headers: response_headers.iter().map(|h| (*h).to_owned()).collect(),
@@ -227,5 +201,28 @@ fn send(
     assert_eq!(
         (true, prefix.is_empty()),
         (output.starts_with(prefix), output.is_empty())
+    );
+}
+
+/// Two requests at the same time (no upstream test): a PHP static lives for
+/// one request, so one visitor never gets the records of another one.
+#[rstest]
+fn the_records_of_another_request_stay_out_of_the_script(handler: BrowserConsoleHandler) {
+    handler.handle(get_record(Level::Debug, "mine")).unwrap();
+    let other = thread::spawn(|| {
+        new_handler()
+            .handle(get_record(Level::Debug, "theirs"))
+            .unwrap();
+        generate_script()
+    })
+    .join()
+    .unwrap();
+
+    assert_eq!(
+        [
+            script(r#"c.debug("%cmine", "font-weight: normal");"#),
+            script(r#"c.debug("%ctheirs", "font-weight: normal");"#),
+        ],
+        [generate_script(), other]
     );
 }

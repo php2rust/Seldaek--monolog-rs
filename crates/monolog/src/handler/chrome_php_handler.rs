@@ -1,13 +1,14 @@
 //! `ChromePHPHandler`: sends records to the `ChromeLogger` browser
 //! extension in the `X-ChromeLogger-Data` response header.
 //!
-//! As in PHP, the rows of all instances collect in one process-wide
-//! header payload, and the handler sends the whole header again after
-//! each record.
+//! As in PHP, the rows of all instances collect in one header payload,
+//! and the handler sends the whole header again after each record. A PHP
+//! static lives for one request, so the payload is thread-local: a server
+//! that handles a request on one thread keeps parallel visitors apart.
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/ChromePHPHandler.php
 
-use std::sync::Mutex;
+use std::cell::RefCell;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -19,13 +20,12 @@ use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
 use super::web_request::SharedWebRequest;
 use crate::formatter::ChromePHPFormatter;
-use crate::shared::lock;
 use crate::utils::{self, DEFAULT_JSON_FLAGS};
 use crate::{
     JsonSerializableDateTimeImmutable, Level, LevelSpec, LogRecord, SharedFormatter, shared,
 };
 
-/// The process-wide state: PHP's static properties.
+/// The state of the thread: PHP's static properties.
 #[derive(Debug)]
 #[expect(
     clippy::struct_excessive_bools,
@@ -44,16 +44,23 @@ struct State {
     send_headers: bool,
 }
 
-/// PHP's static properties, shared by all instances.
-static STATE: Mutex<State> = Mutex::new(State {
-    initialized: false,
-    overflowed: false,
-    rows: Vec::new(),
-    request_uri: None,
-    send_headers: true,
-});
+thread_local! {
+    /// PHP's static properties, shared by all instances.
+    static STATE: RefCell<State> = const { RefCell::new(State::new()) };
+}
 
 impl State {
+    /// The values PHP's static properties start with.
+    const fn new() -> Self {
+        Self {
+            initialized: false,
+            overflowed: false,
+            rows: Vec::new(),
+            request_uri: None,
+            send_headers: true,
+        }
+    }
+
     /// `self::$json`.
     fn json(&self) -> Value {
         let mut json = PhpArray::new();
@@ -121,11 +128,12 @@ impl ChromePHPHandler {
     /// `resetStatic()` does: `initialized`, `overflowed`, `sendHeaders`
     /// and the rows.
     pub fn reset_static() {
-        let mut state = lock(&STATE);
-        state.initialized = false;
-        state.overflowed = false;
-        state.send_headers = true;
-        state.rows.clear();
+        STATE.with_borrow_mut(|state| {
+            state.initialized = false;
+            state.overflowed = false;
+            state.send_headers = true;
+            state.rows.clear();
+        });
     }
 
     /// `close()`: nothing to close.
@@ -146,15 +154,23 @@ impl ChromePHPHandler {
     /// past 3 KiB, the last row becomes a warning and the handler sends
     /// nothing more.
     fn send(&self) -> Result<(), Thrown> {
-        let mut state = lock(&STATE);
+        let data = STATE.with_borrow_mut(|state| self.header_data(state))?;
+        if let Some(data) = data.filter(|data| !data.trim().is_empty()) {
+            self.send_header(Self::HEADER_NAME, &data);
+        }
+        Ok(())
+    }
+
+    /// The header `send()` sends, or `None` when it sends nothing.
+    fn header_data(&self, state: &mut State) -> Result<Option<String>, Thrown> {
         if state.overflowed || !state.send_headers {
-            return Ok(());
+            return Ok(None);
         }
         if !state.initialized {
             state.initialized = true;
             state.send_headers = self.headers_accepted()?;
             if !state.send_headers {
-                return Ok(());
+                return Ok(None);
             }
             state.request_uri = Some(self.request.server("REQUEST_URI").unwrap_or_default());
         }
@@ -174,17 +190,13 @@ impl ChromePHPHandler {
             }
             data = state.encoded()?;
         }
-        let send_headers = state.send_headers;
-        drop(state);
-        if !data.trim().is_empty() {
-            self.send_header(Self::HEADER_NAME, &data, send_headers);
-        }
-        Ok(())
+        Ok(Some(data))
     }
 
-    /// `sendHeader($header, $content)`.
-    fn send_header(&self, header: &str, content: &str, send_headers: bool) {
-        if !self.request.headers_sent() && send_headers {
+    /// `sendHeader($header, $content)`; [`Self::header_data`] has checked
+    /// `self::$sendHeaders`.
+    fn send_header(&self, header: &str, content: &str) {
+        if !self.request.headers_sent() {
             self.request.header(&format!("{header}: {content}"));
         }
     }
@@ -231,7 +243,9 @@ impl AbstractProcessingHandler for ChromePHPHandler {
         if !messages.is_empty() {
             let formatted = self.get_formatter()?.format_batch(&messages)?;
             if let Value::Array(formatted) = formatted {
-                lock(&STATE).rows.extend(formatted.values().cloned());
+                STATE.with_borrow_mut(|state| {
+                    state.rows.extend(formatted.values().cloned());
+                });
             }
             self.send()?;
         }
@@ -242,7 +256,7 @@ impl AbstractProcessingHandler for ChromePHPHandler {
         if !self.request.is_web_request() {
             return Ok(());
         }
-        lock(&STATE).rows.push(record.formatted);
+        STATE.with_borrow_mut(|state| state.rows.push(record.formatted));
         self.send()
     }
 }
