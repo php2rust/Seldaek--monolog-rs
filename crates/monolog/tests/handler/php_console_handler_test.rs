@@ -11,16 +11,16 @@ use std::sync::{Arc, Mutex};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use monolog::error_handler::ErrorHandler;
-use monolog::handler::{PhpConsoleHandler, PhpConsoleOptions};
-use monolog::php_error::{E_USER_NOTICE, E_USER_WARNING};
-use monolog::throwable::ThrowableObject;
-use monolog::{Level, Logger, shared};
-use php_console::{
-    CLIENT_INFO_COOKIE, Connector, DebugMessage, Environment, ErrorMessage, Message,
-    PHP_HEADERS_SIZE, SharedConnector,
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_php_console_php_console::{
+    CLIENT_INFO_COOKIE, Connector, DebugMessage, Dumper, Environment, ErrorMessage, Handler,
+    Message, PHP_HEADERS_SIZE, SharedConnector, restore_exception_handler, set_exception_handler,
 };
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_seldaek_monolog::error_handler::ErrorHandler;
+use php2rs_seldaek_monolog::handler::{PhpConsoleHandler, PhpConsoleOptions};
+use php2rs_seldaek_monolog::php_error::{self, E_ALL, E_USER_NOTICE, E_USER_WARNING};
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
+use php2rs_seldaek_monolog::{Level, Logger, shared};
 use rstest::{fixture, rstest};
 
 /// A request from a PHP Console client.
@@ -219,7 +219,9 @@ fn testError(setup: Setup) {
         Some(None),
     );
     error_handler.register_error_handler(BTreeMap::new(), false, E_USER_WARNING, true);
-    error_handler.handle_error(code, "message", file!(), line);
+    error_handler
+        .handle_error(code, "message", file!(), line)
+        .unwrap();
     let message = &error_messages(&setup.connector)[0];
     assert_eq!(
         (
@@ -355,16 +357,16 @@ fn testOptionDetectDumpTraceAndSource(setup: Setup) {
 }
 
 #[rstest]
-#[case::dumperLevelLimit("dumperLevelLimit", Value::Int(1001), |dumper: &php_console::Dumper| Value::Int(dumper.level_limit))]
-#[case::dumperItemsCountLimit("dumperItemsCountLimit", Value::Int(1002), |dumper: &php_console::Dumper| Value::Int(dumper.items_count_limit))]
-#[case::dumperItemSizeLimit("dumperItemSizeLimit", Value::Int(1003), |dumper: &php_console::Dumper| Value::Int(dumper.item_size_limit))]
-#[case::dumperDumpSizeLimit("dumperDumpSizeLimit", Value::Int(1004), |dumper: &php_console::Dumper| Value::Int(dumper.dump_size_limit))]
-#[case::dumperDetectCallbacks("dumperDetectCallbacks", Value::Bool(true), |dumper: &php_console::Dumper| Value::Bool(dumper.detect_callbacks))]
+#[case::dumperLevelLimit("dumperLevelLimit", Value::Int(1001), |dumper: &Dumper| Value::Int(dumper.level_limit))]
+#[case::dumperItemsCountLimit("dumperItemsCountLimit", Value::Int(1002), |dumper: &Dumper| Value::Int(dumper.items_count_limit))]
+#[case::dumperItemSizeLimit("dumperItemSizeLimit", Value::Int(1003), |dumper: &Dumper| Value::Int(dumper.item_size_limit))]
+#[case::dumperDumpSizeLimit("dumperDumpSizeLimit", Value::Int(1004), |dumper: &Dumper| Value::Int(dumper.dump_size_limit))]
+#[case::dumperDetectCallbacks("dumperDetectCallbacks", Value::Bool(true), |dumper: &Dumper| Value::Bool(dumper.detect_callbacks))]
 fn testDumperOptions(
     setup: Setup,
     #[case] option: &str,
     #[case] value: Value,
-    #[case] property: fn(&php_console::Dumper) -> Value,
+    #[case] property: fn(&Dumper) -> Value,
 ) {
     PhpConsoleHandler::new(
         options(&[(option, value.clone())]),
@@ -376,4 +378,44 @@ fn testDumperOptions(
     let dumper = setup.connector.get_dumper();
     let dumper = dumper.lock().unwrap();
     assert_eq!(property(&dumper), value);
+}
+
+/// The installed handlers are known by what they do: they send the error
+/// and the exception to the client.
+#[rstest]
+fn testOptionUseOwnErrorsAndExceptionsHandler(setup: Setup) {
+    Handler::set_instance(Some(Handler::new(setup.connector.clone())));
+    PhpConsoleHandler::new(
+        options(&[
+            ("useOwnErrorsHandler", Value::Bool(true)),
+            ("useOwnExceptionsHandler", Value::Bool(true)),
+        ]),
+        Some(setup.connector.clone()),
+        Level::Debug,
+        true,
+    )
+    .unwrap();
+    assert!(Handler::get_instance().unwrap().is_started());
+
+    let errors_handler = php_error::set_error_handler(None, E_ALL).unwrap();
+    assert!(errors_handler(E_USER_NOTICE, "text", "", 0).unwrap());
+    let exceptions_handler = set_exception_handler(None).unwrap();
+    exceptions_handler(&ThrowableObject::new(Thrown::new("Exception", "thrown", 0)).object())
+        .unwrap();
+    let messages: Vec<Value> = setup
+        .connector
+        .messages()
+        .into_iter()
+        .map(|message| match message {
+            Message::Error(message) => message.data,
+            Message::Debug(message) => message.data,
+        })
+        .collect();
+    assert_eq!(messages, ["text".into(), "thrown".into()]);
+
+    restore_exception_handler();
+    php_error::restore_error_handler();
+    restore_exception_handler();
+    php_error::restore_error_handler();
+    Handler::set_instance(None);
 }
