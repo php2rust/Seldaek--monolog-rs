@@ -4,7 +4,7 @@
 //! Upstream: monolog/monolog tests/Monolog/Processor/ClosureContextProcessorTest.php
 
 use php2rs_compatibility_tools::value::object::{Closure, StdClass};
-use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 use php2rs_seldaek_monolog::processor::{ClosureContextProcessor, ProcessorInterface};
 use php2rs_seldaek_monolog::throwable::ThrowableObject;
 use rstest::rstest;
@@ -28,25 +28,6 @@ fn process(context: PhpArray) -> PhpArray {
 /// `fn () => $value`.
 fn returning(value: Value) -> Value {
     Closure::object(move |_| value.clone())
-}
-
-/// `fn () => throw $exception`: a closure that throws, called through
-/// `__invoke`.
-#[derive(Debug)]
-struct ThrowingClosure(Thrown);
-
-impl PhpObject for ThrowingClosure {
-    fn class(&self) -> &'static str {
-        "Closure"
-    }
-
-    fn properties(&self) -> PhpArray {
-        PhpArray::new()
-    }
-
-    fn call_method(&self, name: &str, _: &[Value]) -> Option<Result<Value, Thrown>> {
-        (name == "__invoke").then(|| Err(self.0.clone()))
-    }
 }
 
 #[test]
@@ -78,9 +59,9 @@ fn testClosureReturnsNotArray() {
 #[test]
 fn testClosureThrows() {
     let exception = Thrown::new("Exception", "For test.", 0);
-    let record = process(PhpArray::list([Value::new_object(ThrowingClosure(
-        exception,
-    ))]));
+    let record = process(PhpArray::list([Closure::throwing_object(move |_| {
+        Err(exception.clone())
+    })]));
     let keys: Vec<_> = record.keys().map(|key| key.bytes().into_owned()).collect();
     assert_eq!(
         keys,
