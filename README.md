@@ -19,11 +19,17 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial partial Rust port of [monolog/monolog](https://github.com/Seldaek/monolog). The upstream revisions are recorded in `parity/packages.tsv`; the current scope is in the [crate README](crates/monolog/README.md).
+An unofficial Rust port of [monolog/monolog](https://github.com/Seldaek/monolog) and of two libraries that its handlers use. The upstream revisions are recorded in `parity/packages.tsv` and `upstream.tsv`.
 
-`crates/gelf` (`graylog-gelf`) ports [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php), the GELF library behind GelfHandler; its scope is in [its README](crates/gelf/README.md).
+## Crates
 
-`crates/php-console` ports [php-console/php-console](https://github.com/barbushin/php-console), the library behind PHPConsoleHandler; its scope is in [its README](crates/php-console/README.md).
+| Crate | Ports | Status | Differences |
+|---|---|---|---|
+| [`php2rs-seldaek-monolog`](crates/monolog) | [monolog/monolog](https://github.com/Seldaek/monolog) 3.14.0 | all 125 source files; 652 tests ported, 31 `n/a` | [33](crates/monolog/docs/differences.md) |
+| [`php2rs-graylog2-gelf-php`](crates/gelf) | [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php) 2.0.2, behind `GelfHandler` | all source files; 89 tests ported | [6](crates/gelf/docs/differences.md) |
+| [`php2rs-php-console-php-console`](crates/php-console) | [php-console/php-console](https://github.com/barbushin/php-console) 3.1.8, behind `PHPConsoleHandler` | all but the code evaluation, the Memcache and MongoDB storages and the adapter for old versions; 77 tests ported, 63 `n/a` | [12](crates/php-console/docs/differences.md) |
+
+`old-names/` has the crates `monolog`, `graylog-gelf` and `php-console`. They only forward to the new names. No crate is published.
 
 ## Checks
 
@@ -34,8 +40,7 @@ python scripts/port_check.py
 ```
 
 It runs `cargo +nightly fmt --check` (rustfmt.toml has nightly-only options),
-clippy with `-D warnings` (the workspace has no optional features, so
-this covers `--all-features`), `cargo test --workspace --all-features`,
+clippy with `-D warnings` and `--all-features`, `cargo test --workspace --all-features`,
 the script tests and the sources, parity and classes checks.
 It reuses `dev_check.py full`, which runs the same with
 the pinned toolchain's `cargo fmt`. Every check runs even after a

@@ -8,7 +8,7 @@ use std::net::{self, ToSocketAddrs as _};
 use std::os::unix::net::UnixDatagram;
 use std::sync::Mutex;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::shared::lock;
 use crate::utils;

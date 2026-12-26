@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Attribute/AsMonologProcessorTest.php
 
-use monolog::attribute::AsMonologProcessor;
+use php2rs_seldaek_monolog::attribute::AsMonologProcessor;
 use rstest::rstest;
 
 type Fields<'a> = (

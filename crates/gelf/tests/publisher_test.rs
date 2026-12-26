@@ -5,9 +5,9 @@
 
 use std::sync::{Arc, Mutex};
 
-use gelf::transport::SharedTransport;
-use gelf::{Publisher, PublisherInterface};
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_graylog2_gelf_php::transport::SharedTransport;
+use php2rs_graylog2_gelf_php::{Publisher, PublisherInterface};
 
 use crate::support::{MockMessage, MockTransport, MockValidator};
 

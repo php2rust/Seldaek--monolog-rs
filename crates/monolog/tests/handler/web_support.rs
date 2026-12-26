@@ -7,7 +7,7 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use monolog::handler::web_request::{SharedWebRequest, WebRequest};
+use php2rs_seldaek_monolog::handler::web_request::{SharedWebRequest, WebRequest};
 
 /// A web request that keeps the headers and the output.
 #[derive(Debug, Default)]

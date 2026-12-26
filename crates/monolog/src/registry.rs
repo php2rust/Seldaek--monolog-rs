@@ -13,7 +13,7 @@
 use std::sync::Arc;
 use std::sync::Mutex;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::Logger;
 use crate::shared::lock;

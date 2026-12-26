@@ -5,9 +5,9 @@
 
 use std::sync::Mutex;
 
-use monolog::handler::{HandlerInterface, HandlerWrapper};
-use monolog::{LogRecord, shared};
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, HandlerWrapper};
+use php2rs_seldaek_monolog::{LogRecord, shared};
 use rstest::rstest;
 
 use crate::support::{get_multiple_records, record};

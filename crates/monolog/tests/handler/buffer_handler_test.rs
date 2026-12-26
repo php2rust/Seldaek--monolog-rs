@@ -3,11 +3,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/BufferHandlerTest.php
 
-use monolog::Level;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
     BufferHandler, BufferHandlerOptions, HandlerInterface, ProcessableHandlerInterface,
 };
-use php_value::Value;
 
 use crate::support::{extra, extra_processor, get_record, test_handler};
 

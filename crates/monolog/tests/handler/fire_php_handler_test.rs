@@ -8,8 +8,10 @@
 use std::sync::Arc;
 use std::thread;
 
-use monolog::Level;
-use monolog::handler::{FirePHPHandler, FormattableHandlerInterface, HandlerInterface};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
+    FirePHPHandler, FormattableHandlerInterface, HandlerInterface,
+};
 use rstest::{fixture, rstest};
 
 use super::web_support::RecordingRequest;

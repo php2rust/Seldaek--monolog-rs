@@ -4,7 +4,7 @@
 //!
 //! Upstream: none
 
-use php_value::{Key, Object, PhpArray, PhpString, Value, numeric, ops};
+use php2rs_compatibility_tools::value::{Key, Object, PhpArray, PhpString, Value, numeric, ops};
 
 /// `(string) $value` of a scalar or null; other values give `""`.
 pub fn text(value: &Value) -> PhpString {

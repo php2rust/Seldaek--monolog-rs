@@ -1,6 +1,6 @@
 //! PHP's `wordwrap($string, $width)` with its default break (`"\n"`) and
 //! no cutting, for `NativeMailerHandler`. It stays here until
-//! php2rust-value has `wordwrap()`; the tests check it against vectors
+//! php2rs-compatibility-tools has `wordwrap()`; the tests check it against vectors
 //! recorded from PHP 8.4.27 (`oracle/recorders/wordwrap.php`).
 //!
 //! Upstream: none
@@ -37,7 +37,7 @@ pub fn wordwrap(text: &[u8], width: usize) -> Vec<u8> {
 
 #[cfg(test)]
 mod tests {
-    use php_value::{Value, json};
+    use php2rs_compatibility_tools::value::{Value, json};
 
     use super::wordwrap;
 

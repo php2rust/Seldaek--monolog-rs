@@ -8,12 +8,12 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::Level;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
     Email, EmailBody, EmailCallback, EmailTemplate, HandlerInterface, MailerInterface,
     SharedMailer, SymfonyMailerHandler,
 };
-use php_value::Thrown;
 use rstest::{fixture, rstest};
 
 use crate::support::get_record;

@@ -7,14 +7,14 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::Level;
-use monolog::formatter::GelfMessageFormatter;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value, json};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::GelfMessageFormatter;
+use php2rs_seldaek_monolog::handler::{
     AmqpChannel, AmqpExchange, AmqpHandler, AmqpMessage, AmqpTarget, FormattableHandlerInterface,
     HandlerInterface,
 };
-use php_value::object::StdClass;
-use php_value::{PhpArray, PhpString, Thrown, Value, json};
 use rstest::rstest;
 
 use crate::support::{Record, get, json_decode};
@@ -90,7 +90,7 @@ fn array<const N: usize>(entries: [(&str, Value); N]) -> PhpArray {
 
 /// `getRecord(Level::Warning, 'test', ['data' => new \stdClass, 'foo'
 /// => 34])`.
-fn record() -> monolog::LogRecord {
+fn record() -> php2rs_seldaek_monolog::LogRecord {
     Record {
         context: array([
             ("data", StdClass::object(PhpArray::new())),

@@ -4,9 +4,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/TestHandlerTest.php
 
-use monolog::Level;
-use monolog::handler::{HandlerInterface, RecordAssertions, TestHandler};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, RecordAssertions, TestHandler};
 use rstest::rstest;
 
 use crate::support::{Record, array};

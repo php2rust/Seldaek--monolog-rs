@@ -3,12 +3,12 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/ExceptionTestHandler.php
 
-use monolog::handler::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::handler::{
     AbstractHandler, AbstractProcessingHandler, HandlerInterface, ProcessableHandlerInterface,
     handle_processing,
 };
-use monolog::{LogRecord, SharedProcessor};
-use php_value::Thrown;
+use php2rs_seldaek_monolog::{LogRecord, SharedProcessor};
 
 /// `ExceptionTestHandler`: a `TestHandler` whose `write()` throws, so it
 /// never keeps a record.

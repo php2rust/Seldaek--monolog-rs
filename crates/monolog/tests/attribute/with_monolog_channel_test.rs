@@ -5,7 +5,7 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Attribute/WithMonologChannelTest.php
 
-use monolog::attribute::WithMonologChannel;
+use php2rs_seldaek_monolog::attribute::WithMonologChannel;
 
 #[test]
 fn test() {

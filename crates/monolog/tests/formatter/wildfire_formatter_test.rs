@@ -2,9 +2,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/WildfireFormatterTest.php
 
-use monolog::formatter::{FormatterInterface, WildfireFormatter};
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, WildfireFormatter};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 
 use crate::support::{Record, array};
 

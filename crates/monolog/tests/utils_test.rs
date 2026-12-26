@@ -7,11 +7,13 @@
 use std::env;
 use std::sync::{Arc, Weak};
 
-use monolog::formatter::{FormatterInterface, LineFormatter, RedactingFormatter, RedactingOptions};
-use monolog::{LogRecord, SharedFormatter, shared, utils};
-use php_value::json::JsonError;
-use php_value::object::{GenericObject, StdClass};
-use php_value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::json::JsonError;
+use php2rs_compatibility_tools::value::object::{GenericObject, StdClass};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{
+    FormatterInterface, LineFormatter, RedactingFormatter, RedactingOptions,
+};
+use php2rs_seldaek_monolog::{LogRecord, SharedFormatter, shared, utils};
 use rstest::rstest;
 
 /// `new class {}` in a file: PHP names the class after its parent (or

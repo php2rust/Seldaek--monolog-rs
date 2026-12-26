@@ -9,6 +9,7 @@ mod connector;
 pub mod dispatcher;
 mod dumper;
 mod environment;
+mod handler;
 mod helper;
 mod php;
 mod psr_logger;
@@ -23,5 +24,14 @@ pub use self::connector::{
 };
 pub use self::dumper::Dumper;
 pub use self::environment::{CliEnvironment, Environment};
+pub use self::handler::{
+    ERRORS_RECURSION_LIMIT, ExceptionsHandler, Handler, restore_exception_handler,
+    set_exception_handler, uncaught_exception,
+};
 pub use self::helper::Helper;
 pub use self::psr_logger::{PsrLogger, debug_level, error_level};
+
+/// Runs the example of the README.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

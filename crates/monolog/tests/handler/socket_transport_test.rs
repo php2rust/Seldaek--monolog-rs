@@ -8,8 +8,8 @@ use std::net::TcpListener;
 use std::sync::Arc;
 use std::thread;
 
-use monolog::Level;
-use monolog::handler::{
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, SocketHandler, SocketHandlerOptions,
 };
 

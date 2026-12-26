@@ -1,5 +1,5 @@
 //! SignalHandlerTest.php at monolog/monolog 3.14.0. Signals go through
-//! `monolog::pcntl` (PHP's pcntl on the `signal-hook` crate). Signal
+//! `php2rs_seldaek_php2rs_seldaek_monolog::pcntl` (PHP's pcntl on the `signal-hook` crate). Signal
 //! handlers are process-wide, so the tests that set them take a lock and
 //! put the handlers and the asynchronous mode back. PHP's `pcntl_fork()`
 //! child is this test binary run again for `signal_child_process`; it
@@ -14,10 +14,10 @@
 
 use std::sync::Arc;
 
-use monolog::handler::TestHandler;
-use monolog::signal_handler::SignalHandler;
-use monolog::{Level, Logger, SharedMonologLogger};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::handler::TestHandler;
+use php2rs_seldaek_monolog::signal_handler::SignalHandler;
+use php2rs_seldaek_monolog::{Level, Logger, SharedMonologLogger};
 use rstest::rstest;
 
 use crate::support::{array, test_handler};
@@ -61,11 +61,13 @@ mod unix {
     use std::time::{Duration, Instant};
     use std::{env, fs, process, thread};
 
-    use monolog::handler::{FormattableHandlerInterface as _, StreamHandler, TestHandler};
-    use monolog::pcntl::{self, SignalAction};
-    use monolog::signal_handler::SignalHandler;
-    use monolog::{Level, Logger};
     use nix::sys::signal::{SigSet, SigmaskHow, Signal, pthread_sigmask};
+    use php2rs_seldaek_monolog::handler::{
+        FormattableHandlerInterface as _, StreamHandler, TestHandler,
+    };
+    use php2rs_seldaek_monolog::pcntl::{self, SignalAction};
+    use php2rs_seldaek_monolog::signal_handler::SignalHandler;
+    use php2rs_seldaek_monolog::{Level, Logger};
     use rstest::{fixture, rstest};
     use signal_hook::consts::{SIGCONT, SIGINT, SIGURG};
 

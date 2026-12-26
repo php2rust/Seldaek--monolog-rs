@@ -2,9 +2,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/FleepHookHandlerTest.php
 
-use monolog::Level;
-use monolog::formatter::{FormatterInterface, LineFormatter};
-use monolog::handler::{FleepHookHandler, FormattableHandlerInterface, SocketHandlerOptions};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, LineFormatter};
+use php2rs_seldaek_monolog::handler::{
+    FleepHookHandler, FormattableHandlerInterface, SocketHandlerOptions,
+};
 use rstest::{fixture, rstest};
 
 use crate::support::get_record;

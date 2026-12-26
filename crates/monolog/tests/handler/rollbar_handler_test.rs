@@ -7,10 +7,10 @@
 use std::ptr;
 use std::sync::{Arc, Mutex};
 
-use monolog::Level;
-use monolog::handler::{HandlerInterface, RollbarHandler, RollbarLogger};
-use monolog::throwable::ThrowableObject;
-use php_value::{Key, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, RollbarHandler, RollbarLogger};
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
 use rstest::{fixture, rstest};
 
 use crate::support::{Record, array};

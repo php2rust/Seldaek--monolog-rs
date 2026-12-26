@@ -4,7 +4,7 @@
 
 use std::sync::Mutex;
 
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::ProcessorInterface;
 use crate::shared::lock;

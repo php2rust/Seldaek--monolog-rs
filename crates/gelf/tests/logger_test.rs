@@ -8,10 +8,12 @@
 use std::sync::{Arc, Mutex};
 use std::{fmt, thread};
 
-use gelf::{Logger, MessageInterface, PublisherInterface, SharedPublisher};
-use php_value::object::StdClass;
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, php_array, stream};
-use psr_log::{LogLevel, LoggerInterface};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{
+    PhpArray, PhpObject, PhpString, Thrown, Value, php_array, stream,
+};
+use php2rs_graylog2_gelf_php::{Logger, MessageInterface, PublisherInterface, SharedPublisher};
+use php2rs_php_fig_log::{LogLevel, LoggerInterface};
 use rstest::rstest;
 
 type Validator = Box<dyn Fn(&dyn MessageInterface) + Send + Sync>;

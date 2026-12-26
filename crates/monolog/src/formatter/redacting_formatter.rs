@@ -7,9 +7,9 @@ use std::cmp::Reverse;
 use std::collections::HashSet;
 use std::{ptr, slice, str};
 
-use php_regex::{Pcre, PcreError};
-use php_value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
-use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::regex::{Pcre, PcreError};
+use php2rs_compatibility_tools::value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value};
 
 use super::{FormatterInterface, normalizer_formatter};
 use crate::{LogRecord, SharedFormatter, utils};

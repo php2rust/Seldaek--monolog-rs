@@ -10,9 +10,11 @@ use std::thread;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use monolog::handler::{ChromePHPHandler, FormattableHandlerInterface, HandlerInterface};
-use monolog::{Level, utils};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::handler::{
+    ChromePHPHandler, FormattableHandlerInterface, HandlerInterface,
+};
+use php2rs_seldaek_monolog::{Level, utils};
 use rstest::{fixture, rstest};
 
 use super::web_support::RecordingRequest;

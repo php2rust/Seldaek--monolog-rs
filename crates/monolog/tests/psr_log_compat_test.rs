@@ -1,21 +1,21 @@
 //! PsrLogCompatTest.php at monolog/monolog e371dd28.
 //!
 //! Not ported: `testThrowsOnInvalidLevel` and `testObjectCastToString`.
-//! psr-log's Rust `LogLevel` is an enum and a message is a `&str`, so an
+//! php2rs-php-fig-log's Rust `LogLevel` is an enum and a message is a `&str`, so an
 //! invalid level or a `Stringable` message cannot reach the logger.
 //!
 //! Upstream: monolog/monolog tests/Monolog/PsrLogCompatTest.php
 
 use std::sync::Arc;
 
-use monolog::formatter::LineFormatter;
-use monolog::handler::{FormattableHandlerInterface, TestHandler};
-use monolog::processor::PsrLogMessageProcessor;
-use monolog::{JsonSerializableDateTimeImmutable, Logger};
-use php_date::DateTimeZone;
-use php_value::object::StringableObject;
-use php_value::{PhpArray, Thrown, Value, ops, stream};
-use psr_log::{ContextValue, LogLevel, LoggerInterface, context};
+use php2rs_compatibility_tools::date::DateTimeZone;
+use php2rs_compatibility_tools::value::object::StringableObject;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops, stream};
+use php2rs_php_fig_log::{ContextValue, LogLevel, LoggerInterface, context};
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::{FormattableHandlerInterface, TestHandler};
+use php2rs_seldaek_monolog::processor::PsrLogMessageProcessor;
+use php2rs_seldaek_monolog::{JsonSerializableDateTimeImmutable, Logger};
 use rstest::rstest;
 
 /// `getLogger()` and the handler that `getLogs()` reads.

@@ -5,32 +5,22 @@
 //! php-amqplib's `AMQPChannel` (`basic_publish()`, and
 //! `batch_basic_publish()` with `publish_batch()` for a batch). Here
 //! they are the [`AmqpExchange`] and [`AmqpChannel`] traits. With the
-//! `amqp` feature, a `lapin` channel implements [`AmqpChannel`].
+//! `amqp` feature, a `lapin` channel implements [`AmqpChannel`], and the
+//! GELF port's `LapinExchange` implements [`AmqpExchange`].
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/AmqpHandler.php
 
 use std::fmt;
 use std::sync::Mutex;
 
-use php_value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_graylog2_gelf_php::amqp::AmqpExchange;
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
 use crate::formatter::{BatchMode, JsonFormatter};
 use crate::shared::lock;
 use crate::{LevelSpec, LogRecord, SharedFormatter, shared, utils};
-
-/// The amqp extension's `AMQPExchange`.
-pub trait AmqpExchange: Send + Sync {
-    /// `publish($message, $routingKey, $flags, $attributes)`.
-    fn publish(
-        &self,
-        message: &[u8],
-        routing_key: &str,
-        flags: i64,
-        attributes: &PhpArray,
-    ) -> Result<(), Thrown>;
-}
 
 /// php-amqplib's `AMQPMessage`: a body and its properties.
 #[derive(Debug, Clone, PartialEq)]
@@ -250,9 +240,10 @@ processing_handler!(AmqpHandler, reset = reset_handler);
 #[cfg(feature = "amqp")]
 mod lapin_channel {
     use futures_lite::future::block_on;
+    use lapin::Channel;
     use lapin::options::BasicPublishOptions;
-    use lapin::{BasicProperties, Channel};
-    use php_value::{Key, PhpArray, Thrown, Value, ops};
+    use php2rs_compatibility_tools::value::Thrown;
+    use php2rs_graylog2_gelf_php::amqp::basic_properties;
 
     use super::{AmqpChannel, AmqpMessage};
 
@@ -263,46 +254,6 @@ mod lapin_channel {
             error.to_string(),
             0,
         )
-    }
-
-    /// The message properties that AMQP defines as text or numbers;
-    /// `headers` and other keys are left out.
-    fn properties(attributes: &PhpArray) -> BasicProperties {
-        let mut properties = BasicProperties::default();
-        for (key, value) in attributes.iter() {
-            let Key::Str(name) = key else {
-                continue;
-            };
-            let text = || {
-                ops::to_string(value).map_or_else(
-                    |_| String::new().into(),
-                    |s| String::from_utf8_lossy(s.as_bytes()).as_ref().into(),
-                )
-            };
-            let number = || match value {
-                Value::Int(i) => u64::try_from(*i).unwrap_or_default(),
-                _ => 0,
-            };
-            properties = match name.as_bytes() {
-                b"content_type" => properties.with_content_type(text()),
-                b"content_encoding" => properties.with_content_encoding(text()),
-                b"delivery_mode" => {
-                    properties.with_delivery_mode(u8::try_from(number()).unwrap_or(u8::MAX))
-                }
-                b"priority" => properties.with_priority(u8::try_from(number()).unwrap_or(u8::MAX)),
-                b"correlation_id" => properties.with_correlation_id(text()),
-                b"reply_to" => properties.with_reply_to(text()),
-                b"expiration" => properties.with_expiration(text()),
-                b"message_id" => properties.with_message_id(text()),
-                b"timestamp" => properties.with_timestamp(number()),
-                b"type" => properties.with_type(text()),
-                b"user_id" => properties.with_user_id(text()),
-                b"app_id" => properties.with_app_id(text()),
-                b"cluster_id" => properties.with_cluster_id(text()),
-                _ => properties,
-            };
-        }
-        properties
     }
 
     impl AmqpChannel for Channel {
@@ -319,7 +270,7 @@ mod lapin_channel {
                     routing_key.into(),
                     BasicPublishOptions::default(),
                     &message.body,
-                    properties(&message.properties),
+                    basic_properties(&message.properties),
                 )
                 .await?
                 .await

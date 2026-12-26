@@ -6,11 +6,12 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::{HtmlFormatter, LineFormatter};
-use monolog::handler::{
+use php2rs_compatibility_tools::value;
+use php2rs_seldaek_monolog::formatter::{HtmlFormatter, LineFormatter};
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, MailFunction, NativeMailerHandler,
 };
-use monolog::{Level, SharedFormatter};
+use php2rs_seldaek_monolog::{Level, SharedFormatter};
 use rstest::rstest;
 
 use crate::support::{get_record, record_with};
@@ -79,7 +80,7 @@ fn mailer() -> NativeMailerHandler {
 #[case::setter_encoding_injection(
     mailer().set_encoding("utf-8\r\nFrom: faked@attacker.org").map(|_| ())
 )]
-fn testHeaderInjection(#[case] result: Result<(), php_value::Thrown>) {
+fn testHeaderInjection(#[case] result: Result<(), value::Thrown>) {
     assert_eq!(
         Some("InvalidArgumentException".to_owned()),
         result.err().map(|thrown| thrown.class.as_str().to_owned())

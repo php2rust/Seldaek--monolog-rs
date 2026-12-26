@@ -8,8 +8,8 @@
 
 use std::fmt;
 
-use php_value::json::JSON_PRETTY_PRINT;
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::json::JSON_PRETTY_PRINT;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
 
 use crate::formatter::NormalizerFormatter;
 use crate::utils::{self, DEFAULT_JSON_FLAGS};

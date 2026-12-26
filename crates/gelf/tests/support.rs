@@ -5,10 +5,10 @@
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex};
 
-use gelf::encoder::EncoderInterface;
-use gelf::transport::{SocketClient, TransportInterface};
-use gelf::{MessageInterface, MessageValidatorInterface};
-use php_value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_graylog2_gelf_php::encoder::EncoderInterface;
+use php2rs_graylog2_gelf_php::transport::{SocketClient, TransportInterface};
+use php2rs_graylog2_gelf_php::{MessageInterface, MessageValidatorInterface};
 
 /// `createMock(MessageInterface::class)`: every getter answers its
 /// empty value, `toArray()` the given data.

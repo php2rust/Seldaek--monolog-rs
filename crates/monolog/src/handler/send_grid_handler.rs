@@ -8,7 +8,7 @@
 //!
 //! [`CurlClient`]: super::curl::CurlClient
 
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

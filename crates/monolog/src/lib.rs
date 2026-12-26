@@ -3,19 +3,19 @@
 //! formatters. See README.md for the contract; nothing outside it is
 //! claimed.
 //!
-//! PHP values in a record's context and extra are php-value [`Value`]s
+//! PHP values in a record's context and extra are php2rs-compatibility-tools [`Value`]s
 //! and [`PhpArray`]s. PHP objects are handles, so handlers, formatters and
 //! processors are shared ([`SharedHandler`], [`SharedFormatter`],
 //! [`SharedProcessor`]) and change their state through `&self`. What PHP
-//! throws is a php-value [`Thrown`].
+//! throws is a php2rs-compatibility-tools [`Thrown`].
 //!
 //! monolog/monolog copyright (c) Jordi Boggiano; MIT.
 //!
 //! Upstream: none
 //!
-//! [`Value`]: php_value::Value
-//! [`PhpArray`]: php_value::PhpArray
-//! [`Thrown`]: php_value::Thrown
+//! [`Value`]: php2rs_compatibility_tools::value::Value
+//! [`PhpArray`]: php2rs_compatibility_tools::value::PhpArray
+//! [`Thrown`]: php2rs_compatibility_tools::value::Thrown
 
 #![forbid(unsafe_code)]
 
@@ -50,3 +50,8 @@ pub use logger::{ClockInterface, ClockNow, ExceptionHandler, Logger};
 pub use registry::{LoggerRef, Registry, SharedMonologLogger};
 pub use resettable_interface::ResettableInterface;
 pub use shared::{SharedFormatter, SharedHandler, SharedProcessor, shared};
+
+/// Runs the example of the README.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

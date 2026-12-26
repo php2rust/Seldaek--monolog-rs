@@ -5,9 +5,9 @@
 
 use std::process;
 
-use monolog::formatter::SyslogFormatter;
-use monolog::{Level, LogRecord};
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_seldaek_monolog::formatter::SyslogFormatter;
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{array, epoch};

@@ -18,7 +18,7 @@
 //! caught signal whose handler is `SIG_DFL` gets the default action
 //! through `signal_hook::low_level::emulate_default_handler()`.
 //!
-//! These belong in php2rust-value; they live here until it has them.
+//! These belong in php2rs-compatibility-tools; they live here until it has them.
 //!
 //! Upstream: none
 
@@ -31,7 +31,7 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::{fmt, thread};
 
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
 use signal_hook::consts::FORBIDDEN;
 use signal_hook::iterator::{Handle, Signals};
 use signal_hook::low_level;
@@ -256,7 +256,7 @@ pub fn signal_name(signo: i32) -> Option<&'static str> {
 
 #[cfg(all(test, target_os = "linux"))]
 mod tests {
-    use php_value::{Key, Value, json};
+    use php2rs_compatibility_tools::value::{Key, Value, json};
 
     use super::signal_name;
 

@@ -5,16 +5,16 @@
 
 use std::sync::Arc;
 
-use monolog::handler::fingers_crossed::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_php_fig_log::LogLevel;
+use php2rs_seldaek_monolog::handler::fingers_crossed::{
     ActivationStrategyInterface, ChannelLevelActivationStrategy, ErrorLevelActivationStrategy,
 };
-use monolog::handler::{
+use php2rs_seldaek_monolog::handler::{
     Activation, FingersCrossedHandler, FingersCrossedOptions, HandlerInterface, Nested,
     ProcessableHandlerInterface, TestHandler,
 };
-use monolog::{Level, LogRecord, SharedHandler, shared};
-use php_value::Value;
-use psr_log::LogLevel;
+use php2rs_seldaek_monolog::{Level, LogRecord, SharedHandler, shared};
 
 use crate::support::{Record, extra, extra_processor, get_record, test_handler};
 
@@ -245,7 +245,7 @@ fn testHandleUsesProcessors() {
 }
 
 /// `testPassthruOnClose` and `testPsrLevelPassthruOnClose`.
-fn passthru_on_close(passthru_level: monolog::LevelSpec) {
+fn passthru_on_close(passthru_level: php2rs_seldaek_monolog::LevelSpec) {
     let test = test_handler();
     let handler = handler(
         &test,

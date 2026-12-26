@@ -7,9 +7,9 @@
 
 use std::sync::{Arc, Mutex};
 
-use php_console::dispatcher::{Errors, IgnoreTraceCalls};
-use php_console::{Dumper, ErrorMessage, Message, SharedConnector};
-use php_value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_php_console_php_console::dispatcher::{Errors, IgnoreTraceCalls};
+use php2rs_php_console_php_console::{Dumper, ErrorMessage, Message, SharedConnector};
 use rstest::{fixture, rstest};
 
 use crate::support::active_connector;

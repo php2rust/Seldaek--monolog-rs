@@ -12,9 +12,9 @@ use std::cell::RefCell;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use php_regex::Pcre;
-use php_value::json::JSON_UNESCAPED_UNICODE;
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::json::JSON_UNESCAPED_UNICODE;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

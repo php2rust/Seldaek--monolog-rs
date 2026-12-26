@@ -1,11 +1,17 @@
 [package]
-name = "monolog"
-version = "0.1.0"
+name = "php2rs-seldaek-monolog"
+# This crate's own version, then the version of monolog/monolog it ports.
+version = "0.1.0+3.14.0"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of monolog/monolog"
-# The integration tests build as one binary (tests/main.rs).
+description = "Port of monolog/monolog to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/seldaek--monolog-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "logging", "monolog", "psr-3"]
+include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
 
 [[test]]
@@ -20,18 +26,15 @@ base64 = { workspace = true }
 bson = { workspace = true }
 futures-lite = { workspace = true, optional = true }
 gethostname = { workspace = true }
-graylog-gelf = { workspace = true }
+php2rs-graylog2-gelf-php = { workspace = true }
 getrandom = { workspace = true }
 lapin = { workspace = true, optional = true }
 lettre = { workspace = true }
 memory-stats = { workspace = true }
 mongodb = { workspace = true, optional = true }
-php-console = { workspace = true }
-php-date = { workspace = true }
-php-hash = { workspace = true }
-php-regex = { workspace = true }
-php-value = { workspace = true }
-psr-log = { workspace = true }
+php2rs-php-console-php-console = { workspace = true }
+php2rs-compatibility-tools = { workspace = true }
+php2rs-php-fig-log = { workspace = true }
 redis = { workspace = true }
 rustls = { workspace = true }
 sysinfo = { workspace = true }
@@ -48,7 +51,7 @@ nix = { workspace = true }
 
 [features]
 # Adapters from the handlers' client traits to real clients.
-amqp = ["dep:futures-lite", "dep:lapin"]
+amqp = ["dep:futures-lite", "dep:lapin", "php2rs-graylog2-gelf-php/amqp"]
 dynamodb = ["dep:aws-sdk-dynamodb", "dep:tokio"]
 mongodb = ["dep:mongodb"]
 sqs = ["dep:aws-sdk-sqs", "dep:tokio"]

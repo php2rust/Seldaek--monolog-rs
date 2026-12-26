@@ -7,12 +7,13 @@
 use std::sync::{Arc, Mutex};
 use std::{env, fs};
 
-use monolog::handler::{
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::stream::{self, Resource};
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, Stream, StreamHandler, StreamHandlerOptions,
     StreamWrite,
 };
-use monolog::{Level, LevelSpec};
-use php_value::stream::{self, Resource};
+use php2rs_seldaek_monolog::{Level, LevelSpec};
 use rstest::rstest;
 
 use crate::support::{IdentityFormatter, Record, array, get_record, record};
@@ -84,7 +85,7 @@ fn testWriteInvalidResource() {
     let handler = StreamHandler::new("bogus://url").unwrap();
     let record = Record {
         context: array([("foo", "bar".into())]),
-        extra: php_value::PhpArray::list([1_i64.into(), 2_i64.into(), 3_i64.into()]),
+        extra: value::PhpArray::list([1_i64.into(), 2_i64.into(), 3_i64.into()]),
         ..Record::default()
     }
     .build();

@@ -6,7 +6,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/FleepHookHandler.php
 
-use php_value::{PhpArray, Thrown, url};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, url};
 
 use super::abstract_processing_handler::AbstractProcessingHandler;
 use super::socket::{SharedSocketTransport, StdTransport};

@@ -10,9 +10,9 @@ use std::sync::atomic::{AtomicI64, Ordering};
 use std::thread;
 use std::time::Duration;
 
-use php_value::json::{self, JSON_UNESCAPED_UNICODE};
-use php_value::string::truthy;
-use php_value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::json::{self, JSON_UNESCAPED_UNICODE};
+use php2rs_compatibility_tools::value::string::truthy;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
 
 use super::{AllKeysList, Storage};
 use crate::connector::{exception, lock};

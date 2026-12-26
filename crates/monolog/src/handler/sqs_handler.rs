@@ -9,7 +9,7 @@
 
 use std::fmt;
 
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
@@ -116,7 +116,7 @@ pub use self::aws::AwsSqsClient;
 #[cfg(feature = "sqs")]
 mod aws {
     use aws_sdk_sqs::Client;
-    use php_value::Thrown;
+    use php2rs_compatibility_tools::value::Thrown;
     use tokio::runtime::{Builder, Runtime};
 
     use super::SqsClient;

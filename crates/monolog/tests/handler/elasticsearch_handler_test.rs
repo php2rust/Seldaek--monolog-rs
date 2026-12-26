@@ -12,15 +12,15 @@
 use std::any::Any;
 use std::sync::Mutex;
 
-use monolog::formatter::{ElasticsearchFormatter, NormalizerFormatter};
-use monolog::handler::elastic_http::ElasticHttpClient;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{ElasticsearchFormatter, NormalizerFormatter};
+use php2rs_seldaek_monolog::handler::elastic_http::ElasticHttpClient;
+use php2rs_seldaek_monolog::handler::{
     ElasticsearchClient, ElasticsearchHandler, ElasticsearchOptions, FormattableHandlerInterface,
     HandlerInterface, OpType,
 };
-use monolog::{Level, shared};
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::{Level, shared};
 use rstest::{fixture, rstest};
 use ureq::http::Method;
 

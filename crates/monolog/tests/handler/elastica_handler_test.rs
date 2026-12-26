@@ -15,16 +15,16 @@ use std::any::Any;
 use std::sync::Arc;
 use std::sync::Mutex;
 
-use monolog::formatter::{
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{
     ElasticaDocument, ElasticaFormatter, NormalizerFormatter, RedactingFormatter, RedactingOptions,
 };
-use monolog::handler::elastic_http::ElasticHttpClient;
-use monolog::handler::{
+use php2rs_seldaek_monolog::handler::elastic_http::ElasticHttpClient;
+use php2rs_seldaek_monolog::handler::{
     ElasticaClient, ElasticaHandler, ElasticaOptions, FormattableHandlerInterface, HandlerInterface,
 };
-use monolog::{Level, SharedFormatter, shared};
-use php_value::object::StdClass;
-use php_value::{Key, PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::{Level, SharedFormatter, shared};
 use rstest::{fixture, rstest};
 use ureq::http::Method;
 
@@ -65,7 +65,7 @@ fn options() -> ElasticaOptions {
 }
 
 /// The log message of `testHandle()` and the integration test.
-fn message() -> monolog::LogRecord {
+fn message() -> php2rs_seldaek_monolog::LogRecord {
     let mut context = array([("foo", 7_i64.into())]);
     context.push("bar".into()).unwrap();
     context.insert("class", StdClass::object(PhpArray::new()));

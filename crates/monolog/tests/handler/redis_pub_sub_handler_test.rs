@@ -6,9 +6,11 @@
 
 use std::sync::Arc;
 
-use monolog::Level;
-use monolog::formatter::LineFormatter;
-use monolog::handler::{FormattableHandlerInterface, HandlerInterface, RedisPubSubHandler};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::{
+    FormattableHandlerInterface, HandlerInterface, RedisPubSubHandler,
+};
 use redis_test::{MockCmd, MockRedisConnection};
 use rstest::rstest;
 

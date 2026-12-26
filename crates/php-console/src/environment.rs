@@ -11,7 +11,7 @@
 use std::fmt;
 use std::sync::Mutex;
 
-use php_value::{PhpArray, PhpString};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString};
 
 /// The request and response of one PHP request.
 pub trait Environment: Send + Sync {

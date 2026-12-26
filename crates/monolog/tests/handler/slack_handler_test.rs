@@ -8,14 +8,14 @@
 
 use std::sync::Arc;
 
-use monolog::formatter::LineFormatter;
-use monolog::handler::slack::SlackRecord;
-use monolog::handler::{
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::url;
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::slack::SlackRecord;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, SlackHandler, SlackOptions, SocketHandlerOptions,
 };
-use monolog::{Level, LevelSpec};
-use php_regex::Pcre;
-use php_value::url;
+use php2rs_seldaek_monolog::{Level, LevelSpec};
 use rstest::rstest;
 
 use super::socket_support::MockTransport;

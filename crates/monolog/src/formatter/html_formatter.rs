@@ -4,8 +4,9 @@
 
 use std::any::Any;
 
-use php_value::json::JSON_PRETTY_PRINT;
-use php_value::{PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::json::JSON_PRETTY_PRINT;
+use php2rs_compatibility_tools::value::{PhpString, Thrown, Value};
 
 use super::{FormatterInterface, NormalizerFormatter};
 use crate::{Level, LogRecord, utils};
@@ -74,7 +75,7 @@ impl HtmlFormatter {
     }
 
     /// The embedded table of a context or extra array.
-    fn embedded_table(&self, values: &php_value::PhpArray) -> Result<Vec<u8>, Thrown> {
+    fn embedded_table(&self, values: &value::PhpArray) -> Result<Vec<u8>, Thrown> {
         let mut table = b"<table cellspacing=\"1\" width=\"100%\">".to_vec();
         for (key, value) in values.iter() {
             table.extend(Self::add_row(

@@ -13,7 +13,7 @@ use std::path::MAIN_SEPARATOR;
 )]
 use std::sync::Arc;
 
-use php_value::{Key, PhpObject as _, Thrown, Value, string};
+use php2rs_compatibility_tools::value::{Key, PhpObject as _, Thrown, Value, string};
 
 use super::FormatterInterface;
 use super::normalizer_formatter::{self, Normalize, NormalizerFormatter};

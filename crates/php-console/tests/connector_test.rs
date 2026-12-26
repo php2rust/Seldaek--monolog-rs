@@ -5,8 +5,8 @@
 
 use std::sync::{Arc, Mutex};
 
-use php_console::dispatcher::{Debug, Errors};
-use php_console::{Connector, Dumper, SharedConnector};
+use php2rs_php_console_php_console::dispatcher::{Debug, Errors};
+use php2rs_php_console_php_console::{Connector, Dumper, SharedConnector};
 use rstest::{fixture, rstest};
 
 /// `setUp()`.

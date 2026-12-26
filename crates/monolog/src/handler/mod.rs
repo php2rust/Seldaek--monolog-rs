@@ -79,11 +79,12 @@ mod zend_monitor_handler;
 
 use std::any;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+pub use php2rs_graylog2_gelf_php::amqp::AmqpExchange;
 
 pub use self::abstract_handler::AbstractHandler;
 pub use self::abstract_processing_handler::{AbstractProcessingHandler, handle_processing};
-pub use self::amqp_handler::{AmqpChannel, AmqpExchange, AmqpHandler, AmqpMessage, AmqpTarget};
+pub use self::amqp_handler::{AmqpChannel, AmqpHandler, AmqpMessage, AmqpTarget};
 pub use self::browser_console_handler::BrowserConsoleHandler;
 pub use self::buffer_handler::{BufferHandler, BufferHandlerOptions};
 pub use self::chrome_php_handler::ChromePHPHandler;
@@ -229,7 +230,7 @@ pub trait FormattableHandlerInterface {
 
 /// The PHP class of a handler from its Rust type name.
 fn php_class_name(rust: &str) -> String {
-    rust.strip_prefix("monolog::handler::")
+    rust.strip_prefix(concat!(env!("CARGO_CRATE_NAME"), "::handler::"))
         .and_then(|path| path.rsplit("::").next())
         .map_or_else(
             || rust.to_owned(),

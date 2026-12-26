@@ -11,7 +11,7 @@ use std::fmt;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use php_value::{Key, Thrown, Value, json, ops};
+use php2rs_compatibility_tools::value::{Key, Thrown, Value, json, ops};
 use ureq::Agent;
 
 use super::AbstractHandler;

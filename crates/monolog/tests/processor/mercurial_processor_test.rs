@@ -12,8 +12,8 @@ use std::path::Path;
 use std::process::Command;
 use std::{env, fs};
 
-use monolog::processor::{MercurialProcessor, ProcessorInterface};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::processor::{MercurialProcessor, ProcessorInterface};
 use rstest::rstest;
 
 use crate::support::record;

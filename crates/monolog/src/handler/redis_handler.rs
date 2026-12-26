@@ -11,7 +11,7 @@
 use std::fmt;
 use std::sync::Mutex;
 
-use php_value::{Thrown, ops};
+use php2rs_compatibility_tools::value::{Thrown, ops};
 use redis::{ConnectionLike, RedisError};
 
 use super::AbstractHandler;

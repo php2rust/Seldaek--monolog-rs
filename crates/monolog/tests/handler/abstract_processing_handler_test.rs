@@ -8,13 +8,13 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::LineFormatter;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::{
     AbstractHandler, AbstractProcessingHandler, FormattableHandlerInterface, HandlerInterface,
     ProcessableHandlerInterface, handle_processing,
 };
-use monolog::{Level, LogRecord, SharedFormatter, SharedProcessor, processor};
-use php_value::Thrown;
+use php2rs_seldaek_monolog::{Level, LogRecord, SharedFormatter, SharedProcessor, processor};
 
 use crate::support::{get_record, record};
 

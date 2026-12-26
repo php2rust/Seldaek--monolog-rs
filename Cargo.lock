@@ -1502,20 +1502,7 @@ checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 name = "graylog-gelf"
 version = "0.1.0"
 dependencies = [
- "base64 0.23.1",
- "flate2",
- "gethostname",
- "getrandom 0.4.4",
- "php2rust-date",
- "php2rust-regex",
- "php2rust-value",
- "psr-log",
- "rcgen",
- "rstest",
- "rustls",
- "socket2",
- "webpki-roots",
- "x509-parser",
+ "php2rs-graylog2-gelf-php",
 ]
 
 [[package]]
@@ -2301,36 +2288,7 @@ dependencies = [
 name = "monolog"
 version = "0.1.0"
 dependencies = [
- "aws-sdk-dynamodb",
- "aws-sdk-sqs",
- "backtrace",
- "base64 0.23.1",
- "bson 3.1.0",
- "futures-lite",
- "gethostname",
- "getrandom 0.4.4",
- "graylog-gelf",
- "lapin",
- "lettre",
- "memory-stats",
- "mongodb",
- "nix",
- "php-console",
- "php2rust-date",
- "php2rust-hash",
- "php2rust-regex",
- "php2rust-value",
- "psr-log",
- "redis",
- "redis-test",
- "rstest",
- "rustls",
- "signal-hook",
- "sysinfo",
- "tempfile",
- "tokio",
- "ureq",
- "webpki-roots",
+ "php2rs-seldaek-monolog",
 ]
 
 [[package]]
@@ -2568,14 +2526,7 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 name = "php-console"
 version = "0.1.0"
 dependencies = [
- "base64 0.23.1",
- "encoding_rs",
- "getrandom 0.4.4",
- "php2rust-value",
- "psr-log",
- "rstest",
- "sha2 0.11.3",
- "tempfile",
+ "php2rs-php-console-php-console",
 ]
 
 [[package]]
@@ -2596,6 +2547,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-graylog2-gelf-php"
+version = "0.1.0+2.0.2"
+dependencies = [
+ "base64 0.23.1",
+ "flate2",
+ "futures-lite",
+ "gethostname",
+ "getrandom 0.4.4",
+ "lapin",
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-log",
+ "rcgen",
+ "rstest",
+ "rustls",
+ "socket2",
+ "tokio",
+ "webpki-roots",
+ "x509-parser",
+]
+
+[[package]]
+name = "php2rs-php-console-php-console"
+version = "0.1.0+3.1.8"
+dependencies = [
+ "base64 0.23.1",
+ "encoding_rs",
+ "getrandom 0.4.4",
+ "php2rs-compatibility-tools",
+ "php2rs-php-fig-log",
+ "rstest",
+ "sha2 0.11.3",
+ "tempfile",
+]
+
+[[package]]
 name = "php2rs-php-fig-log"
 version = "0.1.0+3.0.2"
 source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#88c75436c629f7df3f613f9be03acd00ea57a829"
@@ -2604,35 +2590,36 @@ dependencies = [
 ]
 
 [[package]]
-name = "php2rust-date"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
+name = "php2rs-seldaek-monolog"
+version = "0.1.0+3.14.0"
 dependencies = [
+ "aws-sdk-dynamodb",
+ "aws-sdk-sqs",
+ "backtrace",
+ "base64 0.23.1",
+ "bson 3.1.0",
+ "futures-lite",
+ "gethostname",
+ "getrandom 0.4.4",
+ "lapin",
+ "lettre",
+ "memory-stats",
+ "mongodb",
+ "nix",
  "php2rs-compatibility-tools",
-]
-
-[[package]]
-name = "php2rust-hash"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
-dependencies = [
- "php2rs-compatibility-tools",
-]
-
-[[package]]
-name = "php2rust-regex"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
-dependencies = [
- "php2rs-compatibility-tools",
-]
-
-[[package]]
-name = "php2rust-value"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
-dependencies = [
- "php2rs-compatibility-tools",
+ "php2rs-graylog2-gelf-php",
+ "php2rs-php-console-php-console",
+ "php2rs-php-fig-log",
+ "redis",
+ "redis-test",
+ "rstest",
+ "rustls",
+ "signal-hook",
+ "sysinfo",
+ "tempfile",
+ "tokio",
+ "ureq",
+ "webpki-roots",
 ]
 
 [[package]]
@@ -2747,14 +2734,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "psr-log"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/php-fig--log-rs?branch=main#88c75436c629f7df3f613f9be03acd00ea57a829"
-dependencies = [
- "php2rs-php-fig-log",
 ]
 
 [[package]]

@@ -7,7 +7,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/MissingExtensionException.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// The class name, `Monolog\Handler\MissingExtensionException`.
 pub const MISSING_EXTENSION_EXCEPTION: &str = "Monolog\\Handler\\MissingExtensionException";

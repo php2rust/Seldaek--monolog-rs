@@ -4,8 +4,9 @@
 
 use std::fmt;
 
-use php_date::DateTimeImmutable;
-use php_value::{Key, PhpArray, PhpString, Thrown, Value, numeric, ops};
+use php2rs_compatibility_tools::date;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value, numeric, ops};
 
 /// The PSR-3 levels, by syslog level (0 to 7).
 const PSR_LEVELS: [&str; 8] = [
@@ -135,7 +136,7 @@ fn is_numeric(level: &Value) -> bool {
 impl Message {
     /// `new Message()`: now, this host, level 1 (alert), version 1.1.
     pub fn new() -> Self {
-        let (seconds, microseconds) = php_date::system_now();
+        let (seconds, microseconds) = date::system_now();
         #[expect(clippy::cast_precision_loss, reason = "microtime(true) is a float")]
         let timestamp = seconds as f64 + f64::from(microseconds) / 1_000_000.0;
         Self {

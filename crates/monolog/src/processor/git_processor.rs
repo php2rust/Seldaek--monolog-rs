@@ -6,8 +6,8 @@
 use std::process::{Command, Stdio};
 use std::sync::OnceLock;
 
-use php_regex::Pcre;
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::ProcessorInterface;
 use crate::{Level, LevelSpec, LogRecord};

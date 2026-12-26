@@ -6,9 +6,9 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use monolog::handler::{AbstractHandler, HandlerInterface};
-use monolog::{Level, LogRecord};
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::handler::{AbstractHandler, HandlerInterface};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 
 use crate::support::{get_record, record};
 

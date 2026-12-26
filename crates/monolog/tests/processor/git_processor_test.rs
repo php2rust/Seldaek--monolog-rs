@@ -3,9 +3,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/GitProcessorTest.php
 
-use monolog::Level;
-use monolog::processor::{GitProcessor, ProcessorInterface};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::processor::{GitProcessor, ProcessorInterface};
 
 use crate::support::record;
 

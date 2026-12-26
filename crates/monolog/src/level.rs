@@ -5,9 +5,9 @@
 
 use std::fmt;
 
-use php_value::object::EnumCase;
-use php_value::{Thrown, Value, numeric};
-use psr_log::LogLevel;
+use php2rs_compatibility_tools::value::object::EnumCase;
+use php2rs_compatibility_tools::value::{Thrown, Value, numeric};
+use php2rs_php_fig_log::LogLevel;
 
 /// The log levels. The discriminant is the PHP enum's backing value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]

@@ -9,10 +9,10 @@ use std::net::UdpSocket;
 use std::sync::Arc;
 use std::time::Duration;
 
-use monolog::Level;
-use monolog::handler::curl::SharedCurlClient;
-use monolog::handler::{CubeHandler, HandlerInterface};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::curl::SharedCurlClient;
+use php2rs_seldaek_monolog::handler::{CubeHandler, HandlerInterface};
 use rstest::rstest;
 
 use super::curl_support::{

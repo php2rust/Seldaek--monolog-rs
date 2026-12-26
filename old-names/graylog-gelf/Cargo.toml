@@ -1,0 +1,19 @@
+[package]
+name = "graylog-gelf"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-graylog2-gelf-php; use that crate instead"
+
+[features]
+amqp = ["php2rs-graylog2-gelf-php/amqp"]
+
+[lib]
+name = "gelf"
+
+[dependencies]
+php2rs-graylog2-gelf-php = { path = "../../crates/gelf", default-features = false }
+
+[lints]
+workspace = true

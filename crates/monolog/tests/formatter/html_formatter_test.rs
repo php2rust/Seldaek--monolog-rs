@@ -3,8 +3,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/HtmlFormatterTest.php
 
-use monolog::formatter::{FormatterInterface, HtmlFormatter};
-use php_value::{Key, PhpArray, PhpString, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Value, ops};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, HtmlFormatter};
 
 use crate::support::{Record, array};
 

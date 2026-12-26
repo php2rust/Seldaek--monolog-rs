@@ -1,7 +1,7 @@
 //! `StreamHandler`: writes records to a PHP stream (`php://memory`, a
 //! file) or to the process's standard output or error.
 //!
-//! Streams are php-value's ([`php_value::stream`]); its warnings stand
+//! Streams are php2rs-compatibility-tools's ([`php2rs_compatibility_tools::value::stream`]); its warnings stand
 //! for the errors PHP's handler catches with `set_error_handler()`.
 //! `php://stdout`, `php://stderr` and `php://output` write to this
 //! process's standard streams. Other wrappers (`http://`, `ftp://`, an
@@ -20,8 +20,8 @@ use std::path::{MAIN_SEPARATOR, Path};
 use std::sync::{Arc, Mutex};
 use std::{fmt, fs};
 
-use php_value::stream::{self, Resource};
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::stream::{self, Resource};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

@@ -3,12 +3,12 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/PsrLogMessageProcessorTest.php
 
-use monolog::processor::{ProcessorInterface, PsrLogMessageProcessor};
-use monolog::{JsonSerializableDateTimeImmutable, Level};
-use php_date::DateTimeImmutable;
-use php_date::object::{self, DateTime};
-use php_value::object::StdClass;
-use php_value::{PhpArray, PhpObject, PhpString, Value, stream};
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::date::object::{self, DateTime};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Value, stream};
+use php2rs_seldaek_monolog::processor::{ProcessorInterface, PsrLogMessageProcessor};
+use php2rs_seldaek_monolog::{JsonSerializableDateTimeImmutable, Level};
 use rstest::rstest;
 
 use crate::support::{Record, array};
@@ -18,7 +18,7 @@ fn process(
     processor: &PsrLogMessageProcessor,
     message: &'static str,
     context: PhpArray,
-) -> monolog::LogRecord {
+) -> php2rs_seldaek_monolog::LogRecord {
     processor
         .process(
             Record {
@@ -38,7 +38,7 @@ fn date() -> (Value, String) {
     (DateTime::object(now), text)
 }
 
-/// `stream_context_create()`: a resource. php2rust-value has stream
+/// `stream_context_create()`: a resource. php2rs-compatibility-tools has stream
 /// resources only, which `gettype()` names the same.
 fn resource() -> Value {
     Value::Resource(stream::fopen(b"php://memory", b"r").unwrap().unwrap())

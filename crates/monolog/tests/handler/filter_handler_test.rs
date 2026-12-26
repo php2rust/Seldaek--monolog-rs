@@ -3,11 +3,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/FilterHandlerTest.php
 
-use monolog::handler::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::handler::{
     AcceptedLevels, FilterHandler, HandlerInterface, Nested, ProcessableHandlerInterface,
 };
-use monolog::{Level, SharedHandler};
-use php_value::Value;
+use php2rs_seldaek_monolog::{Level, SharedHandler};
 use rstest::rstest;
 
 use crate::support::{extra, extra_processor, get_record, test_handler};

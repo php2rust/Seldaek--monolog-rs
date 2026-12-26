@@ -8,9 +8,9 @@
 
 use std::sync::Arc;
 
-use monolog::Level;
-use monolog::handler::{HandlerInterface, LogmaticHandler, SocketHandlerOptions};
-use php_regex::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, LogmaticHandler, SocketHandlerOptions};
 
 use super::socket_support::MockTransport;
 use crate::support::{get_record, record};

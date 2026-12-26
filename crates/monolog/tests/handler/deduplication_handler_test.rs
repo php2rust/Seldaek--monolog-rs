@@ -13,11 +13,13 @@ use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use monolog::handler::{DeduplicationHandler, DeduplicationOptions, HandlerInterface, TestHandler};
-use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
 #[cfg(unix)]
 use nix::unistd::geteuid;
-use php_date::DateTimeImmutable;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_seldaek_monolog::handler::{
+    DeduplicationHandler, DeduplicationOptions, HandlerInterface, TestHandler,
+};
+use php2rs_seldaek_monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
 use rstest::{fixture, rstest};
 use tempfile::TempDir;
 

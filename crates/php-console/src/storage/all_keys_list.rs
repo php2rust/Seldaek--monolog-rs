@@ -3,8 +3,8 @@
 //!
 //! Upstream: php-console/php-console src/PhpConsole/Storage/AllKeysList.php
 
-use php_value::ops::less;
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::ops::less;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
 
 use super::time;
 

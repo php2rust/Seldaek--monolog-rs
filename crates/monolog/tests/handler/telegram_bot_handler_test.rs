@@ -8,8 +8,8 @@
 
 use std::sync::Arc;
 
-use monolog::handler::{HandlerInterface, TelegramBotHandler, TelegramBotOptions};
-use monolog::{Level, LevelSpec};
+use php2rs_seldaek_monolog::handler::{HandlerInterface, TelegramBotHandler, TelegramBotOptions};
+use php2rs_seldaek_monolog::{Level, LevelSpec};
 use rstest::rstest;
 
 use super::curl_support::RecordingClient;

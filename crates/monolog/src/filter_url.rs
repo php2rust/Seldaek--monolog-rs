@@ -1,4 +1,4 @@
-//! `filter_var($value, FILTER_VALIDATE_URL)`, which php2rust-value's
+//! `filter_var($value, FILTER_VALIDATE_URL)`, which php2rs-compatibility-tools's
 //! `filter_var()` does not reproduce yet. It belongs there; it is here
 //! until then, checked against PHP with
 //! `oracle/recorders/filter_validate_url.php`.
@@ -16,7 +16,7 @@
 use std::net::Ipv6Addr;
 use std::str;
 
-use php_value::url;
+use php2rs_compatibility_tools::value::url;
 
 /// The characters `FILTER_SANITIZE_URL` keeps besides letters and
 /// digits.
@@ -129,7 +129,7 @@ fn is_valid_userinfo(userinfo: &[u8]) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use php_value::{Value, json};
+    use php2rs_compatibility_tools::value::{Value, json};
 
     use super::is_valid_url;
 

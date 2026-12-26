@@ -5,8 +5,8 @@
 use std::io::Read as _;
 
 use flate2::read::ZlibDecoder;
-use gelf::encoder::{CompressedJsonEncoder, EncoderInterface};
-use php_value::{Value, json};
+use php2rs_compatibility_tools::value::{Value, json};
+use php2rs_graylog2_gelf_php::encoder::{CompressedJsonEncoder, EncoderInterface};
 
 use crate::support::{MockMessage, array};
 

@@ -13,9 +13,9 @@
 
 use std::cell::RefCell;
 
-use php_regex::Pcre;
-use php_value::json::JSON_HEX_TAG;
-use php_value::{PhpArray, PhpString, Thrown, Value, ops};
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::json::JSON_HEX_TAG;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value, ops};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

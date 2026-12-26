@@ -10,8 +10,9 @@ use std::collections::BTreeMap;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use php_regex::Pcre;
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::regex;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
@@ -122,7 +123,7 @@ impl TestHandler {
     pub fn has_record_that_matches(&self, regex: &str, level: Level) -> Result<bool, Thrown> {
         let pattern = match Pcre::new(regex.as_bytes()) {
             Ok(pattern) => pattern,
-            Err(php_regex::PcreError::Compile(_)) => return Ok(false),
+            Err(regex::PcreError::Compile(_)) => return Ok(false),
             Err(error) => {
                 return Err(Thrown::new("RuntimeException", error.to_string(), 0));
             }

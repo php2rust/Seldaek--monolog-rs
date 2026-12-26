@@ -3,8 +3,8 @@
 //!
 //! Upstream: graylog2/gelf-php tests/Gelf/Test/MessageValidatorTest.php
 
-use gelf::{MessageValidator, MessageValidatorInterface};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_graylog2_gelf_php::{MessageValidator, MessageValidatorInterface};
 use rstest::rstest;
 
 use crate::support::{MockMessage, array};

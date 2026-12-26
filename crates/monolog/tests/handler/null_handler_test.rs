@@ -3,8 +3,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/NullHandlerTest.php
 
-use monolog::Level;
-use monolog::handler::{HandlerInterface, NullHandler};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, NullHandler};
 
 use crate::support::{get_record, record};
 

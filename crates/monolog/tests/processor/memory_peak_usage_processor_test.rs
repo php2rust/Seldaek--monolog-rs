@@ -3,9 +3,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/MemoryPeakUsageProcessorTest.php
 
-use monolog::processor::{MemoryPeakUsageProcessor, MemoryUsage, ProcessorInterface};
-use php_regex::Pcre;
-use php_value::Value;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::processor::{
+    MemoryPeakUsageProcessor, MemoryUsage, ProcessorInterface,
+};
 
 use crate::support::record;
 

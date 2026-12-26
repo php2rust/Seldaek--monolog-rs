@@ -19,7 +19,7 @@ use std::sync::Mutex;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use php_value::{Thrown, Value, json};
+use php2rs_compatibility_tools::value::{Thrown, Value, json};
 use ureq::Agent;
 use ureq::http::{Method, Request, StatusCode, Uri};
 

@@ -2,10 +2,10 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/ElasticaFormatterTest.php
 
-use monolog::Level;
-use monolog::formatter::{ElasticaDocument, ElasticaFormatter, FormatterInterface};
-use php_value::object::StdClass;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::{ElasticaDocument, ElasticaFormatter, FormatterInterface};
 
 use crate::support::{Record, array, epoch};
 

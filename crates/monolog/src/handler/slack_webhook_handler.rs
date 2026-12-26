@@ -7,7 +7,7 @@
 
 use std::sync::Mutex;
 
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
 use super::curl::{self, CurlRequest, SharedCurlClient, UreqClient};

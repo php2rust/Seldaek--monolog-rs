@@ -14,7 +14,7 @@ use std::sync::Arc;
 use std::sync::Mutex;
 use std::{fmt, process};
 
-use php_value::{Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{Thrown, Value, ops};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

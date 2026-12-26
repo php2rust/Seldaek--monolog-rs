@@ -17,8 +17,9 @@ use std::{env, fmt};
 
 #[cfg(unix)]
 use nix::unistd::geteuid;
-use php_hash::Output;
-use php_value::{Thrown, Value, ops};
+use php2rs_compatibility_tools::hash;
+use php2rs_compatibility_tools::hash::Output;
+use php2rs_compatibility_tools::value::{Thrown, Value, ops};
 
 use super::{
     BufferHandler, FormattableHandlerInterface, HandlerInterface, ProcessableHandlerInterface,
@@ -282,7 +283,7 @@ impl DeduplicationHandler {
 /// $uid . '.log'`, with this Rust file's path. The user id keeps users who
 /// share a host from sharing a store.
 fn default_store() -> PathBuf {
-    let hash = php_hash::hash(b"xxh3", file!().as_bytes(), Output::Hex).unwrap_or_default();
+    let hash = hash::hash(b"xxh3", file!().as_bytes(), Output::Hex).unwrap_or_default();
     env::temp_dir().join(format!(
         "monolog-dedup-{}-{}.log",
         hash.to_string_lossy(),

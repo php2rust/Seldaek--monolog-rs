@@ -10,14 +10,14 @@
 use std::any::Any;
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::{FormatterInterface, NormalizerFormatter};
-use monolog::handler::{
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, NormalizerFormatter};
+use php2rs_seldaek_monolog::handler::{
     FRANKENPHP_LOG_LEVEL_DEBUG, FRANKENPHP_LOG_LEVEL_ERROR, FRANKENPHP_LOG_LEVEL_INFO,
     FRANKENPHP_LOG_LEVEL_WARN, FormattableHandlerInterface, FrankenPhpHandler, FrankenPhpLog,
     HandlerInterface,
 };
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{Record, array};

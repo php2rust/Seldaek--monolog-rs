@@ -4,9 +4,9 @@
 
 use std::sync::{Arc, OnceLock};
 
-use php_console::Dumper;
-use php_value::object::{Closure, GenericObject};
-use php_value::{PhpArray, PhpObject, Value};
+use php2rs_compatibility_tools::value::object::{Closure, GenericObject};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Value};
+use php2rs_php_console_php_console::Dumper;
 use rstest::{fixture, rstest};
 
 /// `setUp()`.

@@ -4,11 +4,15 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/JsonFormatterTest.php
 
-use monolog::formatter::{BatchMode, FormatterInterface, JsonFormatter, NormalizerFormatter};
-use monolog::throwable::ThrowableObject;
-use monolog::{Level, LogRecord, php_error};
-use php_value::object::{EnumCase, GenericObject, StringableObject};
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, ops, stream};
+use php2rs_compatibility_tools::value::object::{EnumCase, GenericObject, StringableObject};
+use php2rs_compatibility_tools::value::{
+    PhpArray, PhpObject, PhpString, Thrown, Value, ops, stream,
+};
+use php2rs_seldaek_monolog::formatter::{
+    BatchMode, FormatterInterface, JsonFormatter, NormalizerFormatter,
+};
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
+use php2rs_seldaek_monolog::{Level, LogRecord, php_error};
 
 use crate::support::{
     FailingToString, Record, array, date, get, get_record, incomplete_object, json_decode,

@@ -7,12 +7,12 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::LineFormatter;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, NewRelicAgent, NewRelicHandler, NewRelicOptions,
 };
-use monolog::{Level, LevelSpec, LogRecord, shared};
-use php_value::{PhpArray, Value};
+use php2rs_seldaek_monolog::{Level, LevelSpec, LogRecord, shared};
 use rstest::{fixture, rstest};
 
 use crate::support::{Record, array};

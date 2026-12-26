@@ -13,7 +13,7 @@
 
 use std::error::Error;
 
-use php_value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
 
 /// One frame of `getTrace()`.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]

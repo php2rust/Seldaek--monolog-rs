@@ -25,8 +25,8 @@ use std::mem;
 use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use php_value::json::{self, JSON_PARTIAL_OUTPUT_ON_ERROR};
-use php_value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::json::{self, JSON_PARTIAL_OUTPUT_ON_ERROR};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, ops};
 
 use super::curl::{CurlRequest, SharedCurlClient};
 use super::rollbar_handler::RollbarLogger;

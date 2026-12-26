@@ -3,8 +3,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/LoadAverageProcessorTest.php
 
-use monolog::processor::{LoadAverage, LoadAverageProcessor, ProcessorInterface};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::processor::{LoadAverage, LoadAverageProcessor, ProcessorInterface};
 
 use crate::support::record;
 

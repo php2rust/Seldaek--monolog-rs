@@ -4,11 +4,13 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/NormalizerFormatterTest.php
 
-use monolog::formatter::{FormatterInterface, NormalizerFormatter};
-use monolog::throwable::{Frame, ThrowableObject};
-use monolog::{Level, LogRecord, php_error};
-use php_value::object::{EnumCase, GenericObject, StdClass, StringableObject};
-use php_value::{PhpArray, Thrown, Value, stream};
+use php2rs_compatibility_tools::value::object::{
+    EnumCase, GenericObject, StdClass, StringableObject,
+};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, stream};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, NormalizerFormatter};
+use php2rs_seldaek_monolog::throwable::{Frame, ThrowableObject};
+use php2rs_seldaek_monolog::{Level, LogRecord, php_error};
 
 use crate::support::{
     FailingToString, Record, array, date, get, incomplete_object, soap_detail_object, soap_fault,
@@ -589,9 +591,9 @@ fn testFormatSoapFaultException() {
 /// recorder's Linux paths, so these run on Unix only.
 #[cfg(unix)]
 mod recorded_traces {
-    use monolog::formatter::NormalizerFormatter;
-    use monolog::throwable::{Frame, ThrowableObject};
-    use php_value::{PhpArray, Thrown, Value, json};
+    use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, json};
+    use php2rs_seldaek_monolog::formatter::NormalizerFormatter;
+    use php2rs_seldaek_monolog::throwable::{Frame, ThrowableObject};
     use rstest::rstest;
 
     use crate::support::array;

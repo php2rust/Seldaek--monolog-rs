@@ -6,7 +6,7 @@
 //!
 //! Not ported: the cyclic object graphs (`SensitiveCyclicHolder`, the
 //! `cyclic graph` data set and `testCyclicGraphSecretsAreStillFound`) and
-//! the self-referencing arrays: a `php_value::Value` cannot hold a
+//! the self-referencing arrays: a `php2rs_compatibility_tools::value::Value` cannot hold a
 //! reference cycle, and its JSON encoder relies on that. Also
 //! `testARecordIsDroppedRatherThanLeakedWhenAPatternCannotBeApplied`: a
 //! record message is a Rust `String` and cannot hold the invalid UTF-8
@@ -17,17 +17,19 @@
 use std::any::Any;
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::{
+use php2rs_compatibility_tools::value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
+use php2rs_compatibility_tools::value::object::{
+    EnumCase, GenericObject, StdClass, StringableObject,
+};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Thrown, Value, ops};
+use php2rs_seldaek_monolog::formatter::{
     FormatterInterface, HtmlFormatter, JsonFormatter, LineFormatter, NormalizerFormatter,
     RedactingFormatter, RedactingOptions,
 };
-use monolog::processor::{ProcessorInterface, PsrLogMessageProcessor};
-use monolog::throwable::ThrowableObject;
-use monolog::utils::{self, SensitiveParameterValue};
-use monolog::{LogRecord, SharedFormatter, shared};
-use php_value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
-use php_value::object::{EnumCase, GenericObject, StdClass, StringableObject};
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, ops};
+use php2rs_seldaek_monolog::processor::{ProcessorInterface, PsrLogMessageProcessor};
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
+use php2rs_seldaek_monolog::utils::{self, SensitiveParameterValue};
+use php2rs_seldaek_monolog::{LogRecord, SharedFormatter, shared};
 use rstest::rstest;
 
 use crate::support::{Record, array, get};

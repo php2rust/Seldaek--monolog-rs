@@ -7,13 +7,13 @@
 
 use std::sync::Arc;
 
-use monolog::formatter::LineFormatter;
-use monolog::handler::slack::SlackRecord;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::slack::SlackRecord;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, SlackOptions, SlackWebhookHandler, SocketHandlerOptions,
 };
-use monolog::{Level, LevelSpec, SharedFormatter};
-use php_value::{PhpArray, Value};
+use php2rs_seldaek_monolog::{Level, LevelSpec, SharedFormatter};
 
 use super::curl_support::RecordingClient;
 use crate::support::{array, record};

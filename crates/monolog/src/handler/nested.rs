@@ -6,7 +6,7 @@
 use std::fmt;
 use std::sync::Mutex;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::{HandlerInterface, no_formatter};
 use crate::shared::lock;

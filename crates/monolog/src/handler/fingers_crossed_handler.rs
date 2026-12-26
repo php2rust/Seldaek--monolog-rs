@@ -7,7 +7,7 @@ use std::collections::VecDeque;
 use std::sync::{Arc, Mutex};
 use std::{fmt, mem};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::fingers_crossed::{ActivationStrategyInterface, ErrorLevelActivationStrategy};
 use super::nested::{self, Nested, NestedHandler};

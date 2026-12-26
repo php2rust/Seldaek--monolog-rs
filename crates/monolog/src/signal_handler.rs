@@ -16,8 +16,8 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use php_value::{PhpArray, Thrown};
-use psr_log::{ContextValue, LogLevel};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown};
+use php2rs_php_fig_log::{ContextValue, LogLevel};
 #[cfg(unix)]
 use signal_hook::low_level;
 

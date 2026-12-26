@@ -3,9 +3,9 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Processor/PsrLogMessageProcessor.php
 
-use php_date::object;
-use php_value::object::EnumCase;
-use php_value::{PhpString, Thrown, Value};
+use php2rs_compatibility_tools::date::object;
+use php2rs_compatibility_tools::value::object::EnumCase;
+use php2rs_compatibility_tools::value::{PhpString, Thrown, Value};
 
 use super::ProcessorInterface;
 use crate::formatter::normalizer_formatter;

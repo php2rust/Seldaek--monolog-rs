@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/GoogleCloudLoggingFormatter.php
 
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::json_formatter::JsonRecord;
 use super::json_subclass::json_subclass;

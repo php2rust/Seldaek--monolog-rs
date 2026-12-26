@@ -10,10 +10,10 @@
 use std::any::Any;
 use std::path::MAIN_SEPARATOR;
 
-use php_date::object;
-use php_value::json::{self, JSON_PRETTY_PRINT};
-use php_value::object::EnumCase;
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value, stream};
+use php2rs_compatibility_tools::date::object;
+use php2rs_compatibility_tools::value::json::{self, JSON_PRETTY_PRINT};
+use php2rs_compatibility_tools::value::object::EnumCase;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Thrown, Value, stream};
 
 use super::FormatterInterface;
 use crate::throwable::ThrowableObject;

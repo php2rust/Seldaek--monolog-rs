@@ -10,6 +10,7 @@ crates/gelf/src/message_validator.rs	graylog2/gelf-php	src/Gelf/MessageValidator
 crates/gelf/src/message_validator.rs	graylog2/gelf-php	src/Gelf/MessageValidatorInterface.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/publisher.rs	graylog2/gelf-php	src/Gelf/Publisher.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/publisher.rs	graylog2/gelf-php	src/Gelf/PublisherInterface.php	d592ca54e81f1d678470e100788e87e319bd923b
+crates/gelf/src/transport/amqp_transport.rs	graylog2/gelf-php	src/Gelf/Transport/AmqpTransport.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/transport/http_transport.rs	graylog2/gelf-php	src/Gelf/Transport/HttpTransport.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/transport/ignore_error_transport_wrapper.rs	graylog2/gelf-php	src/Gelf/Transport/IgnoreErrorTransportWrapper.php	d592ca54e81f1d678470e100788e87e319bd923b
 crates/gelf/src/transport/keep_alive_retry_transport_wrapper.rs	graylog2/gelf-php	src/Gelf/Transport/KeepAliveRetryTransportWrapper.php	d592ca54e81f1d678470e100788e87e319bd923b
@@ -265,6 +266,7 @@ crates/php-console/src/dispatcher/debug.rs	php-console/php-console	src/PhpConsol
 crates/php-console/src/dispatcher/errors.rs	php-console/php-console	src/PhpConsole/Dispatcher/Errors.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/src/dispatcher/mod.rs	php-console/php-console	src/PhpConsole/Dispatcher.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/src/dumper.rs	php-console/php-console	src/PhpConsole/Dumper.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
+crates/php-console/src/handler.rs	php-console/php-console	src/PhpConsole/Handler.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/src/helper.rs	php-console/php-console	src/PhpConsole/Helper.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/src/psr_logger.rs	php-console/php-console	src/PhpConsole/PsrLogger.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/src/storage/all_keys_list.rs	php-console/php-console	src/PhpConsole/Storage/AllKeysList.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
@@ -276,6 +278,7 @@ crates/php-console/tests/connector_test.rs	php-console/php-console	test/Test/Con
 crates/php-console/tests/dispatcher/debug_test.rs	php-console/php-console	test/Test/Dispatcher/DebugTest.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/tests/dispatcher/errors_test.rs	php-console/php-console	test/Test/Dispatcher/ErrorsTest.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/tests/dumper_test.rs	php-console/php-console	test/Test/DumperTest.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
+crates/php-console/tests/handler_test.rs	php-console/php-console	test/Test/HandlerTest.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/tests/helper_test.rs	php-console/php-console	test/Test/HelperTest.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/tests/psr_logger_test.rs	php-console/php-console	test/Test/PsrLoggerTest.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff
 crates/php-console/tests/storage/file_test.rs	php-console/php-console	test/Test/Storage/FileTest.php	aa1d71d4ea3dc91e126edc9aa4f3c10eb8559cff

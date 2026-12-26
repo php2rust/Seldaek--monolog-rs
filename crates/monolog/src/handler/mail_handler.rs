@@ -7,7 +7,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/MailHandler.php
 
-use php_value::{Thrown, ops};
+use php2rs_compatibility_tools::value::{Thrown, ops};
 
 use super::AbstractProcessingHandler;
 use crate::formatter::{HtmlFormatter, LineFormatter};

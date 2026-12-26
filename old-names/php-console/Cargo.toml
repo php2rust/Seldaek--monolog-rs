@@ -1,0 +1,13 @@
+[package]
+name = "php-console"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-php-console-php-console; use that crate instead"
+
+[dependencies]
+php2rs-php-console-php-console = { path = "../../crates/php-console", default-features = false }
+
+[lints]
+workspace = true
