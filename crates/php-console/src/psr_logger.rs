@@ -10,8 +10,8 @@
 
 use std::error::Error;
 
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
-use psr_log::{Context, ContextValue, LogLevel, LoggerInterface};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_php_fig_log::{Context, ContextValue, LogLevel, LoggerInterface};
 
 use crate::connector::{Connector, SharedConnector, SharedDumper, lock};
 use crate::dispatcher::IgnoreTraceCalls;
@@ -161,6 +161,11 @@ fn strtr(string: &str, replacements: &[(String, String)]) -> String {
 }
 
 /// A Rust error as a PHP exception object.
+pub fn error_object(error: &(dyn Error + 'static)) -> Value {
+    ErrorObject::from_error(error).object()
+}
+
+/// [`error_object`]'s object.
 #[derive(Debug, Clone)]
 struct ErrorObject {
     class: String,

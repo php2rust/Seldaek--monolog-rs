@@ -16,6 +16,7 @@
 mod connector_test;
 mod dispatcher;
 mod dumper_test;
+mod handler_test;
 mod helper_test;
 mod psr_logger_test;
 mod storage;

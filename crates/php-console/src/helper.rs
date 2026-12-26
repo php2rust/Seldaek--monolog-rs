@@ -1,23 +1,25 @@
 //! `PhpConsole\Helper` (and its alias `PC`): short static debug calls,
 //! like `PC::debug($var, 'ta.g.s')`, on a registered connector.
 //!
-//! PHP's `__callStatic()` (`PC::tag($var)`) is [`Helper::call`]. The
-//! error handler that PHP's `getHandler()` gives is not ported.
+//! PHP's `__callStatic()` (`PC::tag($var)`) is [`Helper::call`].
 //!
 //! Upstream: php-console/php-console src/PhpConsole/Helper.php
 
 use std::cell::RefCell;
 
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use crate::connector::{Connector, SharedConnector, exception};
 use crate::dispatcher::IgnoreTraceCalls;
+use crate::handler::Handler;
 use crate::php::text;
 
 thread_local! {
     /// `Helper::$connector` and `Helper::$isActive`, for the request of the
     /// thread.
     static REGISTERED: RefCell<Option<(SharedConnector, bool)>> = const { RefCell::new(None) };
+    /// `Helper::$handler`.
+    static HANDLER: RefCell<Option<Handler>> = const { RefCell::new(None) };
 }
 
 /// `Helper`.
@@ -25,12 +27,16 @@ thread_local! {
 pub struct Helper;
 
 impl Helper {
-    /// `register($connector)`: the given connector, or
+    /// `register($connector, $handler)`: the given connector, or
     /// `Connector::getInstance()`.
-    pub fn register(connector: Option<SharedConnector>) -> Result<SharedConnector, Thrown> {
+    pub fn register(
+        connector: Option<SharedConnector>,
+        handler: Option<Handler>,
+    ) -> Result<SharedConnector, Thrown> {
         if Self::is_registered() {
             return Err(exception("Helper already registered"));
         }
+        drop(HANDLER.replace(handler));
         let connector = match connector {
             Some(connector) => connector,
             None => Connector::get_instance()?,
@@ -43,6 +49,7 @@ impl Helper {
     /// without one.
     pub fn unregister() {
         REGISTERED.set(None);
+        drop(HANDLER.replace(None));
     }
 
     /// `isRegistered()`.
@@ -57,6 +64,18 @@ impl Helper {
             .ok_or_else(|| {
                 exception("Helper is not registered. Call PhpConsole\\Helper::register()")
             })
+    }
+
+    /// `getHandler()`: the registered handler, else
+    /// `Handler::getInstance()`.
+    pub fn get_handler() -> Result<Handler, Thrown> {
+        Self::get_connector()?;
+        if let Some(handler) = HANDLER.with_borrow(Clone::clone) {
+            return Ok(handler);
+        }
+        let handler = Handler::get_instance()?;
+        drop(HANDLER.replace(Some(handler.clone())));
+        Ok(handler)
     }
 
     /// `debug($data, $tags, $ignoreTraceCalls)`.
