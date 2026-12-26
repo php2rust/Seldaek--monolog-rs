@@ -5,9 +5,9 @@
 
 use std::sync::Arc;
 
-use gelf::encoder::{SharedEncoder, shared_encoder};
-use gelf::transport::{TransportInterface, UdpTransport};
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_graylog2_gelf_php::encoder::{SharedEncoder, shared_encoder};
+use php2rs_graylog2_gelf_php::transport::{TransportInterface, UdpTransport};
 use rstest::{fixture, rstest};
 
 use crate::support::{MockEncoder, MockMessage, MockSocketClient};

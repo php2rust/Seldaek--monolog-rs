@@ -2,7 +2,7 @@
 //!
 //! Upstream: graylog2/gelf-php tests/Gelf/Test/Transport/IgnoreErrorTransportWrapperTest.php
 
-use gelf::transport::{IgnoreErrorTransportWrapper, TransportInterface};
+use php2rs_graylog2_gelf_php::transport::{IgnoreErrorTransportWrapper, TransportInterface};
 
 use crate::support::{MockMessage, MockTransport, runtime_exception};
 

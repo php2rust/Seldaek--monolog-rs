@@ -2,8 +2,8 @@
 //!
 //! Upstream: graylog2/gelf-php tests/Gelf/Test/Transport/SslOptionsTest.php
 
-use gelf::transport::SslOptions;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_graylog2_gelf_php::transport::SslOptions;
 
 use crate::support::array;
 

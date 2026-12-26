@@ -11,11 +11,12 @@ use std::fmt;
 use std::sync::Arc;
 use std::sync::{Mutex, MutexGuard};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::MessageInterface;
 use crate::encoder::SharedEncoder;
 
+mod amqp_transport;
 mod http_transport;
 mod ignore_error_transport_wrapper;
 mod keep_alive_retry_transport_wrapper;
@@ -25,6 +26,7 @@ mod stream_socket_client;
 mod tcp_transport;
 mod udp_transport;
 
+pub use self::amqp_transport::AmqpTransport;
 pub use self::http_transport::HttpTransport;
 pub use self::ignore_error_transport_wrapper::IgnoreErrorTransportWrapper;
 pub use self::keep_alive_retry_transport_wrapper::KeepAliveRetryTransportWrapper;

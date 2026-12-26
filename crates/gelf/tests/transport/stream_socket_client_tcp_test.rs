@@ -9,8 +9,8 @@ use std::sync::{Mutex, MutexGuard};
 use std::thread;
 use std::time::Duration;
 
-use gelf::transport::{SocketClient, StreamSocketClient};
-use php_value::{PhpArray, PhpString, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Value};
+use php2rs_graylog2_gelf_php::transport::{SocketClient, StreamSocketClient};
 use rstest::{fixture, rstest};
 
 use crate::support::array;

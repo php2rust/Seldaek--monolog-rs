@@ -3,7 +3,7 @@
 //!
 //! Upstream: graylog2/gelf-php src/Gelf/Transport/KeepAliveRetryTransportWrapper.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::{RetryTransportWrapper, SharedTransport, TransportInterface};
 use crate::MessageInterface;

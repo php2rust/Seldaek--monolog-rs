@@ -22,7 +22,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use std::{fmt, fs};
 
-use php_value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, ops};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::client::{WebPkiServerVerifier, verify_server_name};
 use rustls::crypto::{CryptoProvider, aws_lc_rs, verify_tls12_signature, verify_tls13_signature};

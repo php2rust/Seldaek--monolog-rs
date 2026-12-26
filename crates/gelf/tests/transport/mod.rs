@@ -2,6 +2,7 @@
 //!
 //! Upstream: none
 
+mod amqp_transport_test;
 mod http_transport_test;
 mod ignore_error_transport_wrapper_test;
 mod keep_alive_retry_transport_wrapper_test;

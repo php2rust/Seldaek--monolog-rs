@@ -6,9 +6,11 @@
 
 use std::sync::Arc;
 
-use gelf::encoder::{CompressedJsonEncoder, JsonEncoder, SharedEncoder, shared_encoder};
-use gelf::transport::{SslOptions, TcpTransport, TransportInterface};
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_graylog2_gelf_php::encoder::{
+    CompressedJsonEncoder, JsonEncoder, SharedEncoder, shared_encoder,
+};
+use php2rs_graylog2_gelf_php::transport::{SslOptions, TcpTransport, TransportInterface};
 use rstest::{fixture, rstest};
 
 use crate::support::{MockEncoder, MockMessage, MockSocketClient};
