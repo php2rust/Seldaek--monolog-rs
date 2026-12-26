@@ -2,9 +2,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/FlowdockFormatterTest.php
 
-use monolog::Level;
-use monolog::formatter::{FlowdockFormatter, FormatterInterface};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::{FlowdockFormatter, FormatterInterface};
 use rstest::{fixture, rstest};
 
 use crate::support::{array, get_record, record};

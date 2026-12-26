@@ -13,7 +13,7 @@ use std::sync::Arc;
 
 use flate2::Compression;
 use flate2::write::ZlibEncoder;
-use php_value::{Thrown, Value, json};
+use php2rs_compatibility_tools::value::{Thrown, Value, json};
 
 use crate::MessageInterface;
 

@@ -5,7 +5,7 @@
 
 use std::sync::Mutex;
 
-use php_value::{PhpArray, Thrown};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown};
 
 use super::{AbstractTransport, SocketClient, StreamSocketClient, TransportInterface, lock};
 use crate::MessageInterface;

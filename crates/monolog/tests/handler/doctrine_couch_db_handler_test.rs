@@ -11,10 +11,10 @@
 use std::sync::Arc;
 use std::sync::Mutex;
 
-use monolog::Level;
-use monolog::handler::{CouchDBClient, DoctrineCouchDBHandler, HandlerInterface};
-use php_value::object::StdClass;
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{CouchDBClient, DoctrineCouchDBHandler, HandlerInterface};
 
 use crate::support::{Record, array};
 

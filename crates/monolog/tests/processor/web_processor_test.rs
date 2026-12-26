@@ -3,8 +3,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/WebProcessorTest.php
 
-use monolog::processor::{ProcessorInterface, ServerData, WebProcessor};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::processor::{ProcessorInterface, ServerData, WebProcessor};
 
 use crate::support::{array, record};
 

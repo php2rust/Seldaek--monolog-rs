@@ -2,10 +2,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/SyslogHandlerTest.php
 
-use monolog::Level;
-use monolog::handler::SyslogHandler;
-use monolog::handler::abstract_syslog_handler::LOG_USER;
-use monolog::handler::syslog_handler::LOG_PERROR;
+use php2rs_compatibility_tools::value;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::SyslogHandler;
+use php2rs_seldaek_monolog::handler::abstract_syslog_handler::LOG_USER;
+use php2rs_seldaek_monolog::handler::syslog_handler::LOG_PERROR;
 use rstest::rstest;
 
 #[rstest]
@@ -13,7 +14,7 @@ use rstest::rstest;
 #[case::int_facility(SyslogHandler::with_options("test", LOG_USER, Level::Debug, true, 1))]
 #[case::name_facility(SyslogHandler::with_options("test", "user", Level::Debug, true, 1))]
 #[case::logopts(SyslogHandler::with_options("test", LOG_USER, Level::Debug, true, LOG_PERROR))]
-fn testConstruct(#[case] handler: Result<SyslogHandler, php_value::Thrown>) {
+fn testConstruct(#[case] handler: Result<SyslogHandler, value::Thrown>) {
     assert!(handler.is_ok());
 }
 

@@ -8,8 +8,8 @@ use std::sync::{Arc, Mutex};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use php_console::{CLIENT_INFO_COOKIE, Connector, Environment, SharedConnector};
-use php_value::{PhpArray, PhpString};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString};
+use php2rs_php_console_php_console::{CLIENT_INFO_COOKIE, Connector, Environment, SharedConnector};
 
 /// A web request.
 #[derive(Debug, Default)]

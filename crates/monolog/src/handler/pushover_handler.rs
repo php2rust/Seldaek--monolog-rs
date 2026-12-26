@@ -8,7 +8,7 @@
 
 use std::sync::Mutex;
 
-use php_value::{Key, PhpArray, PhpString, Thrown, Value, ops, url};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value, ops, url};
 
 use super::abstract_processing_handler::AbstractProcessingHandler;
 use super::socket::{SharedSocketTransport, StdTransport};

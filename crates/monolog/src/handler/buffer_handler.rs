@@ -12,7 +12,7 @@ use std::fmt;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::deduplication_handler::Deduplication;
 use super::{

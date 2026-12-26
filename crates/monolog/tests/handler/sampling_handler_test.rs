@@ -3,8 +3,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/SamplingHandlerTest.php
 
-use monolog::SharedHandler;
-use monolog::handler::{HandlerInterface, SamplingHandler};
+use php2rs_seldaek_monolog::SharedHandler;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, SamplingHandler};
 
 use crate::support::{record, test_handler};
 

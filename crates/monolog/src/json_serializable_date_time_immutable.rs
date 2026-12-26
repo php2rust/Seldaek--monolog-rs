@@ -7,8 +7,8 @@
 use std::cmp::Ordering;
 use std::fmt;
 
-use php_date::{DateError, DateTimeImmutable, DateTimeZone};
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::date::{DateError, DateTimeImmutable, DateTimeZone};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, PhpString, Thrown, Value};
 
 /// A `DateTimeImmutable` that serializes as `Y-m-d\TH:i:s.uP`, or as
 /// `Y-m-d\TH:i:sP` without microseconds. The instant itself always keeps

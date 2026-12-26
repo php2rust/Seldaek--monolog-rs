@@ -6,9 +6,10 @@
 
 use std::sync::Mutex;
 
-use monolog::handler::curl::{CurlClient, CurlError, CurlRequest};
-use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
-use php_value::{PhpArray, Value, json};
+use php2rs_compatibility_tools::date;
+use php2rs_compatibility_tools::value::{PhpArray, Value, json};
+use php2rs_seldaek_monolog::handler::curl::{CurlClient, CurlError, CurlRequest};
+use php2rs_seldaek_monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
 
 use crate::support::{Record, array};
 
@@ -46,10 +47,10 @@ pub fn recorded_record(
     context: PhpArray,
     channel: &'static str,
 ) -> LogRecord {
-    let zone = php_date::DateTimeZone::utc();
+    let zone = date::DateTimeZone::utc();
     let datetime = JsonSerializableDateTimeImmutable::from_date(
         true,
-        php_date::DateTimeImmutable::new("2022-02-22 00:00:00.123456", Some(&zone)).unwrap(),
+        date::DateTimeImmutable::new("2022-02-22 00:00:00.123456", Some(&zone)).unwrap(),
     );
     Record {
         level,

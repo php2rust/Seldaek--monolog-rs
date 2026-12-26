@@ -3,8 +3,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/NoopHandlerTest.php
 
-use monolog::Level;
-use monolog::handler::{HandlerInterface, NoopHandler};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, NoopHandler};
 use rstest::rstest;
 
 use crate::support::get_record;

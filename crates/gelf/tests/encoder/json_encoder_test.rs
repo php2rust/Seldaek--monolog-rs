@@ -2,8 +2,8 @@
 //!
 //! Upstream: graylog2/gelf-php tests/Gelf/Test/Encoder/JsonEncoderTest.php
 
-use gelf::encoder::{EncoderInterface, JsonEncoder};
-use php_value::{Value, json};
+use php2rs_compatibility_tools::value::{Value, json};
+use php2rs_graylog2_gelf_php::encoder::{EncoderInterface, JsonEncoder};
 
 use crate::support::{MockMessage, array};
 

@@ -1,15 +1,18 @@
 [package]
-name = "php-console"
-version = "0.1.0"
+name = "php2rs-php-console-php-console"
+# This crate's own version, then the version of php-console/php-console it ports.
+version = "0.1.0+3.1.8"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of php-console/php-console"
-# The integration tests build as one binary (tests/main.rs).
+description = "Port of php-console/php-console to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/seldaek--monolog-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "debug", "chrome", "logging"]
+include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
-
-[lib]
-name = "php_console"
 
 [[test]]
 name = "integration"
@@ -19,8 +22,8 @@ path = "tests/main.rs"
 base64 = { workspace = true }
 encoding_rs = { workspace = true }
 getrandom = { workspace = true }
-php-value = { workspace = true }
-psr-log = { workspace = true }
+php2rs-compatibility-tools = { workspace = true }
+php2rs-php-fig-log = { workspace = true }
 sha2 = { workspace = true }
 
 [dev-dependencies]

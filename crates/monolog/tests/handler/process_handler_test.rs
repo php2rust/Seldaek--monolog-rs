@@ -14,8 +14,8 @@
 
 use std::{env, fs};
 
-use monolog::Level;
-use monolog::handler::{HandlerInterface, ProcessHandler};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, ProcessHandler};
 
 use crate::support::get_record;
 

@@ -3,9 +3,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/WhatFailureGroupHandlerTest.php
 
-use monolog::handler::{HandlerInterface, ProcessableHandlerInterface, WhatFailureGroupHandler};
-use monolog::{Level, SharedHandler};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::handler::{
+    HandlerInterface, ProcessableHandlerInterface, WhatFailureGroupHandler,
+};
+use php2rs_seldaek_monolog::{Level, SharedHandler};
 
 use super::exception_test_handler::ExceptionTestHandler;
 use crate::support::{extra, extra_processor, get_record, record, test_handler, test_handler_at};
@@ -126,7 +128,7 @@ fn testProcessorsDoNotInterfereBetweenHandlersWithBatch() {
 #[test]
 fn testHandleException() {
     let test = test_handler();
-    let exception = monolog::shared(ExceptionTestHandler::default());
+    let exception = php2rs_seldaek_monolog::shared(ExceptionTestHandler::default());
     let handler =
         WhatFailureGroupHandler::new(vec![exception.clone(), test.clone(), exception], true);
     handler.push_processor(extra_processor("foo", Value::Bool(true)));

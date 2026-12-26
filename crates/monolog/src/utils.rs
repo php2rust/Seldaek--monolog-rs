@@ -14,12 +14,14 @@ use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 use std::{env, str};
 
-use php_value::json::{
+use php2rs_compatibility_tools::value::json::{
     self, EncodeFailure, JSON_INVALID_UTF8_SUBSTITUTE, JSON_PARTIAL_OUTPUT_ON_ERROR,
     JSON_PRESERVE_ZERO_FRACTION, JSON_THROW_ON_ERROR, JSON_UNESCAPED_SLASHES,
     JSON_UNESCAPED_UNICODE, JsonError,
 };
-use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value, numeric};
+use php2rs_compatibility_tools::value::{
+    Key, PhpArray, PhpObject, PhpString, Thrown, Value, numeric,
+};
 
 use crate::formatter::FormatterInterface;
 use crate::shared::lock;

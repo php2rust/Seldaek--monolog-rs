@@ -4,7 +4,7 @@
 //!
 //! Not ported: the test of a subclass with a `setDateFormat()` of its own
 //! (a Rust type cannot override it), and the two tests that register a PHP stream wrapper
-//! (`StreamWrapperPassthrough`); php-value has no user stream wrappers.
+//! (`StreamWrapperPassthrough`); php2rs-compatibility-tools has no user stream wrappers.
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/RotatingFileHandlerTest.php
 
@@ -12,11 +12,11 @@ use std::fs;
 use std::path::Path;
 use std::sync::Arc;
 
-use monolog::Level;
-use monolog::handler::{
+use php2rs_compatibility_tools::date::{DateError, DateTimeImmutable, DateTimeZone};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, RotatingFileHandler, RotatingFileOptions,
 };
-use php_date::{DateError, DateTimeImmutable, DateTimeZone};
 use rstest::{fixture, rstest};
 use tempfile::TempDir;
 

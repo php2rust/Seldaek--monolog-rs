@@ -3,10 +3,10 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/ClosureContextProcessorTest.php
 
-use monolog::processor::{ClosureContextProcessor, ProcessorInterface};
-use monolog::throwable::ThrowableObject;
-use php_value::object::{Closure, StdClass};
-use php_value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::object::{Closure, StdClass};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_seldaek_monolog::processor::{ClosureContextProcessor, ProcessorInterface};
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
 use rstest::rstest;
 
 use crate::support::{Record, array};

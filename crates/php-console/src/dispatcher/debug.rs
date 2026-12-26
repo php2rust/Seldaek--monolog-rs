@@ -5,7 +5,7 @@
 use std::sync::Weak;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 
 use super::{Backtrace, Base, IgnoreTraceCalls, fetch_trace};
 use crate::connector::{Connector, DebugMessage, Message, SharedDumper};

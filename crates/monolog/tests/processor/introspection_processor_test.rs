@@ -9,18 +9,18 @@
 
 use std::sync::Arc;
 
-use monolog::handler::{ProcessableHandlerInterface, TestHandler};
-use monolog::processor::{IntrospectionProcessor, ProcessorInterface};
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::handler::{ProcessableHandlerInterface, TestHandler};
+use php2rs_seldaek_monolog::processor::{IntrospectionProcessor, ProcessorInterface};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{get_record, record};
 
 /// `namespace Acme;`
 mod acme {
-    use monolog::LogRecord;
-    use monolog::handler::{HandlerInterface, TestHandler};
+    use php2rs_seldaek_monolog::LogRecord;
+    use php2rs_seldaek_monolog::handler::{HandlerInterface, TestHandler};
 
     /// `Acme\Tester`.
     pub struct Tester;

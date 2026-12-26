@@ -3,7 +3,7 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/UidProcessorTest.php
 
-use monolog::processor::{ProcessorInterface, UidProcessor};
+use php2rs_seldaek_monolog::processor::{ProcessorInterface, UidProcessor};
 
 use crate::support::record;
 

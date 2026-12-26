@@ -2,8 +2,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/LogmaticFormatterTest.php
 
-use monolog::formatter::{FormatterInterface, LogmaticFormatter};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, LogmaticFormatter};
 
 use crate::support::{get, json_decode, record};
 

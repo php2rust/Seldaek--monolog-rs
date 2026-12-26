@@ -8,7 +8,7 @@
 
 use std::any::Any;
 
-use php_value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
 
 use super::{FormatterInterface, NormalizerFormatter};
 use crate::LogRecord;

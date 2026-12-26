@@ -1,22 +1,22 @@
 //! `PHPConsoleHandler`: sends records to the Google Chrome extension
 //! "PHP Console" through the php-console library.
 //!
-//! The library is the `php-console` crate. The options array is
+//! The library is the `php2rs-php-console-php-console` crate. The options array is
 //! [`PhpConsoleOptions`]; [`PhpConsoleOptions::from_array`] takes PHP's
 //! array and refuses unknown names as PHP's constructor does. The
 //! `useOwnErrorsHandler` and `useOwnExceptionsHandler` options start
-//! `PhpConsole\Handler`, which sets PHP's error and exception handlers;
-//! the crate does not port it, so these options fail when the connector
-//! has an active client.
+//! `PhpConsole\Handler`, for the errors and exceptions of the thread.
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/PHPConsoleHandler.php
 
 use std::fmt;
 
-use php_console::dispatcher::IgnoreTraceCalls;
-use php_console::storage::SharedStorage;
-use php_console::{Connector, Helper, SharedConnector};
-use php_value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_php_console_php_console::dispatcher::IgnoreTraceCalls;
+use php2rs_php_console_php_console::storage::SharedStorage;
+use php2rs_php_console_php_console::{
+    Connector, Handler as VendorPhpConsoleHandler, Helper, SharedConnector,
+};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{
@@ -288,16 +288,15 @@ impl PhpConsoleHandler {
         };
 
         if options.register_helper && !Helper::is_registered() {
-            Helper::register(None)?;
+            Helper::register(None, None)?;
         }
 
         if options.enabled && connector.is_active_client() {
             if options.use_own_errors_handler || options.use_own_exceptions_handler {
-                return Err(Thrown::new(
-                    "RuntimeException",
-                    "PhpConsole\\Handler is not ported: Rust has no PHP error or exception handlers",
-                    0,
-                ));
+                let handler = VendorPhpConsoleHandler::get_instance()?;
+                handler.set_handle_errors(options.use_own_errors_handler)?;
+                handler.set_handle_exceptions(options.use_own_exceptions_handler)?;
+                handler.start()?;
             }
             if let Some(sources_base_path) = &options.sources_base_path {
                 connector.set_sources_base_path(sources_base_path)?;

@@ -7,10 +7,10 @@
 
 use std::sync::{Arc, Mutex};
 
-use php_console::dispatcher::{Debug, IgnoreTraceCalls};
-use php_console::{DebugMessage, Dumper, Message, SharedConnector, TraceCall};
-use php_value::object::GenericObject;
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::object::GenericObject;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_php_console_php_console::dispatcher::{Debug, IgnoreTraceCalls};
+use php2rs_php_console_php_console::{DebugMessage, Dumper, Message, SharedConnector, TraceCall};
 use rstest::{fixture, rstest};
 
 use crate::support::active_connector;

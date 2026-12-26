@@ -6,7 +6,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/InsightOpsHandler.php
 
-use php_value::{Thrown, ops};
+use php2rs_compatibility_tools::value::{Thrown, ops};
 
 use super::abstract_processing_handler::AbstractProcessingHandler;
 use super::socket::{SharedSocketTransport, StdTransport};

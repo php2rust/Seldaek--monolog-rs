@@ -4,9 +4,9 @@
 
 use std::sync::Arc;
 
-use monolog::handler::{HandlerInterface, LogMonsterHandler, TestHandler};
-use monolog::{Level, LevelSpec, SharedHandler};
-use php_value::{Key, Value};
+use php2rs_compatibility_tools::value::{Key, Value};
+use php2rs_seldaek_monolog::handler::{HandlerInterface, LogMonsterHandler, TestHandler};
+use php2rs_seldaek_monolog::{Level, LevelSpec, SharedHandler};
 use rstest::rstest;
 
 use crate::support::{Record, array, get_record, test_handler};

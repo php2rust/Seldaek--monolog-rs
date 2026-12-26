@@ -11,22 +11,26 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/ErrorHandlerTest.php
 
+use std::cell::RefCell;
 use std::collections::BTreeMap;
+use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::{panic, thread};
 
-use monolog::error_handler::{ErrorHandler, PreviousErrorHandler};
-use monolog::formatter::{FormatterInterface, LineFormatter};
-use monolog::handler::TestHandler;
-use monolog::php_error::{
+use php2rs_compatibility_tools::value::{
+    Key, PhpArray, Thrown, Value, error_handler as shared, ops,
+};
+use php2rs_php_fig_log::LogLevel;
+use php2rs_seldaek_monolog::error_handler::{ErrorHandler, PreviousErrorHandler};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, LineFormatter};
+use php2rs_seldaek_monolog::handler::TestHandler;
+use php2rs_seldaek_monolog::php_error::{
     self, E_ALL, E_COMPILE_ERROR, E_COMPILE_WARNING, E_CORE_ERROR, E_CORE_WARNING, E_DEPRECATED,
     E_ERROR, E_NOTICE, E_PARSE, E_RECOVERABLE_ERROR, E_USER_DEPRECATED, E_USER_ERROR,
     E_USER_NOTICE, E_USER_WARNING, E_WARNING, ErrorHandlerFn,
 };
-use monolog::throwable::ThrowableObject;
-use monolog::{Level, Logger, SharedMonologLogger};
-use php_value::{Key, PhpArray, Value};
-use psr_log::LogLevel;
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
+use php2rs_seldaek_monolog::{Level, Logger, SharedMonologLogger};
 use rstest::rstest;
 
 use crate::support::test_handler;
@@ -44,7 +48,7 @@ fn logger() -> (SharedMonologLogger, Arc<TestHandler>) {
 
 /// PHPUnit's error handler, which the tests put in place first.
 fn phpunit_handler() -> ErrorHandlerFn {
-    Arc::new(|_, _: &str, _: &str, _| true)
+    Arc::new(|_, _: &str, _: &str, _| Ok(true))
 }
 
 /// `triggerNestedError($code)`.
@@ -386,4 +390,96 @@ fn testFatalHandlerLogsEachFatalErrorOnce(
         .map(|record| record.message)
         .collect();
     assert_eq!(expected, messages);
+}
+
+/// The errors of the other ports, raised with the shared `error_handler`
+/// module, reach the logger with the position of the code that raised them
+/// (no upstream test).
+#[rstest]
+fn an_error_of_another_port_is_logged() {
+    let (logger, handler) = logger();
+    let error_handler = ErrorHandler::new(logger);
+    error_handler.register_error_handler(BTreeMap::new(), true, -1, true);
+    error_handler.register_fatal_handler(None, 20);
+
+    shared::warning("no such file").unwrap();
+    let _ = shared::trigger_error("stop", E_USER_ERROR);
+    error_handler.handle_fatal_error();
+    php_error::restore_error_handler();
+
+    let records = handler.get_records();
+    let messages: Vec<&str> = records
+        .iter()
+        .map(|record| record.message.as_str())
+        .collect();
+    assert_eq!(
+        messages,
+        [
+            "E_WARNING: no such file",
+            "E_DEPRECATED: Passing E_USER_ERROR to trigger_error() is deprecated since 8.4, throw an exception or call exit with a string message instead",
+            "Fatal Error (E_USER_ERROR): stop",
+        ]
+    );
+    let context = &records[0].context;
+    let file = context.get(&Key::from("file")).unwrap();
+    assert!(
+        ops::to_string(file)
+            .unwrap()
+            .to_string_lossy()
+            .ends_with("error_handler_test.rs"),
+        "{file:?}"
+    );
+}
+
+/// The error handler that Monolog replaces can be one of another port, and
+/// an error raised here reaches a handler that is set there (no upstream
+/// test).
+#[rstest]
+#[case::called(true, 1)]
+#[case::not_called(false, 0)]
+fn the_previous_handler_of_another_port(#[case] call_previous: bool, #[case] calls: usize) {
+    let messages = Rc::new(RefCell::new(Vec::new()));
+    let sink = messages.clone();
+    shared::set_error_handler(
+        Some(shared::Handler::new(move |error| {
+            sink.borrow_mut()
+                .push(error.message.to_string_lossy().into_owned());
+            Err(Thrown::new("ErrorException", "thrown", 0))
+        })),
+        E_ALL,
+    );
+    let (logger, _handler) = logger();
+    ErrorHandler::new(logger).register_error_handler(BTreeMap::new(), call_previous, -1, true);
+    let answer = php_error::trigger_error("Foo", E_USER_NOTICE);
+    assert_eq!(answer.is_err(), call_previous);
+    assert_eq!(messages.borrow().len(), calls);
+
+    php_error::restore_error_handler();
+    messages.borrow_mut().clear();
+    php_error::trigger_error("Bar", E_USER_NOTICE).unwrap_err();
+    assert_eq!(*messages.borrow(), ["Bar"]);
+    shared::restore_error_handler();
+}
+
+/// `error_get_last()` is the last error, wherever it was raised (no
+/// upstream test).
+#[rstest]
+fn the_last_error_of_all_ports() {
+    php_error::error_clear_last();
+    assert_eq!(php_error::error_get_last(), None);
+    let line = line!() + 1;
+    php_error::trigger_error("here", E_USER_NOTICE).unwrap();
+    let last = php_error::error_get_last().unwrap();
+    assert_eq!(
+        (last.message.as_str(), last.file.as_str(), last.line),
+        ("here", file!(), i64::from(line))
+    );
+    shared::warning("there").unwrap();
+    let last = php_error::error_get_last().unwrap();
+    assert_eq!(
+        (last.error_type, last.message.as_str()),
+        (E_WARNING, "there")
+    );
+    php_error::fatal_error(E_COMPILE_ERROR, "stop");
+    assert_eq!(php_error::error_get_last().unwrap().message, "stop");
 }

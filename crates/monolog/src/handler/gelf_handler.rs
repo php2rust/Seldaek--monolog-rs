@@ -2,14 +2,14 @@
 //! publisher.
 //!
 //! PHP takes a graylog2/gelf-php `PublisherInterface`; here it is the
-//! `PublisherInterface` of the `graylog-gelf` crate, its port.
+//! `PublisherInterface` of the `php2rs-graylog2-gelf-php` crate, its port.
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/GelfHandler.php
 
 use std::fmt;
 
-use gelf::PublisherInterface;
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_graylog2_gelf_php::PublisherInterface;
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

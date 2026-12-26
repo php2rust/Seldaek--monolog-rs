@@ -1,5 +1,5 @@
 //! `Logger`: the channel that sends records to its handlers, after its
-//! processors. It implements PSR-3's `LoggerInterface` (psr-log).
+//! processors. It implements PSR-3's `LoggerInterface` (php2rs-php-fig-log).
 //!
 //! A PHP logger is one object that handlers may also hold (a handler that
 //! logs while it handles); here its state is behind locks and every
@@ -16,9 +16,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread::{self, ThreadId};
 
-use php_date::{DateTimeImmutable, DateTimeZone, date_default_timezone_get};
-use php_value::{PhpArray, Thrown, Value};
-use psr_log::{Context, ContextValue, LogLevel, LoggerInterface};
+use php2rs_compatibility_tools::date::{
+    DateTimeImmutable, DateTimeZone, date_default_timezone_get,
+};
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_php_fig_log::{Context, ContextValue, LogLevel, LoggerInterface};
 
 use crate::shared::lock;
 use crate::throwable::ThrowableObject;
@@ -466,7 +469,7 @@ pub fn context_array(context: Context) -> PhpArray {
             ContextValue::Exception(error) => ThrowableObject::from_error(&*error).object(),
             ContextValue::Value(value) => value,
         };
-        array.insert(php_value::Key::from_bytes(key.as_bytes()), value);
+        array.insert(value::Key::from_bytes(key.as_bytes()), value);
     }
     array
 }

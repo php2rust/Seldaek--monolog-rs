@@ -29,7 +29,7 @@ mod wildfire_formatter;
 
 use std::any::Any;
 
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 pub use self::chrome_php_formatter::ChromePHPFormatter;
 pub use self::elastica_formatter::{ElasticaDocument, ElasticaFormatter};

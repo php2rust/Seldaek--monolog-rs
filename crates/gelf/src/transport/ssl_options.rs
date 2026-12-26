@@ -3,7 +3,7 @@
 //!
 //! Upstream: graylog2/gelf-php src/Gelf/Transport/SslOptions.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 
 /// `SslOptions`.
 #[derive(Debug, Clone, PartialEq, Eq)]

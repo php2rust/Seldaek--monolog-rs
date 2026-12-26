@@ -9,15 +9,15 @@
 use std::process;
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::ChromePHPFormatter;
-use monolog::handler::abstract_syslog_handler::Facility;
-use monolog::handler::syslog_udp::{SyslogSocket, UdpSocket};
-use monolog::handler::{
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::formatter::ChromePHPFormatter;
+use php2rs_seldaek_monolog::handler::abstract_syslog_handler::Facility;
+use php2rs_seldaek_monolog::handler::syslog_udp::{SyslogSocket, UdpSocket};
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, SyslogUdpHandler, SyslogUdpOptions,
 };
-use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
-use php_date::DateTimeImmutable;
-use php_value::Thrown;
+use php2rs_seldaek_monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{IdentityFormatter, Record, date};

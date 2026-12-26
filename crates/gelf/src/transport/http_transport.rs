@@ -7,9 +7,9 @@ use std::sync::Mutex;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use php_regex::Pcre;
-use php_value::string::trim;
-use php_value::{PhpArray, Thrown, Value, url};
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::string::trim;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, url};
 
 use super::{
     AbstractTransport, SocketClient, SslOptions, StreamSocketClient, TransportInterface, lock,

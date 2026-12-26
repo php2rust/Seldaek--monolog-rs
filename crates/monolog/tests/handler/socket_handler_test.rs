@@ -9,11 +9,11 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Instant;
 
-use monolog::Level;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, SocketHandler, SocketHandlerOptions,
 };
-use php_value::Thrown;
 
 use super::socket_support::{Fwrite, MockTransport};
 use crate::support::{IdentityFormatter, get_record};

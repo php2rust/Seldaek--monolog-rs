@@ -3,9 +3,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/GroupHandlerTest.php
 
-use monolog::handler::{GroupHandler, HandlerInterface, ProcessableHandlerInterface};
-use monolog::{Level, SharedHandler};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::handler::{
+    GroupHandler, HandlerInterface, ProcessableHandlerInterface,
+};
+use php2rs_seldaek_monolog::{Level, SharedHandler};
 
 use crate::support::{extra, extra_processor, get_record, record, test_handler, test_handler_at};
 

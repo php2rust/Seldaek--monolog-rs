@@ -7,13 +7,13 @@
 use std::any::Any;
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::{FormatterInterface, ScalarFormatter};
-use monolog::handler::{
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, ScalarFormatter};
+use php2rs_seldaek_monolog::handler::{
     AttributeValue, DynamoDbClient, DynamoDbHandler, FormattableHandlerInterface, HandlerInterface,
     Item,
 };
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::{fixture, rstest};
 
 use crate::support::record;

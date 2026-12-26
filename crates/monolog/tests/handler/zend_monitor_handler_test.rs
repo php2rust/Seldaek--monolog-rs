@@ -8,13 +8,13 @@
 use std::any::Any;
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::{FormatterInterface, NormalizerFormatter};
-use monolog::handler::{
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, NormalizerFormatter};
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, ZendMonitor, ZendMonitorHandler,
     ZendMonitorSeverity,
 };
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 
 use crate::support::{array, record};
 

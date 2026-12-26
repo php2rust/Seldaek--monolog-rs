@@ -7,11 +7,11 @@
 
 use std::sync::Arc;
 
-use monolog::formatter::FormatterInterface;
-use monolog::handler::slack::SlackRecord;
-use monolog::throwable::ThrowableObject;
-use monolog::{Level, LogRecord, SharedFormatter};
-use php_value::{Key, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::FormatterInterface;
+use php2rs_seldaek_monolog::handler::slack::SlackRecord;
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
+use php2rs_seldaek_monolog::{Level, LogRecord, SharedFormatter};
 use rstest::rstest;
 
 use crate::support::{Record, array, record};

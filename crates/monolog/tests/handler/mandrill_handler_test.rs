@@ -7,13 +7,13 @@
 
 use std::sync::Arc;
 
-use monolog::Level;
-use monolog::formatter::LineFormatter;
-use monolog::handler::curl::SharedCurlClient;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::url;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::curl::SharedCurlClient;
+use php2rs_seldaek_monolog::handler::{
     Email, FormattableHandlerInterface, HandlerInterface, MandrillHandler, MandrillMessage,
 };
-use php_value::url;
 use rstest::{fixture, rstest};
 
 use super::curl_support::{RecordingClient, requests};

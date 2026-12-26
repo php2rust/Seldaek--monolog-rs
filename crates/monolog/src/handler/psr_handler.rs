@@ -10,8 +10,8 @@ use std::fmt;
 use std::sync::Arc;
 use std::sync::Mutex;
 
-use php_value::{Key, PhpArray, Thrown, ops};
-use psr_log::{Context, ContextValue, LoggerInterface};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, ops};
+use php2rs_php_fig_log::{Context, ContextValue, LoggerInterface};
 
 use super::{AbstractHandler, FormattableHandlerInterface, HandlerInterface};
 use crate::shared::lock;

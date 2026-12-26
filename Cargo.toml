@@ -3,21 +3,21 @@ members = [
     "crates/gelf",
     "crates/monolog",
     "crates/php-console",
+    "old-names/monolog",
+    "old-names/graylog-gelf",
+    "old-names/php-console",
 ]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
 # repositories name each other by `branch = "main"`, so a build has one copy
-# of each crate; Cargo.lock records the commits. The alias keeps
-# `php_value::` in code. psr-log is the PSR-3 port this package implements.
+# of each crate; Cargo.lock records the commits.
+# php2rs-php-fig-log is the PSR-3 port this package implements.
 # To work on several repositories, override a git source with a local path
 # in an uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-date = { package = "php2rust-date", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-hash = { package = "php2rust-hash", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-php-regex = { package = "php2rust-regex", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
-psr-log = { git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main", features = ["date", "hash", "regex", "value"] }
+php2rs-php-fig-log = { version = "0.1.0", git = "https://github.com/php2rust/php-fig--log-rs", branch = "main" }
 aws-sdk-dynamodb = "1.141.0"
 aws-sdk-sqs = "1.123.0"
 backtrace = "0.3.77"
@@ -27,7 +27,7 @@ flate2 = "1.1.11"
 futures-lite = "2.7.0"
 gethostname = "1.1.0"
 getrandom = "0.4.4"
-graylog-gelf = { path = "crates/gelf" }
+php2rs-graylog2-gelf-php = { version = "0.1.0", path = "crates/gelf" }
 lapin = "4.13.0"
 lettre = { version = "0.11.25", default-features = false, features = ["builder"] }
 bson = "3.1.0"
@@ -35,7 +35,7 @@ nix = { version = "0.32.0", default-features = false, features = ["signal"] }
 mongodb = { version = "3.10.2", default-features = false, features = ["bson-3", "compat-3-0-0", "dns-resolver", "rustls-tls", "sync"] }
 redis = { version = "1.8.4", default-features = false }
 redis-test = { version = "1.0.4", default-features = false }
-php-console = { path = "crates/php-console" }
+php2rs-php-console-php-console = { version = "0.1.0", path = "crates/php-console" }
 memory-stats = { version = "1.2.0", features = ["always_use_statm"] }
 rcgen = { version = "0.14.12", default-features = false, features = ["aws_lc_rs"] }
 rstest = { version = "0.28.0", default-features = false }
@@ -51,7 +51,7 @@ webpki-roots = "1.0.12"
 x509-parser = { version = "0.18.1", features = ["verify"] }
 
 # Lints for every member (`[lints] workspace = true`), the same rule set as
-# symfony-rs and php2rust-compatibility-tools, plus the Google Rust style
+# symfony-rs and compatibility-tools, plus the Google Rust style
 # guide's lints (https://google.github.io/styleguide/rustguide.html) shared
 # with php2rust.io-api; `#section` names the guide section.
 [workspace.lints.rust]
@@ -179,9 +179,9 @@ debug = "line-tables-only"
 # IntrospectionProcessor and ErrorHandler read class and function names from
 # the Rust call stack. Line tables alone give some frames a name without its
 # module path, so the monolog tests keep full debug information.
-[profile.test.package.monolog]
+[profile.test.package.php2rs-seldaek-monolog]
 debug = "full"
 
-[profile.dev.package.monolog]
+[profile.dev.package.php2rs-seldaek-monolog]
 debug = "full"
 

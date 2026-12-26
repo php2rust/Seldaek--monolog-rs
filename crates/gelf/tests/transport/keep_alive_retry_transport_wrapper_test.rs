@@ -2,9 +2,9 @@
 //!
 //! Upstream: graylog2/gelf-php tests/Gelf/Test/Transport/KeepAliveRetryTransportWrapperTest.php
 
-use gelf::Message;
-use gelf::transport::{KeepAliveRetryTransportWrapper, TransportInterface};
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_graylog2_gelf_php::Message;
+use php2rs_graylog2_gelf_php::transport::{KeepAliveRetryTransportWrapper, TransportInterface};
 
 use crate::support::{MockTransport, runtime_exception};
 

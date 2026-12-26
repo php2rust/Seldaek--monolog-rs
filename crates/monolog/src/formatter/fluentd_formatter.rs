@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/FluentdFormatter.php
 
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::FormatterInterface;
 use crate::{LogRecord, utils};

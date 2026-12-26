@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use monolog::handler::socket::{SocketError, SocketStream, SocketTransport};
+use php2rs_seldaek_monolog::handler::socket::{SocketError, SocketStream, SocketTransport};
 
 /// `fwrite()` replaced: the bytes written, `None` for false.
 pub type Fwrite = Arc<dyn Fn(&[u8], &Memory) -> Option<usize> + Send + Sync>;

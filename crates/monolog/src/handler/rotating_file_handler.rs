@@ -12,9 +12,10 @@ use std::fs;
 use std::path::Path;
 use std::sync::Mutex;
 
-use php_date::{DateTimeImmutable, DateTimeZone};
-use php_regex::{Pcre, preg_quote};
-use php_value::Thrown;
+use php2rs_compatibility_tools::date;
+use php2rs_compatibility_tools::date::{DateTimeImmutable, DateTimeZone};
+use php2rs_compatibility_tools::regex::{Pcre, preg_quote};
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
 use super::{AbstractHandler, Stream, StreamHandler, StreamHandlerOptions};
@@ -449,7 +450,7 @@ fn next_rotation(
     date_format: &str,
     timezone: Option<&DateTimeZone>,
 ) -> Result<DateTimeImmutable, Thrown> {
-    let error = |error: php_date::DateError| Thrown::new("Exception", error.to_string(), 0);
+    let error = |error: date::DateError| Thrown::new("Exception", error.to_string(), 0);
     // only the letters matter, whatever separates them, and anything not
     // clearly hourly, monthly or yearly rotates daily
     let units: String = date_format

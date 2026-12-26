@@ -12,7 +12,7 @@
 
 use std::fmt;
 
-use php_value::{Key, PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, ops};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
@@ -205,7 +205,7 @@ mod aws {
     use aws_sdk_dynamodb::Client;
     use aws_sdk_dynamodb::primitives::Blob;
     use aws_sdk_dynamodb::types::AttributeValue as AwsValue;
-    use php_value::Thrown;
+    use php2rs_compatibility_tools::value::Thrown;
     use tokio::runtime::{Builder, Runtime};
 
     use super::{AttributeValue, DynamoDbClient, Item};

@@ -2,8 +2,8 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/JsonFormatter.php
 
-use php_value::object::StdClass;
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::FormatterInterface;
 use super::normalizer_formatter::{self, Normalize, NormalizerFormatter};

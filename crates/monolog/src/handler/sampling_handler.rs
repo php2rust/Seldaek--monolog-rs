@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/SamplingHandler.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::nested::{self, Nested, NestedHandler};
 use super::{

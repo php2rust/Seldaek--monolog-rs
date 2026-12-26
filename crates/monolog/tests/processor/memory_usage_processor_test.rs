@@ -3,9 +3,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Processor/MemoryUsageProcessorTest.php
 
-use monolog::processor::{MemoryUsage, MemoryUsageProcessor, ProcessorInterface};
-use php_regex::Pcre;
-use php_value::Value;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::processor::{MemoryUsage, MemoryUsageProcessor, ProcessorInterface};
 
 use crate::support::record;
 

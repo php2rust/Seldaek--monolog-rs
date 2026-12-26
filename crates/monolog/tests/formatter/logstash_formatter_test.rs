@@ -2,9 +2,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/LogstashFormatterTest.php
 
-use monolog::formatter::LogstashFormatter;
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, PhpString, Value};
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Value};
+use php2rs_seldaek_monolog::formatter::LogstashFormatter;
+use php2rs_seldaek_monolog::{Level, LogRecord};
 
 use crate::support::{Record, array, epoch, get, json_decode};
 

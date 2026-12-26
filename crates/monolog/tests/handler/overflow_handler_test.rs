@@ -3,9 +3,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/OverflowHandlerTest.php
 
-use monolog::handler::{HandlerInterface, OverflowHandler};
-use monolog::{Level, Logger, shared};
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, OverflowHandler};
+use php2rs_seldaek_monolog::{Level, Logger, shared};
 
 use crate::support::{get_record, record_with, test_handler};
 

@@ -5,7 +5,7 @@
 
 use std::env;
 
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
 
 use super::ProcessorInterface;
 use crate::LogRecord;

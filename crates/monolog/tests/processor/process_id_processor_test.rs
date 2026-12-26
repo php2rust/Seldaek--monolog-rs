@@ -5,8 +5,8 @@
 
 use std::process;
 
-use monolog::processor::{ProcessIdProcessor, ProcessorInterface};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::processor::{ProcessIdProcessor, ProcessorInterface};
 
 use crate::support::record;
 

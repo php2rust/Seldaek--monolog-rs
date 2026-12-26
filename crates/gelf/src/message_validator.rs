@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use php_value::{Key, Thrown};
+use php2rs_compatibility_tools::value::{Key, Thrown};
 
 use crate::MessageInterface;
 

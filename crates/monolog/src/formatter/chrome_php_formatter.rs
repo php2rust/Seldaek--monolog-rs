@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/ChromePHPFormatter.php
 
-use php_value::{PhpArray, Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, ops};
 
 use super::FormatterInterface;
 use crate::{Level, LogRecord};

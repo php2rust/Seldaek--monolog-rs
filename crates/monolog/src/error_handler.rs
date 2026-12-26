@@ -33,8 +33,9 @@ use std::fmt;
 use std::panic::{self, PanicHookInfo};
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use php_value::{PhpArray, Thrown, Value};
-use psr_log::{ContextValue, LogLevel, LoggerInterface};
+use php2rs_compatibility_tools::value;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_php_fig_log::{ContextValue, LogLevel, LoggerInterface};
 
 use crate::SharedMonologLogger;
 use crate::handler::SharedLogger;
@@ -339,11 +340,17 @@ impl ErrorHandler {
     }
 
     /// `handleError($code, $message, $file, $line)`: what the error
-    /// handler answers.
-    pub fn handle_error(&self, code: i64, message: &str, file: &str, line: i64) -> bool {
+    /// handler answers, or what the previous handler throws.
+    pub fn handle_error(
+        &self,
+        code: i64,
+        message: &str,
+        file: &str,
+        line: i64,
+    ) -> Result<bool, Thrown> {
         let state = self.state();
         if state.handle_only_reported_errors && php_error::error_reporting() & code == 0 {
-            return false;
+            return Ok(false);
         }
         let is_fatal = state.has_fatal_error_handler && FATAL_ERRORS.contains(&code);
         let capture = is_fatal || state.capture_stack_trace_types & code != 0;
@@ -383,9 +390,9 @@ impl ErrorHandler {
 
         let previous = self.state().previous_error_handler.clone();
         match previous {
-            Some(PreviousErrorHandler::Standard) => false,
+            Some(PreviousErrorHandler::Standard) => Ok(false),
             Some(PreviousErrorHandler::Handler(handler)) => handler(code, message, file, line),
-            None => true,
+            None => Ok(true),
         }
     }
 
@@ -524,7 +531,7 @@ impl Inner {
             let level = state
                 .uncaught_exception_level_map
                 .iter()
-                .find(|(class, _)| php_value::PhpObject::instance_of(&exception, class))
+                .find(|(class, _)| value::PhpObject::instance_of(&exception, class))
                 .map_or(LogLevel::Error, |(_, level)| *level);
             (level, state.previous_exception_handler.clone())
         };

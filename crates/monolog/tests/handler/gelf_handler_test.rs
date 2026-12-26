@@ -5,11 +5,11 @@
 
 use std::sync::{Arc, Mutex};
 
-use gelf::{Message, MessageInterface, PublisherInterface};
-use monolog::formatter::GelfMessageFormatter;
-use monolog::handler::{FormattableHandlerInterface, GelfHandler, HandlerInterface};
-use monolog::{Level, LogRecord, shared};
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_graylog2_gelf_php::{Message, MessageInterface, PublisherInterface};
+use php2rs_seldaek_monolog::formatter::GelfMessageFormatter;
+use php2rs_seldaek_monolog::handler::{FormattableHandlerInterface, GelfHandler, HandlerInterface};
+use php2rs_seldaek_monolog::{Level, LogRecord, shared};
 
 use crate::support::{Record, array, get_record};
 

@@ -5,8 +5,8 @@
 
 use std::net::UdpSocket;
 
-use gelf::transport::{SocketClient, StreamSocketClient};
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_graylog2_gelf_php::transport::{SocketClient, StreamSocketClient};
 use rstest::{fixture, rstest};
 
 /// `setUp()`: a server socket on a random port, and a client for it.

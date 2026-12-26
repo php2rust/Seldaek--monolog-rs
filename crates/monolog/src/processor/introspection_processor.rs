@@ -8,7 +8,7 @@
 //! (`acme::Tester` for `<acme::Tester>::test`), and a function outside of a
 //! type has no class and its whole path as its name (`acme::tester`). The
 //! partials that mark library frames are Rust paths, so `Monolog\` is
-//! `monolog::`, and they also skip functions whose path holds them, as Rust
+//! `php2rs_seldaek_monolog::`, and they also skip functions whose path holds them, as Rust
 //! library code is in functions as well as in types. Rust has no
 //! `call_user_func`: the frames of `core`, `alloc` and `std` take its place
 //! in `SKIP_FUNCTIONS`.
@@ -16,7 +16,7 @@
 //! Class and function names need full debug information (`debug = "full"`):
 //! with line tables only, some frames have a name without its path.
 
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use super::ProcessorInterface;
 use crate::php_error::debug_backtrace;
@@ -24,7 +24,7 @@ use crate::throwable::Frame;
 use crate::{Level, LevelSpec, LogRecord};
 
 /// `SKIP_CLASSES`: the frames of this library.
-const SKIP_CLASSES: [&str; 1] = ["monolog::"];
+const SKIP_CLASSES: [&str; 1] = [concat!(env!("CARGO_CRATE_NAME"), "::")];
 
 /// `SKIP_FUNCTIONS`: the Rust paths that stand for `call_user_func` and
 /// `call_user_func_array`.

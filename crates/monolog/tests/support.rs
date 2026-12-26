@@ -6,16 +6,17 @@
 
 use std::sync::Arc;
 
-use monolog::formatter::FormatterInterface;
-use monolog::handler::TestHandler;
-use monolog::throwable::ThrowableObject;
-use monolog::{
+use php2rs_compatibility_tools::date;
+use php2rs_compatibility_tools::value::constants::Registry;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::serialize::{Classes, unserialize};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value, json};
+use php2rs_seldaek_monolog::formatter::FormatterInterface;
+use php2rs_seldaek_monolog::handler::TestHandler;
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
+use php2rs_seldaek_monolog::{
     JsonSerializableDateTimeImmutable, Level, LogRecord, SharedProcessor, processor, shared,
 };
-use php_value::constants::Registry;
-use php_value::object::StdClass;
-use php_value::serialize::{Classes, unserialize};
-use php_value::{PhpArray, PhpObject, Thrown, Value, json};
 
 /// `getRecord()`'s arguments, with its defaults.
 pub struct Record {
@@ -103,16 +104,16 @@ pub fn array<const N: usize>(pairs: [(&str, Value); N]) -> PhpArray {
 /// A date in UTC, without microseconds when serialized, as a plain
 /// `new \DateTimeImmutable('2022-02-22 00:00:00')` record date shows.
 pub fn date(text: &str) -> JsonSerializableDateTimeImmutable {
-    let zone = php_date::DateTimeZone::utc();
+    let zone = date::DateTimeZone::utc();
     JsonSerializableDateTimeImmutable::from_date(
         false,
-        php_date::DateTimeImmutable::new(text, Some(&zone)).unwrap(),
+        date::DateTimeImmutable::new(text, Some(&zone)).unwrap(),
     )
 }
 
 /// `date('Y-m-d')`.
 pub fn today() -> String {
-    php_date::DateTimeImmutable::now().format("Y-m-d")
+    date::DateTimeImmutable::now().format("Y-m-d")
 }
 
 /// `function ($record) { $record->extra[$key] = $value; return $record; }`.

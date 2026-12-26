@@ -7,11 +7,11 @@
 use std::error::Error;
 use std::sync::Arc;
 
-use php_console::dispatcher::IgnoreTraceCalls;
-use php_console::{Message, PsrLogger, SharedConnector};
-use php_value::ops::to_string;
-use php_value::{Thrown, Value};
-use psr_log::{ContextValue, LogLevel, LoggerInterface};
+use php2rs_compatibility_tools::value::ops::to_string;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_php_console_php_console::dispatcher::IgnoreTraceCalls;
+use php2rs_php_console_php_console::{Message, PsrLogger, SharedConnector};
+use php2rs_php_fig_log::{ContextValue, LogLevel, LoggerInterface};
 use rstest::{fixture, rstest};
 
 use crate::support::active_connector;

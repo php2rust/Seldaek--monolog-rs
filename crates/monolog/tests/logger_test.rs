@@ -7,18 +7,20 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, Weak};
 
-use monolog::handler::{
+use php2rs_compatibility_tools::date::{
+    DateTimeImmutable, DateTimeZone, date_default_timezone_set,
+};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown};
+use php2rs_php_fig_log::{Context, LoggerInterface};
+use php2rs_seldaek_monolog::handler::{
     BufferHandler, FingersCrossedHandler, GroupHandler, HandlerInterface,
     ProcessableHandlerInterface, TestHandler,
 };
-use monolog::processor::{self, ProcessorInterface, UidProcessor};
-use monolog::{
+use php2rs_seldaek_monolog::processor::{self, ProcessorInterface, UidProcessor};
+use php2rs_seldaek_monolog::{
     ClockInterface, ClockNow, ExceptionHandler, JsonSerializableDateTimeImmutable, Level,
     LevelSpec, LogRecord, Logger, SharedHandler, SharedProcessor,
 };
-use php_date::{DateTimeImmutable, DateTimeZone, date_default_timezone_set};
-use php_value::{PhpArray, Thrown};
-use psr_log::{Context, LoggerInterface};
 use rstest::rstest;
 
 /// A PHPUnit mock of `HandlerInterface`: fixed answers, counted calls.

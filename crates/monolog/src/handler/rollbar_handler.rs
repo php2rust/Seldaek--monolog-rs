@@ -17,7 +17,7 @@
 use std::fmt;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use php_value::{Key, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

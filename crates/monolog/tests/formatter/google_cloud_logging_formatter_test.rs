@@ -2,9 +2,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/GoogleCloudLoggingFormatterTest.php
 
-use monolog::LogRecord;
-use monolog::formatter::{FormatterInterface, GoogleCloudLoggingFormatter};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::LogRecord;
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, GoogleCloudLoggingFormatter};
 
 use crate::support::{get, json_decode, record};
 

@@ -2,11 +2,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/ScalarFormatterTest.php
 
-use monolog::formatter::{FormatterInterface, NormalizerFormatter, ScalarFormatter};
-use monolog::throwable::{Frame, ThrowableObject};
-use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord, utils};
-use php_value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::json::{JSON_UNESCAPED_SLASHES, JSON_UNESCAPED_UNICODE};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, NormalizerFormatter, ScalarFormatter};
+use php2rs_seldaek_monolog::throwable::{Frame, ThrowableObject};
+use php2rs_seldaek_monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord, utils};
 use rstest::{fixture, rstest};
 
 use crate::support::{Record, array, get};

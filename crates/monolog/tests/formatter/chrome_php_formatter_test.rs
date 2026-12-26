@@ -2,9 +2,9 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/ChromePHPFormatterTest.php
 
-use monolog::formatter::{ChromePHPFormatter, FormatterInterface};
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::formatter::{ChromePHPFormatter, FormatterInterface};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 
 use crate::support::{Record, array, epoch};
 

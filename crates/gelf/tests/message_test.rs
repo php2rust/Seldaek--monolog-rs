@@ -4,9 +4,10 @@
 
 use std::ptr;
 
-use gelf::{Message, MessageInterface};
-use php_date::DateTimeImmutable;
-use php_value::{PhpString, Thrown, Value};
+use php2rs_compatibility_tools::date;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::value::{PhpString, Thrown, Value};
+use php2rs_graylog2_gelf_php::{Message, MessageInterface};
 use rstest::{fixture, rstest};
 
 use crate::support::array;
@@ -23,7 +24,7 @@ fn message() -> Message {
     reason = "PHP's microtime(true) is a float"
 )]
 fn microtime() -> f64 {
-    let (seconds, microseconds) = php_date::system_now();
+    let (seconds, microseconds) = date::system_now();
     seconds as f64 + f64::from(microseconds) / 1_000_000.0
 }
 

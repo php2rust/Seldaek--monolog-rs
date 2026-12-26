@@ -10,7 +10,7 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, Weak};
 
-use php_value::{Key, PhpArray, Value, numeric};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, numeric};
 
 use super::{Backtrace, Base, IgnoreTraceCalls, fetch_trace};
 use crate::connector::{Connector, ErrorMessage, Message, SharedDumper, lock};

@@ -4,10 +4,10 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/CouchDBHandlerTest.php
 
-use monolog::Level;
-use monolog::handler::{CouchDBHandler, CouchDBOptions, HandlerInterface};
-use php_value::object::StdClass;
-use php_value::{PhpArray, PhpString};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{CouchDBHandler, CouchDBOptions, HandlerInterface};
 
 use crate::support::{Record, array};
 

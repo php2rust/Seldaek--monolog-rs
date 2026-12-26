@@ -5,11 +5,11 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::LineFormatter;
-use monolog::handler::{FormattableHandlerInterface, HandlerInterface, PsrHandler};
-use monolog::{Level, LogRecord};
-use php_value::{PhpArray, Value};
-use psr_log::{Context, LogLevel, LoggerInterface, context};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_php_fig_log::{Context, LogLevel, LoggerInterface, context};
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::{FormattableHandlerInterface, HandlerInterface, PsrHandler};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{Record, array, record_with};

@@ -15,7 +15,7 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use php_value::{PhpString, Thrown};
+use php2rs_compatibility_tools::value::{PhpString, Thrown};
 
 pub use self::all_keys_list::AllKeysList;
 pub use self::expiring_key_value::ExpiringKeyValue;

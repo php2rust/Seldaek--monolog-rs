@@ -3,7 +3,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/AbstractProcessingHandler.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::AbstractHandler;
 use crate::formatter::LineFormatter;
@@ -81,18 +81,21 @@ macro_rules! processing_handler {
                 $crate::handler::AbstractProcessingHandler::base(self).is_handling(record)
             }
 
-            fn handle(&self, record: $crate::LogRecord) -> Result<bool, php_value::Thrown> {
+            fn handle(
+                &self,
+                record: $crate::LogRecord,
+            ) -> Result<bool, php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::handle_processing(self, record)
             }
 
             fn handle_batch(
                 &self,
                 records: Vec<$crate::LogRecord>,
-            ) -> Result<(), php_value::Thrown> {
+            ) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::handle_batch(self, records)
             }
 
-            fn close(&self) -> Result<(), php_value::Thrown> {
+            fn close(&self) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
                 Self::close(self)
             }
 
@@ -114,7 +117,9 @@ macro_rules! processing_handler {
                 $crate::handler::AbstractProcessingHandler::base(self).push_processor(processor);
             }
 
-            fn pop_processor(&self) -> Result<$crate::SharedProcessor, php_value::Thrown> {
+            fn pop_processor(
+                &self,
+            ) -> Result<$crate::SharedProcessor, php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::base(self).pop_processor()
             }
         }
@@ -123,11 +128,13 @@ macro_rules! processing_handler {
             fn set_formatter(
                 &self,
                 formatter: $crate::SharedFormatter,
-            ) -> Result<(), php_value::Thrown> {
+            ) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::set_formatter(self, formatter)
             }
 
-            fn get_formatter(&self) -> Result<$crate::SharedFormatter, php_value::Thrown> {
+            fn get_formatter(
+                &self,
+            ) -> Result<$crate::SharedFormatter, php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::get_formatter(self)
             }
         }
@@ -138,18 +145,21 @@ macro_rules! processing_handler {
                 $crate::handler::AbstractProcessingHandler::base(self).is_handling(record)
             }
 
-            fn handle(&self, record: $crate::LogRecord) -> Result<bool, php_value::Thrown> {
+            fn handle(
+                &self,
+                record: $crate::LogRecord,
+            ) -> Result<bool, php2rs_compatibility_tools::value::Thrown> {
                 Self::$handle(self, record)
             }
 
             fn handle_batch(
                 &self,
                 records: Vec<$crate::LogRecord>,
-            ) -> Result<(), php_value::Thrown> {
+            ) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::handle_batch(self, records)
             }
 
-            fn close(&self) -> Result<(), php_value::Thrown> {
+            fn close(&self) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
                 Self::close(self)
             }
 
@@ -171,7 +181,9 @@ macro_rules! processing_handler {
                 $crate::handler::AbstractProcessingHandler::base(self).push_processor(processor);
             }
 
-            fn pop_processor(&self) -> Result<$crate::SharedProcessor, php_value::Thrown> {
+            fn pop_processor(
+                &self,
+            ) -> Result<$crate::SharedProcessor, php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::base(self).pop_processor()
             }
         }
@@ -180,11 +192,13 @@ macro_rules! processing_handler {
             fn set_formatter(
                 &self,
                 formatter: $crate::SharedFormatter,
-            ) -> Result<(), php_value::Thrown> {
+            ) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::set_formatter(self, formatter)
             }
 
-            fn get_formatter(&self) -> Result<$crate::SharedFormatter, php_value::Thrown> {
+            fn get_formatter(
+                &self,
+            ) -> Result<$crate::SharedFormatter, php2rs_compatibility_tools::value::Thrown> {
                 $crate::handler::AbstractProcessingHandler::get_formatter(self)
             }
         }

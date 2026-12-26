@@ -2,8 +2,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/LogglyFormatterTest.php
 
-use monolog::formatter::{BatchMode, FormatterInterface, LogglyFormatter};
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_seldaek_monolog::formatter::{BatchMode, FormatterInterface, LogglyFormatter};
 
 use crate::support::{get, json_decode, record};
 

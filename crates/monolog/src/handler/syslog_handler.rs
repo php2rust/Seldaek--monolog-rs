@@ -13,7 +13,8 @@ use std::io::{self, Write};
 use std::os::unix::net::UnixDatagram;
 use std::process;
 
-use php_value::{Thrown, ops};
+use php2rs_compatibility_tools::date;
+use php2rs_compatibility_tools::value::{Thrown, ops};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
@@ -102,7 +103,7 @@ impl SyslogHandler {
         }
         #[cfg(unix)]
         {
-            let date = php_date::DateTimeImmutable::now().format("M j H:i:s");
+            let date = date::DateTimeImmutable::now().format("M j H:i:s");
             let mut datagram =
                 format!("<{}>{date:>15} {tag}: ", priority | self.facility).into_bytes();
             datagram.extend_from_slice(message);

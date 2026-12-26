@@ -4,9 +4,11 @@
 
 use std::sync::Arc;
 
-use gelf::Message;
-use gelf::transport::{RetryTransportWrapper, SharedTransport, TransportInterface};
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_graylog2_gelf_php::Message;
+use php2rs_graylog2_gelf_php::transport::{
+    RetryTransportWrapper, SharedTransport, TransportInterface,
+};
 
 use crate::support::{MockTransport, runtime_exception};
 

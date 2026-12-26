@@ -6,18 +6,19 @@
 
 use bson::Bson;
 use bson::oid::ObjectId;
-use monolog::formatter::{BsonObject, FormatterInterface, MongoDBFormatter};
-use monolog::throwable::ThrowableObject;
-use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
-use php_value::object::StdClass;
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::date;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{BsonObject, FormatterInterface, MongoDBFormatter};
+use php2rs_seldaek_monolog::throwable::ThrowableObject;
+use php2rs_seldaek_monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::Record;
 
 /// `new \DateTimeImmutable($text)`.
-fn date_time(text: &str) -> php_date::DateTimeImmutable {
-    php_date::DateTimeImmutable::new(text, None).unwrap()
+fn date_time(text: &str) -> date::DateTimeImmutable {
+    date::DateTimeImmutable::new(text, None).unwrap()
 }
 
 /// `getRecord(message: 'some log message', context: ..., level:

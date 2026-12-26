@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/LogglyFormatter.php
 
-use php_value::{PhpArray, Thrown};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown};
 
 use super::json_formatter::JsonRecord;
 use super::json_subclass::json_subclass;

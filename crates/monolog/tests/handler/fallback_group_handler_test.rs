@@ -3,9 +3,11 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Handler/FallbackGroupHandlerTest.php
 
-use monolog::Level;
-use monolog::handler::{FallbackGroupHandler, HandlerInterface, ProcessableHandlerInterface};
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
+    FallbackGroupHandler, HandlerInterface, ProcessableHandlerInterface,
+};
 
 use super::exception_test_handler::ExceptionTestHandler;
 use crate::support::{extra, extra_processor, get_record, record, test_handler, test_handler_at};
@@ -22,7 +24,7 @@ fn testHandle() {
 
 #[test]
 fn testHandleExceptionThrown() {
-    let one = monolog::shared(ExceptionTestHandler::default());
+    let one = php2rs_seldaek_monolog::shared(ExceptionTestHandler::default());
     let two = test_handler();
     let handler = FallbackGroupHandler::new(vec![one.clone(), two.clone()], true);
     handler.handle(get_record(Level::Debug, "test")).unwrap();
@@ -47,7 +49,7 @@ fn testHandleBatch() {
 
 #[test]
 fn testHandleBatchExceptionThrown() {
-    let one = monolog::shared(ExceptionTestHandler::default());
+    let one = php2rs_seldaek_monolog::shared(ExceptionTestHandler::default());
     let two = test_handler();
     let handler = FallbackGroupHandler::new(vec![one.clone(), two.clone()], true);
     handler
@@ -86,7 +88,7 @@ fn testHandleUsesProcessors() {
 
 #[test]
 fn testHandleBatchUsesProcessors() {
-    let one = monolog::shared(ExceptionTestHandler::default());
+    let one = php2rs_seldaek_monolog::shared(ExceptionTestHandler::default());
     let two = test_handler();
     let handler = FallbackGroupHandler::new(vec![one.clone(), two.clone()], true);
     handler.push_processor(extra_processor("foo", Value::Bool(true)));
@@ -113,7 +115,7 @@ fn testHandleBatchUsesProcessors() {
 
 #[test]
 fn testProcessorsDoNotInterfereBetweenHandlers() {
-    let t1 = monolog::shared(ExceptionTestHandler::default());
+    let t1 = php2rs_seldaek_monolog::shared(ExceptionTestHandler::default());
     let t2 = test_handler();
     let handler = FallbackGroupHandler::new(vec![t1.clone(), t2.clone()], true);
     t1.push_processor(extra_processor("foo", "bar".into()));
@@ -125,7 +127,7 @@ fn testProcessorsDoNotInterfereBetweenHandlers() {
 
 #[test]
 fn testProcessorsDoNotInterfereBetweenHandlersWithBatch() {
-    let t1 = monolog::shared(ExceptionTestHandler::default());
+    let t1 = php2rs_seldaek_monolog::shared(ExceptionTestHandler::default());
     let t2 = test_handler();
     let handler = FallbackGroupHandler::new(vec![t1.clone(), t2.clone()], true);
     t1.push_processor(extra_processor("foo", "bar".into()));

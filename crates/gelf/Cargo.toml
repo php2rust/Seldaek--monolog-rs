@@ -1,15 +1,18 @@
 [package]
-name = "graylog-gelf"
-version = "0.1.0"
+name = "php2rs-graylog2-gelf-php"
+# This crate's own version, then the version of graylog2/gelf-php it ports.
+version = "0.1.0+2.0.2"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of graylog2/gelf-php"
-# The integration tests build as one binary (tests/main.rs).
+description = "Port of graylog2/gelf-php to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/seldaek--monolog-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "graylog", "gelf", "logging"]
+include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
-
-[lib]
-name = "gelf"
 
 [[test]]
 name = "integration"
@@ -18,20 +21,26 @@ path = "tests/main.rs"
 [dependencies]
 base64 = { workspace = true }
 flate2 = { workspace = true }
+futures-lite = { workspace = true, optional = true }
 gethostname = { workspace = true }
 getrandom = { workspace = true }
-php-date = { workspace = true }
-php-regex = { workspace = true }
-php-value = { workspace = true }
-psr-log = { workspace = true }
+lapin = { workspace = true, optional = true }
+php2rs-compatibility-tools = { workspace = true }
+php2rs-php-fig-log = { workspace = true }
 rustls = { workspace = true }
 socket2 = { workspace = true }
 webpki-roots = { workspace = true }
 x509-parser = { workspace = true }
 
+[features]
+# `AmqpExchange` and `AmqpQueue` for the lapin crate.
+amqp = ["dep:futures-lite", "dep:lapin"]
+
 [dev-dependencies]
+futures-lite = { workspace = true }
 rcgen = { workspace = true }
 rstest = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread"] }
 
 [lints]
 workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "monolog"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-seldaek-monolog; use that crate instead"
+
+[features]
+amqp = ["php2rs-seldaek-monolog/amqp"]
+dynamodb = ["php2rs-seldaek-monolog/dynamodb"]
+mongodb = ["php2rs-seldaek-monolog/mongodb"]
+sqs = ["php2rs-seldaek-monolog/sqs"]
+
+[dependencies]
+php2rs-seldaek-monolog = { path = "../../crates/monolog", default-features = false }
+
+[lints]
+workspace = true

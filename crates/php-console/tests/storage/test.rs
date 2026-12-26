@@ -7,9 +7,9 @@ use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
 
-use php_console::CliEnvironment;
-use php_console::storage::{File, Session, SharedStorage};
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_php_console_php_console::CliEnvironment;
+use php2rs_php_console_php_console::storage::{File, Session, SharedStorage};
 use rstest::rstest;
 use tempfile::TempDir;
 

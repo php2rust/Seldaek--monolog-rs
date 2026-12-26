@@ -8,7 +8,7 @@
 
 use std::collections::VecDeque;
 
-use php_value::{Key, PhpArray, PhpString, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Value};
 
 use crate::php::{callable_pair, is_closure, key_len, len, object_id, strlen, substr_start, text};
 

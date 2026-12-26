@@ -2,8 +2,8 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/FluentdFormatterTest.php
 
-use monolog::formatter::FluentdFormatter;
-use monolog::{Level, LogRecord};
+use php2rs_seldaek_monolog::formatter::FluentdFormatter;
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{Record, epoch};

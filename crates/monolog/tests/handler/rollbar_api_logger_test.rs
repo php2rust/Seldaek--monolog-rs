@@ -6,10 +6,10 @@
 
 use std::sync::Arc;
 
-use monolog::handler::curl::CurlRequest;
-use monolog::handler::{RollbarApiLogger, RollbarConfig, RollbarLogger};
-use monolog::throwable::{Frame, ThrowableObject};
-use php_value::{Key, PhpArray, Thrown, Value, json};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value, json};
+use php2rs_seldaek_monolog::handler::curl::CurlRequest;
+use php2rs_seldaek_monolog::handler::{RollbarApiLogger, RollbarConfig, RollbarLogger};
+use php2rs_seldaek_monolog::throwable::{Frame, ThrowableObject};
 use rstest::{fixture, rstest};
 
 use super::curl_support::RecordingClient;

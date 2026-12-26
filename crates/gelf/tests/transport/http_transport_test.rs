@@ -8,9 +8,9 @@ use std::sync::Arc;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use gelf::encoder::{SharedEncoder, shared_encoder};
-use gelf::transport::{HttpTransport, SslOptions, TransportInterface};
-use php_value::{PhpString, Value};
+use php2rs_compatibility_tools::value::{PhpString, Value};
+use php2rs_graylog2_gelf_php::encoder::{SharedEncoder, shared_encoder};
+use php2rs_graylog2_gelf_php::transport::{HttpTransport, SslOptions, TransportInterface};
 use rstest::{fixture, rstest};
 
 use crate::support::{MockEncoder, MockMessage, MockSocketClient, array};

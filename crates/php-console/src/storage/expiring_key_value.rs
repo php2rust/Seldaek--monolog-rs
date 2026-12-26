@@ -3,8 +3,8 @@
 //!
 //! Upstream: php-console/php-console src/PhpConsole/Storage/ExpiringKeyValue.php
 
-use php_value::string::truthy;
-use php_value::{PhpString, Thrown};
+use php2rs_compatibility_tools::value::string::truthy;
+use php2rs_compatibility_tools::value::{PhpString, Thrown};
 
 /// `ExpiringKeyValue`: a storage implements `set()`, `get()` and
 /// `delete()`, and the provided `pop()` and `push()` work on them.

@@ -6,13 +6,13 @@
 
 use std::sync::Arc;
 
-use monolog::formatter::LineFormatter;
-use monolog::handler::curl::SharedCurlClient;
-use monolog::handler::{
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::curl::SharedCurlClient;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, SendGridHandler, SendGridOptions,
 };
-use monolog::{Level, LevelSpec};
-use php_value::PhpArray;
+use php2rs_seldaek_monolog::{Level, LevelSpec};
 use rstest::rstest;
 
 use super::curl_support::{RecordingClient, recorded_record, recorded_requests, requests};

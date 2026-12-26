@@ -19,7 +19,7 @@
 use std::fmt;
 
 use bson::{Bson, Document};
-use php_value::{Key, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
@@ -153,7 +153,7 @@ processing_handler!(MongoDBHandler, reset = reset_handler);
 mod driver {
     use bson::Document;
     use mongodb::sync::{Client, Collection};
-    use php_value::Thrown;
+    use php2rs_compatibility_tools::value::Thrown;
 
     use super::{MongoDBClient, MongoDBCollection};
 

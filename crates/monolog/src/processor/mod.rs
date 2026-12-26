@@ -18,7 +18,7 @@ mod web_processor;
 
 use std::fmt;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 pub use self::closure_context_processor::ClosureContextProcessor;
 pub use self::git_processor::GitProcessor;

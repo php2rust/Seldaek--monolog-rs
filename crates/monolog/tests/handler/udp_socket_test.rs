@@ -8,7 +8,7 @@
 use std::net;
 use std::time::Duration;
 
-use monolog::handler::syslog_udp::{SyslogSocket, UdpSocket};
+use php2rs_seldaek_monolog::handler::syslog_udp::{SyslogSocket, UdpSocket};
 use rstest::rstest;
 
 fn derp(count: usize) -> String {

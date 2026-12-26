@@ -6,9 +6,11 @@
 use std::sync::Arc;
 use std::thread;
 
-use monolog::Level;
-use monolog::handler::{BrowserConsoleHandler, FormattableHandlerInterface, HandlerInterface};
-use php_value::{Key, PhpArray};
+use php2rs_compatibility_tools::value::{Key, PhpArray};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
+    BrowserConsoleHandler, FormattableHandlerInterface, HandlerInterface,
+};
 use rstest::{fixture, rstest};
 
 use super::web_support::RecordingRequest;

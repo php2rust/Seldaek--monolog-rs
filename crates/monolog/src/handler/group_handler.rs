@@ -14,7 +14,7 @@
 
 use std::fmt;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::{AbstractHandler, HandlerInterface, ProcessableHandlerInterface};
 use crate::{LogRecord, SharedFormatter, SharedHandler, SharedProcessor};

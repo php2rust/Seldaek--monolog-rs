@@ -60,36 +60,36 @@ test/Test/EvalProviderTest.php	EvalProviderTest::testAddSameSharedVarReferenceTh
 test/Test/EvalProviderTest.php	EvalProviderTest::testAddCodeHandler	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
 test/Test/EvalProviderTest.php	EvalProviderTest::testAddNotCallableCodeHandlerThrowsException	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
 test/Test/EvalProviderTest.php	EvalProviderTest::testThrowedInCodeExceptionIsCaught	n/a: runs PHP code with eval; the port checks eval requests but never runs code	
-test/Test/HandlerTest.php	HandlerTest::testGetConnector	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testIsSingleton	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testSetHandleErrorsBeforeStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testSetHandleExceptionsBeforeStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testInitErrorsHandler	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testInitExceptionsHandler	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testDoubleStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testNoStartNoErrorsHandling	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testNoStartNoExceptionsHandling	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testOldErrorsHandlerIsCalledByDefault	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testOldErrorsHandlerCallDisable	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testOldExceptionsHandlerIsCalledByDefault	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testOldExceptionsHandlerCallDisable	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testHandleErrorData	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testHandleExceptionData	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testHandleDebug	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testRecursiveErrorsHandlingLimit	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testRecursiveExceptionsHandlingLimit	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testSetErrorsHandlerLevelBeforeStartThrowsException	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
-test/Test/HandlerTest.php	HandlerTest::testSetErrorsHandlerLevel	n/a: Handler sets PHP error, exception and shutdown handlers; Rust has no such hooks	
+test/Test/HandlerTest.php	HandlerTest::testGetConnector	ported	crates/php-console/tests/handler_test.rs::testGetConnector
+test/Test/HandlerTest.php	HandlerTest::testIsSingleton	ported	crates/php-console/tests/handler_test.rs::testIsSingleton
+test/Test/HandlerTest.php	HandlerTest::testSetHandleErrorsBeforeStartThrowsException	ported	crates/php-console/tests/handler_test.rs::testSetHandleErrorsBeforeStartThrowsException
+test/Test/HandlerTest.php	HandlerTest::testSetHandleExceptionsBeforeStartThrowsException	ported	crates/php-console/tests/handler_test.rs::testSetHandleExceptionsBeforeStartThrowsException
+test/Test/HandlerTest.php	HandlerTest::testInitErrorsHandler	ported	crates/php-console/tests/handler_test.rs::testInitErrorsHandler
+test/Test/HandlerTest.php	HandlerTest::testInitExceptionsHandler	ported	crates/php-console/tests/handler_test.rs::testInitExceptionsHandler
+test/Test/HandlerTest.php	HandlerTest::testDoubleStartThrowsException	ported	crates/php-console/tests/handler_test.rs::testDoubleStartThrowsException
+test/Test/HandlerTest.php	HandlerTest::testNoStartNoErrorsHandling	ported	crates/php-console/tests/handler_test.rs::testNoStartNoErrorsHandling
+test/Test/HandlerTest.php	HandlerTest::testNoStartNoExceptionsHandling	ported	crates/php-console/tests/handler_test.rs::testNoStartNoExceptionsHandling
+test/Test/HandlerTest.php	HandlerTest::testOldErrorsHandlerIsCalledByDefault	ported	crates/php-console/tests/handler_test.rs::testOldErrorsHandlerIsCalledByDefault
+test/Test/HandlerTest.php	HandlerTest::testOldErrorsHandlerCallDisable	ported	crates/php-console/tests/handler_test.rs::testOldErrorsHandlerCallDisable
+test/Test/HandlerTest.php	HandlerTest::testOldExceptionsHandlerIsCalledByDefault	ported	crates/php-console/tests/handler_test.rs::testOldExceptionsHandlerIsCalledByDefault
+test/Test/HandlerTest.php	HandlerTest::testOldExceptionsHandlerCallDisable	ported	crates/php-console/tests/handler_test.rs::testOldExceptionsHandlerCallDisable
+test/Test/HandlerTest.php	HandlerTest::testHandleErrorData	ported	crates/php-console/tests/handler_test.rs::testHandleErrorData
+test/Test/HandlerTest.php	HandlerTest::testHandleExceptionData	ported	crates/php-console/tests/handler_test.rs::testHandleExceptionData
+test/Test/HandlerTest.php	HandlerTest::testHandleDebug	ported	crates/php-console/tests/handler_test.rs::testHandleDebug
+test/Test/HandlerTest.php	HandlerTest::testRecursiveErrorsHandlingLimit	ported	crates/php-console/tests/handler_test.rs::testRecursiveErrorsHandlingLimit
+test/Test/HandlerTest.php	HandlerTest::testRecursiveExceptionsHandlingLimit	ported	crates/php-console/tests/handler_test.rs::testRecursiveExceptionsHandlingLimit
+test/Test/HandlerTest.php	HandlerTest::testSetErrorsHandlerLevelBeforeStartThrowsException	ported	crates/php-console/tests/handler_test.rs::testSetErrorsHandlerLevelBeforeStartThrowsException
+test/Test/HandlerTest.php	HandlerTest::testSetErrorsHandlerLevel	ported	crates/php-console/tests/handler_test.rs::testSetErrorsHandlerLevel
 test/Test/HelperTest.php	HelperTest::testCallNotRegisteredDebugNotDispatcher	ported	crates/php-console/tests/helper_test.rs::testCallNotRegisteredDebugNotDispatcher
 test/Test/HelperTest.php	HelperTest::testGetConnectorBeforeRegisterThrowsException	ported	crates/php-console/tests/helper_test.rs::testGetConnectorBeforeRegisterThrowsException
-test/Test/HelperTest.php	HelperTest::testGetHandlerBeforeRegisterThrowsException	n/a: Handler (PHP error and exception handlers) is not ported	
+test/Test/HelperTest.php	HelperTest::testGetHandlerBeforeRegisterThrowsException	ported	crates/php-console/tests/helper_test.rs::testGetHandlerBeforeRegisterThrowsException
 test/Test/HelperTest.php	HelperTest::testDoubleRegisterThrowsException	ported	crates/php-console/tests/helper_test.rs::testDoubleRegisterThrowsException
 test/Test/HelperTest.php	HelperTest::testGetDefaultConnector	ported	crates/php-console/tests/helper_test.rs::testGetDefaultConnector
 test/Test/HelperTest.php	HelperTest::testIsRegisteredReturnsFalse	ported	crates/php-console/tests/helper_test.rs::testIsRegisteredReturnsFalse
 test/Test/HelperTest.php	HelperTest::testIsRegisteredReturnsTrue	ported	crates/php-console/tests/helper_test.rs::testIsRegisteredReturnsTrue
 test/Test/HelperTest.php	HelperTest::testGetCustomConnector	ported	crates/php-console/tests/helper_test.rs::testGetCustomConnector
-test/Test/HelperTest.php	HelperTest::testGetDefaultHandler	n/a: Handler (PHP error and exception handlers) is not ported	
-test/Test/HelperTest.php	HelperTest::testGetCustomHandler	n/a: Handler (PHP error and exception handlers) is not ported	
+test/Test/HelperTest.php	HelperTest::testGetDefaultHandler	ported	crates/php-console/tests/helper_test.rs::testGetDefaultHandler
+test/Test/HelperTest.php	HelperTest::testGetCustomHandler	ported	crates/php-console/tests/helper_test.rs::testGetCustomHandler
 test/Test/HelperTest.php	HelperTest::testDebug	ported	crates/php-console/tests/helper_test.rs::testDebug
 test/Test/HelperTest.php	HelperTest::testCallStaticDebug	ported	crates/php-console/tests/helper_test.rs::testCallStaticDebug
 test/Test/HelperTest.php	HelperTest::testShortHelperLoaded	n/a: the global PC class alias has no Rust equivalent	

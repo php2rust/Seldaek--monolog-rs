@@ -13,8 +13,8 @@ mod errors;
 use std::fmt;
 use std::sync::{Mutex, Weak};
 
-use php_value::compare::loose_equals;
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::compare::loose_equals;
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 
 pub use self::debug::Debug;
 pub use self::errors::Errors;

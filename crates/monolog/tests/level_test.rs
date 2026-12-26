@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog tests/Monolog/LevelTest.php
 
-use monolog::Level;
+use php2rs_seldaek_monolog::Level;
 use rstest::rstest;
 
 #[rstest]

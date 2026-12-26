@@ -12,7 +12,7 @@ use std::sync::Mutex;
 use std::thread;
 use std::time::{Duration, Instant};
 
-use php_value::{Thrown, Value, ops};
+use php2rs_compatibility_tools::value::{Thrown, Value, ops};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};
@@ -412,7 +412,7 @@ macro_rules! socket_subclass {
             }
 
             /// `close()`.
-            pub fn close(&self) -> Result<(), php_value::Thrown> {
+            pub fn close(&self) -> Result<(), php2rs_compatibility_tools::value::Thrown> {
                 self.socket.close()
             }
 

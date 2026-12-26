@@ -6,9 +6,9 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::Level;
-use monolog::formatter::LineFormatter;
-use monolog::handler::{
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::LineFormatter;
+use php2rs_seldaek_monolog::handler::{
     ErrorLogHandler, ErrorLogWriter, FormattableHandlerInterface, HandlerInterface,
 };
 

@@ -6,10 +6,10 @@
 
 use std::sync::Arc;
 
-use monolog::Level;
-use monolog::handler::curl::SharedCurlClient;
-use monolog::handler::{HandlerInterface, IftttHandler};
-use php_value::PhpArray;
+use php2rs_compatibility_tools::value::PhpArray;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::curl::SharedCurlClient;
+use php2rs_seldaek_monolog::handler::{HandlerInterface, IftttHandler};
 use rstest::rstest;
 
 use super::curl_support::{RecordingClient, recorded_record, recorded_requests, requests};

@@ -9,9 +9,11 @@
 use std::sync::{Arc, Mutex};
 
 use bson::{Bson, Document, doc};
-use monolog::Level;
-use monolog::handler::{HandlerInterface, MongoDBClient, MongoDBCollection, MongoDBHandler};
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
+    HandlerInterface, MongoDBClient, MongoDBCollection, MongoDBHandler,
+};
 use rstest::rstest;
 
 use crate::support::record;

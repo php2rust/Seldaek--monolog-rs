@@ -3,7 +3,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/Curl/Util.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::client::{
     CURLE_COULDNT_CONNECT, CURLE_COULDNT_RESOLVE_HOST, CURLE_HTTP_NOT_FOUND, CURLE_HTTP_POST_ERROR,

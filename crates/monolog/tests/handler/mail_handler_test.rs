@@ -7,11 +7,13 @@
 
 use std::sync::{Arc, Mutex};
 
-use monolog::formatter::{FormatterInterface, LineFormatter};
-use monolog::handler::mail_handler::{self, MailHandler};
-use monolog::handler::{AbstractHandler, AbstractProcessingHandler, handle_processing};
-use monolog::{Level, LogRecord};
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, LineFormatter};
+use php2rs_seldaek_monolog::handler::mail_handler::{self, MailHandler};
+use php2rs_seldaek_monolog::handler::{
+    AbstractHandler, AbstractProcessingHandler, handle_processing,
+};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{Record, get_multiple_records, get_record};

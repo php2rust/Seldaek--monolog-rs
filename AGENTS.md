@@ -1,6 +1,6 @@
 # Instructions for agents
 
-This repository ports monolog/monolog to Rust, behaviour for behaviour. Its current scope is recorded in each crate README.
+This repository ports monolog/monolog to Rust, behaviour for behaviour. Its current scope is recorded in `docs/port.md` of each crate, and the differences from PHP in `docs/differences.md`.
 
 ## Per-file loop
 
@@ -13,13 +13,14 @@ This repository ports monolog/monolog to Rust, behaviour for behaviour. Its curr
    assertions, and mark them `ported` in `parity/monolog/monolog.tsv`.
    Record vectors from real PHP for what tests leave open (a recorder in
    `oracle/recorders/`, a target in `scripts/record.sh`).
-3. Update the crate README's contract table. Nothing outside it is claimed.
+3. Update the contract table in the crate's `docs/port.md`, and
+   `docs/differences.md` if the behaviour is not PHP's. Nothing outside it is claimed.
 
 ## Rules
 
 - No PHP source code (php-src) in this repository. Monolog's
   source and tests (MIT) are the specification. PHP's own behaviour belongs
-  in php2rust-compatibility-tools (php2rust-value), learned from the oracle.
+  in php2rs-compatibility-tools, learned from the oracle.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.
 - Use existing Rust crates where they do the same job as a PHP library;

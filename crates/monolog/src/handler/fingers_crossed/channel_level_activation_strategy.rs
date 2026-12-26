@@ -5,7 +5,7 @@
 
 use std::collections::HashMap;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::ActivationStrategyInterface;
 use crate::{Level, LevelSpec, LogRecord};

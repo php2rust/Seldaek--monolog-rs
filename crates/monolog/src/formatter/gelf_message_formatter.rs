@@ -2,15 +2,15 @@
 //!
 //! PHP makes a `Gelf\Message` of graylog2/gelf-php; here it is a
 //! [`GelfMessage`]: a PHP object around the message of the
-//! `graylog-gelf` crate, the port of that library.
+//! `php2rs-graylog2-gelf-php` crate, the port of that library.
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/GelfMessageFormatter.php
 
 use std::any::Any;
 
-use gelf::{Message, MessageInterface};
-use php_regex::Pcre;
-use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value, ops};
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value, ops};
+use php2rs_graylog2_gelf_php::{Message, MessageInterface};
 
 use super::{FormatterInterface, NormalizerFormatter};
 use crate::{Level, LogRecord, utils};

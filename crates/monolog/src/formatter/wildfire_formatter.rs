@@ -2,8 +2,8 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Formatter/WildfireFormatter.php
 
-use php_value::json::JSON_UNESCAPED_UNICODE;
-use php_value::{PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::json::JSON_UNESCAPED_UNICODE;
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
 
 use super::FormatterInterface;
 use super::normalizer_formatter::{self, Normalize, NormalizerFormatter};

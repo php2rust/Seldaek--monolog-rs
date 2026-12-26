@@ -3,7 +3,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/NoopHandler.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::HandlerInterface;
 use crate::LogRecord;

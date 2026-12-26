@@ -4,8 +4,14 @@
 //!
 //! Rust has no PHP errors. Code raises one with [`trigger_error`], which
 //! takes its file and line from the caller (`#[track_caller]`), and an
-//! error handler receives it as PHP's would. Each thread has its own
-//! handlers and settings, as PHP has one request per process. With no
+//! error handler receives it as PHP's would. The handlers and settings are
+//! those of the `error_handler` module of `php2rs-compatibility-tools`,
+//! which all the ports use: a handler set here gets the errors of the other
+//! ports too, and the errors raised here reach a handler set there. An
+//! error of another port has no file and line of its own; a handler set
+//! here gets the innermost position in the Rust call stack that is not in
+//! `php2rs-compatibility-tools`. Each thread has its own handlers and
+//! settings, as PHP has one request per process. With no
 //! handler, or when the handler answers `false`, PHP's standard handler
 //! runs: here it only records the error for [`error_get_last`], as no
 //! output is written and nothing stops the program. While a handler runs,
@@ -21,8 +27,6 @@
 //! without debug information there are no file names or lines. As in PHP,
 //! each frame's `file` and `line` are where the function was called.
 //!
-//! These belong in php2rust-value; they live here until it has them.
-//!
 //! Upstream: none
 
 #![expect(
@@ -30,11 +34,16 @@
     reason = "a handler is shared by the handler stack and its previous-handler holders, as PHP shares closures"
 )]
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
+use std::collections::BTreeMap;
 use std::panic::Location;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_compatibility_tools::value::error_handler::{
+    self, Error, ErrorLevel, Handler as ErrorsHandler, TriggerError,
+};
 
 use crate::throwable::Frame;
 
@@ -72,8 +81,8 @@ pub const E_USER_DEPRECATED: i64 = 16384;
 pub const E_ALL: i64 = 30719;
 
 /// An error handler: `fn(int $errno, string $errstr, string $errfile,
-/// int $errline): bool`.
-pub type ErrorHandlerFn = Arc<dyn Fn(i64, &str, &str, i64) -> bool + Send + Sync>;
+/// int $errline): bool`. The error is what the handler throws.
+pub type ErrorHandlerFn = Arc<dyn Fn(i64, &str, &str, i64) -> Result<bool, Thrown> + Send + Sync>;
 
 /// `error_get_last()`: the last error the standard handler took.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -88,57 +97,171 @@ pub struct LastError {
     pub line: i64,
 }
 
+/// A handler that [`set_error_handler`] installed: as the shared stack
+/// has it, and as it was given.
+type Installed = (ErrorsHandler, ErrorHandlerFn);
+
 thread_local! {
-    /// The handlers `set_error_handler()` installed, last on top, with
-    /// their error levels; `None` is "no handler".
-    static HANDLERS: RefCell<Vec<(Option<ErrorHandlerFn>, i64)>> = const { RefCell::new(Vec::new()) };
-    /// `error_reporting()`.
-    static REPORTING: Cell<i64> = const { Cell::new(E_ALL) };
-    /// `error_get_last()`.
-    static LAST: RefCell<Option<LastError>> = const { RefCell::new(None) };
-    /// Whether a handler is running.
-    static IN_HANDLER: Cell<bool> = const { Cell::new(false) };
+    /// The handlers set here, last on top; `None` is "no handler".
+    static HANDLERS: RefCell<Vec<Option<Installed>>> = const { RefCell::new(Vec::new()) };
+    /// Handlers of other ports that a [`ErrorHandlerFn`] stands for, by the
+    /// number of their [`Slot`].
+    static OTHERS: RefCell<BTreeMap<u64, ErrorsHandler>> = const { RefCell::new(BTreeMap::new()) };
+    /// The file and line of the error that [`trigger_error`] raises.
+    static LOCATION: RefCell<Option<(String, i64)>> = const { RefCell::new(None) };
+    /// The last error with its file and line, and what the shared
+    /// `error_get_last()` was at that time: a later error of another port
+    /// changes the latter.
+    static LAST: RefCell<Option<(LastError, Option<Error>)>> = const { RefCell::new(None) };
+}
+
+/// The key of a handler in [`OTHERS`], which leaves the map with the
+/// closure that holds the key.
+struct Slot(u64);
+
+impl Slot {
+    fn new(handler: ErrorsHandler) -> Self {
+        static NEXT: AtomicU64 = AtomicU64::new(0);
+        let id = NEXT.fetch_add(1, Ordering::Relaxed);
+        OTHERS.with_borrow_mut(|others| others.insert(id, handler));
+        Self(id)
+    }
+
+    /// The handler, unless this is another thread.
+    fn handler(&self) -> Option<ErrorsHandler> {
+        OTHERS.with_borrow(|others| others.get(&self.0).cloned())
+    }
+}
+
+impl Drop for Slot {
+    fn drop(&mut self) {
+        // The map can be gone when the thread ends. Dropped after the
+        // borrow: a handler may own anything.
+        let handler = OTHERS.try_with(|others| others.borrow_mut().remove(&self.0));
+        drop(handler);
+    }
 }
 
 /// `set_error_handler($callback, $error_levels)`: the previous handler,
-/// or `None` when there was none.
+/// or `None` when there was none. A previous handler of another port
+/// answers only on this thread.
 pub fn set_error_handler(
     handler: Option<ErrorHandlerFn>,
     error_levels: i64,
 ) -> Option<ErrorHandlerFn> {
-    HANDLERS.with_borrow_mut(|handlers| {
-        let previous = handlers.last().and_then(|(handler, _)| handler.clone());
-        handlers.push((handler, error_levels));
-        previous
+    let installed = handler.map(|handler| {
+        let callback = handler.clone();
+        let shared = ErrorsHandler::new(move |error| {
+            // An error that the handler itself raises has another location;
+            // an E_USER_ERROR is two errors with the same one.
+            let location = LOCATION.take();
+            let (file, line) = location.clone().unwrap_or_else(raise_location);
+            let answer = callback(
+                error.level.constant(),
+                &error.message.to_string_lossy(),
+                &file,
+                line,
+            );
+            LOCATION.set(location);
+            if matches!(answer, Ok(false)) {
+                // It is the next error_get_last(), with this location.
+                LAST.set(Some((last_error(error, &file, line), Some(error.clone()))));
+            }
+            answer
+        });
+        (shared, handler)
+    });
+    let previous = error_handler::set_error_handler(
+        installed.as_ref().map(|(shared, _)| shared.clone()),
+        error_levels,
+    );
+    let previous = previous.map(|previous| {
+        let known = HANDLERS.with_borrow(|handlers| {
+            handlers
+                .iter()
+                .rev()
+                .flatten()
+                .find(|(shared, _)| shared.same(&previous))
+                .map(|(_, handler)| handler.clone())
+        });
+        known.unwrap_or_else(|| other_handler(previous))
+    });
+    HANDLERS.with_borrow_mut(|handlers| handlers.push(installed));
+    previous
+}
+
+/// A handler of another port as an [`ErrorHandlerFn`].
+fn other_handler(handler: ErrorsHandler) -> ErrorHandlerFn {
+    let slot = Slot::new(handler);
+    Arc::new(move |code, message: &str, _: &str, _| {
+        // Through a method, so that the closure owns the slot.
+        match (slot.handler(), error_level(code)) {
+            (Some(handler), Some(level)) => handler.call(&Error {
+                level,
+                message: message.into(),
+            }),
+            _ => Ok(false),
+        }
+    })
+}
+
+/// The levels an error handler can get.
+const fn error_level(code: i64) -> Option<ErrorLevel> {
+    Some(match code {
+        E_WARNING => ErrorLevel::Warning,
+        E_NOTICE => ErrorLevel::Notice,
+        E_DEPRECATED => ErrorLevel::Deprecated,
+        E_USER_ERROR => ErrorLevel::UserError,
+        E_USER_WARNING => ErrorLevel::UserWarning,
+        E_USER_NOTICE => ErrorLevel::UserNotice,
+        E_USER_DEPRECATED => ErrorLevel::UserDeprecated,
+        _ => return None,
     })
 }
 
 /// `restore_error_handler()`: the handler before the last one is back.
 pub fn restore_error_handler() -> bool {
-    HANDLERS.with_borrow_mut(|handlers| {
-        handlers.pop();
-    });
+    error_handler::restore_error_handler();
+    // Dropped after the borrow: a handler may own anything.
+    drop(HANDLERS.with_borrow_mut(Vec::pop));
     true
 }
 
 /// `error_reporting()`.
 pub fn error_reporting() -> i64 {
-    REPORTING.get()
+    error_handler::error_reporting()
 }
 
 /// `error_reporting($error_level)`: the old level.
 pub fn set_error_reporting(error_level: i64) -> i64 {
-    REPORTING.replace(error_level)
+    error_handler::set_error_reporting(error_level)
 }
 
-/// `error_get_last()`.
+/// `error_get_last()`. An error of another port has a file and line only
+/// when a handler set here got it.
 pub fn error_get_last() -> Option<LastError> {
-    LAST.with_borrow(Clone::clone)
+    let shared = error_handler::error_get_last();
+    if let Some((last, then)) = LAST.with_borrow(Clone::clone)
+        && then == shared
+    {
+        return Some(last);
+    }
+    shared.map(|error| last_error(&error, "", 0))
 }
 
 /// `error_clear_last()`.
 pub fn error_clear_last() {
+    error_handler::error_clear_last();
     LAST.set(None);
+}
+
+fn last_error(error: &Error, file: &str, line: i64) -> LastError {
+    LastError {
+        error_type: error.level.constant(),
+        message: error.message.to_string_lossy().into_owned(),
+        file: file.to_owned(),
+        line,
+    }
 }
 
 /// `trigger_error($message, $error_level)`: raises a user error at the
@@ -146,39 +269,30 @@ pub fn error_clear_last() {
 ///
 /// A level other than the four `E_USER_*` is PHP's `ValueError`. As in
 /// PHP 8.4, `E_USER_ERROR` first raises an `E_DEPRECATED` error.
+///
+/// An `E_USER_ERROR` that no handler handles ends a PHP script. Here
+/// nothing stops the program: [`error_get_last`] shows the error.
 #[track_caller]
 #[inline(never)]
 pub fn trigger_error(message: &str, error_level: i64) -> Result<bool, Thrown> {
-    if ![
-        E_USER_ERROR,
-        E_USER_WARNING,
-        E_USER_NOTICE,
-        E_USER_DEPRECATED,
-    ]
-    .contains(&error_level)
-    {
-        return Err(Thrown::new(
-            "ValueError",
-            "trigger_error(): Argument #2 ($error_level) must be one of E_USER_ERROR, E_USER_WARNING, E_USER_NOTICE, or E_USER_DEPRECATED",
-            0,
-        ));
-    }
     let location = Location::caller();
-    if error_level == E_USER_ERROR {
-        raise(
-            E_DEPRECATED,
-            "Passing E_USER_ERROR to trigger_error() is deprecated since 8.4, throw an exception or call exit with a string message instead",
-            location.file(),
-            i64::from(location.line()),
-        );
+    let (file, line) = (location.file(), i64::from(location.line()));
+    let before = error_handler::error_get_last();
+    let outer = LOCATION.replace(Some((file.to_owned(), line)));
+    let result = error_handler::trigger_error(message, error_level);
+    LOCATION.set(outer);
+    let after = error_handler::error_get_last();
+    if let Some(error) = &after
+        && (after != before
+            || (error.level.constant() == error_level
+                && error.message.as_bytes() == message.as_bytes()))
+    {
+        LAST.set(Some((last_error(error, file, line), after)));
     }
-    raise(
-        error_level,
-        message,
-        location.file(),
-        i64::from(location.line()),
-    );
-    Ok(true)
+    match result {
+        Ok(()) | Err(TriggerError::ScriptEnd(_)) => Ok(true),
+        Err(TriggerError::Thrown(thrown)) => Err(thrown),
+    }
 }
 
 /// A fatal error of the engine, such as an `E_COMPILE_ERROR`: no error
@@ -187,38 +301,35 @@ pub fn trigger_error(message: &str, error_level: i64) -> Result<bool, Thrown> {
 #[track_caller]
 pub fn fatal_error(error_level: i64, message: &str) {
     let location = Location::caller();
-    LAST.set(Some(LastError {
+    let last = LastError {
         error_type: error_level,
         message: message.to_owned(),
         file: location.file().to_owned(),
         line: i64::from(location.line()),
-    }));
+    };
+    LAST.set(Some((last, error_handler::error_get_last())));
 }
 
-/// Sends an error to the handler, or to the standard handler.
-fn raise(error_level: i64, message: &str, file: &str, line: i64) {
-    let callback = HANDLERS.with_borrow(|handlers| {
-        handlers
-            .last()
-            .and_then(|(handler, levels)| handler.clone().filter(|_| levels & error_level != 0))
-    });
-    let handled = match callback {
-        Some(callback) if !IN_HANDLER.get() => {
-            IN_HANDLER.set(true);
-            let answer = callback(error_level, message, file, line);
-            IN_HANDLER.set(false);
-            answer
-        }
-        _ => false,
+/// Where an error of another port was raised: the innermost position that
+/// is not in `php2rs-compatibility-tools`, as PHP gives the position of the
+/// code that called an internal function. The file decides as well as the
+/// path, as the frame of an inlined call can have a name without a path.
+fn raise_location() -> (String, i64) {
+    let is_internal_file = |file: &str| {
+        ["php2rs-compatibility-tools", "backtrace-", "rustc"]
+            .iter()
+            .any(|part| file.contains(part))
+            || file.ends_with(file!())
     };
-    if !handled {
-        LAST.set(Some(LastError {
-            error_type: error_level,
-            message: message.to_owned(),
-            file: file.to_owned(),
-            line,
-        }));
-    }
+    rust_frames()
+        .into_iter()
+        .find(|(path, file, _)| {
+            !is_internal(path) && !file.as_deref().is_some_and(is_internal_file)
+        })
+        .map_or_else(
+            || (String::new(), 0),
+            |(_, file, line)| (file.unwrap_or_default(), line.unwrap_or_default()),
+        )
 }
 
 /// The path of a Rust frame: `crate::module::function`, without the hash
@@ -243,7 +354,8 @@ fn frame_path(symbol: &backtrace::BacktraceSymbol) -> Option<String> {
 /// Whether a frame is `trigger_error()`: a frame of an inlined call or
 /// built with line tables only has the function's name without its path.
 fn is_trigger_error(path: &str) -> bool {
-    path == "monolog::php_error::trigger_error" || path == "trigger_error"
+    path == concat!(env!("CARGO_CRATE_NAME"), "::php_error::trigger_error")
+        || path == "trigger_error"
 }
 
 /// The frames of the Rust call stack, innermost first: path, file, line.
@@ -350,16 +462,19 @@ fn split_path(path: &str) -> (Option<String>, String) {
 /// Whether a frame belongs to the machinery that reads the stack or
 /// handles the error.
 fn is_internal(path: &str) -> bool {
+    // A method's path can be `<Type>::method`.
+    let path = path.strip_prefix('<').unwrap_or(path);
     [
         "backtrace::",
         "std::",
         "core::",
-        "monolog::php_error::",
-        "monolog::error_handler::",
+        "alloc::",
+        "php2rs_compatibility_tools::",
+        concat!(env!("CARGO_CRATE_NAME"), "::php_error::"),
+        concat!(env!("CARGO_CRATE_NAME"), "::error_handler::"),
     ]
     .iter()
     .any(|prefix| path.starts_with(prefix))
-        || path.starts_with("<monolog::error_handler::")
 }
 
 /// `debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)` as an error handler
@@ -367,9 +482,16 @@ fn is_internal(path: &str) -> bool {
 /// `trigger_error` call) outwards, innermost first, without arguments.
 pub fn debug_backtrace() -> Vec<Frame> {
     let frames = rust_frames();
-    let start = frames
-        .iter()
-        .position(|(path, _, _)| is_trigger_error(path))
+    let is_trigger = |index: &usize| {
+        frames
+            .get(*index)
+            .is_some_and(|(path, _, _)| is_trigger_error(path))
+    };
+    let start = (0..frames.len())
+        .find(is_trigger)
+        // With line tables only, the shared `trigger_error()` that ours
+        // calls has the same name.
+        .map(|index| Some(index + 1).filter(is_trigger).unwrap_or(index))
         .or_else(|| frames.iter().position(|(path, _, _)| !is_internal(path)))
         .unwrap_or(frames.len());
     let frames = &frames[start..];
@@ -402,7 +524,7 @@ pub fn debug_backtrace() -> Vec<Frame> {
 mod tests {
     use std::sync::{Arc, Mutex};
 
-    use php_value::{PhpArray, Value, json};
+    use php2rs_compatibility_tools::value::{PhpArray, Value, json};
 
     use super::{
         E_ALL, E_COMPILE_ERROR, E_COMPILE_WARNING, E_CORE_ERROR, E_CORE_WARNING, E_DEPRECATED,
@@ -450,7 +572,7 @@ mod tests {
                         Value::Int(code),
                         message.into(),
                     ])));
-                    true
+                    Ok(true)
                 })),
                 E_ALL,
             );

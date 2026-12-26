@@ -11,7 +11,7 @@
 
 use std::sync::atomic::{AtomicI64, Ordering};
 
-use php_value::{Thrown, Value, numeric};
+use php2rs_compatibility_tools::value::{Thrown, Value, numeric};
 
 use super::ProcessorInterface;
 use crate::LogRecord;

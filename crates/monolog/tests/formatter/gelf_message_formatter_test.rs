@@ -1,19 +1,23 @@
 //! GelfMessageFormatterTest.php at monolog/monolog e371dd28. The
-//! messages are the `graylog-gelf` crate's port of graylog2/gelf-php 2
+//! messages are the `php2rs-graylog2-gelf-php` crate's port of graylog2/gelf-php 2
 //! (not the legacy 1.x API).
 //!
 //! Upstream: monolog/monolog tests/Monolog/Formatter/GelfMessageFormatterTest.php
 
-use gelf::{Message, MessageInterface};
-use monolog::Level;
-use monolog::formatter::{FormatterInterface, GelfMessage, GelfMessageFormatter};
-use php_value::{Key, PhpArray, Value, json, ops};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, json, ops};
+use php2rs_graylog2_gelf_php::{Message, MessageInterface};
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, GelfMessage, GelfMessageFormatter};
 
 use crate::support::{Record, array, epoch};
 
 /// `getRecord(Level::Error, $message, channel: 'meh', context: ...,
 /// datetime: @0, extra: ...)`.
-fn record(message: &'static str, context: PhpArray, extra: PhpArray) -> monolog::LogRecord {
+fn record(
+    message: &'static str,
+    context: PhpArray,
+    extra: PhpArray,
+) -> php2rs_seldaek_monolog::LogRecord {
     Record {
         level: Level::Error,
         message,
@@ -26,7 +30,7 @@ fn record(message: &'static str, context: PhpArray, extra: PhpArray) -> monolog:
 }
 
 /// `$formatter->format($record)`, which must be a `Gelf\Message`.
-fn format(formatter: &GelfMessageFormatter, record: &monolog::LogRecord) -> Message {
+fn format(formatter: &GelfMessageFormatter, record: &php2rs_seldaek_monolog::LogRecord) -> Message {
     let formatted = formatter.format(record).unwrap();
     GelfMessage::of(&formatted).unwrap().0.clone()
 }

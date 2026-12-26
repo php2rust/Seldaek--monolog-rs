@@ -5,13 +5,14 @@
 
 use std::path::MAIN_SEPARATOR;
 
-use php_console::storage::File;
+use php2rs_compatibility_tools::value;
+use php2rs_php_console_php_console::storage::File;
 use tempfile::TempDir;
 
 use crate::support::FakeEnvironment;
 
 /// `initStorage(true)` with `$_SERVER['DOCUMENT_ROOT']`.
-fn init_storage(dir: &TempDir, document_root: &str) -> Result<File, php_value::Thrown> {
+fn init_storage(dir: &TempDir, document_root: &str) -> Result<File, value::Thrown> {
     let file_path = dir.path().join("file_storage_test.data");
     let mut environment = FakeEnvironment::default();
     environment

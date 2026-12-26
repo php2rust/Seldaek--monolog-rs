@@ -1,5 +1,5 @@
 //! LineFormatterTest.php at monolog/monolog e371dd28. Names and
-//! assertions are PHPUnit's. Exceptions are php-value `Thrown`s placed
+//! assertions are PHPUnit's. Exceptions are php2rs-compatibility-tools `Thrown`s placed
 //! at this file and line ([`ThrowableObject::at`]). Tests on PHP's own
 //! stack traces (`TestSuite.php` frames) use a trace set here. A
 //! `SoapFault` is an exception with `faultcode`, `faultactor` and `detail`
@@ -9,11 +9,11 @@
 
 use std::sync::Arc;
 
-use monolog::formatter::{FormatterInterface, LineFormatter};
-use monolog::throwable::{Frame, ThrowableObject};
-use monolog::{Level, LogRecord};
-use php_value::object::{GenericObject, StringableObject};
-use php_value::{PhpArray, Thrown, Value, stream};
+use php2rs_compatibility_tools::value::object::{GenericObject, StringableObject};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, stream};
+use php2rs_seldaek_monolog::formatter::{FormatterInterface, LineFormatter};
+use php2rs_seldaek_monolog::throwable::{Frame, ThrowableObject};
+use php2rs_seldaek_monolog::{Level, LogRecord};
 use rstest::rstest;
 
 use crate::support::{Record, array, soap_detail_object, soap_fault, today};

@@ -9,11 +9,11 @@
 
 use std::sync::Arc;
 
-use monolog::Level;
-use monolog::handler::{
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_seldaek_monolog::Level;
+use php2rs_seldaek_monolog::handler::{
     FormattableHandlerInterface, HandlerInterface, PushoverHandler, PushoverOptions,
 };
-use php_regex::Pcre;
 
 use super::socket_support::MockTransport;
 use crate::support::{IdentityFormatter, get_record, record_with};

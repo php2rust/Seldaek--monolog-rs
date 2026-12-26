@@ -21,7 +21,7 @@ use std::time::SystemTime;
 
 use lettre::message::{MessageBuilder, SinglePart};
 use lettre::{Message, Transport};
-use php_value::{Thrown, ops};
+use php2rs_compatibility_tools::value::{Thrown, ops};
 
 use super::AbstractHandler;
 use super::abstract_processing_handler::{AbstractProcessingHandler, processing_handler};

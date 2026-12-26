@@ -34,9 +34,9 @@ use std::sync::{Mutex, MutexGuard, Weak};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use encoding_rs::Encoding;
-use php_value::compare::loose_equals;
-use php_value::json::{self, JSON_UNESCAPED_UNICODE};
-use php_value::{Key, PhpArray, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::compare::loose_equals;
+use php2rs_compatibility_tools::value::json::{self, JSON_UNESCAPED_UNICODE};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value};
 
 use crate::auth::Auth;
 use crate::dispatcher::{Debug, Errors};

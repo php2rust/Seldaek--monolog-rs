@@ -6,7 +6,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/AbstractSyslogHandler.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::formatter::LineFormatter;
 use crate::{Level, SharedFormatter, shared};

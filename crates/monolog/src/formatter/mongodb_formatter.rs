@@ -9,8 +9,8 @@
 //! Upstream: monolog/monolog src/Monolog/Formatter/MongoDBFormatter.php
 
 use bson::Bson;
-use php_date::object;
-use php_value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_compatibility_tools::date::object;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value};
 
 use super::FormatterInterface;
 use crate::throwable::{Frame, ThrowableObject};

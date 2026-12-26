@@ -13,7 +13,7 @@
 
 use std::sync::{Mutex, MutexGuard};
 
-use monolog::{Logger, LoggerRef, Registry, SharedMonologLogger, shared};
+use php2rs_seldaek_monolog::{Logger, LoggerRef, Registry, SharedMonologLogger, shared};
 use rstest::{fixture, rstest};
 
 /// The registry tests, one at a time.

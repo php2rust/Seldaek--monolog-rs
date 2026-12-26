@@ -5,7 +5,7 @@
 
 use std::sync::OnceLock;
 
-use php_value::{PhpArray, Thrown, Value, string};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value, string};
 
 use super::ProcessorInterface;
 use super::git_processor::shell_exec;

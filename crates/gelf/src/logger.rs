@@ -1,7 +1,7 @@
 //! `Gelf\Logger`: a PSR-3 logger that publishes each record as a GELF
 //! message.
 //!
-//! PSR-3's `log()` takes any level; psr-log's [`LoggerInterface`] takes
+//! PSR-3's `log()` takes any level; php2rs-php-fig-log's [`LoggerInterface`] takes
 //! the closed [`LogLevel`], so [`Logger::log_value`] is upstream's `log()`
 //! with a PHP level (an int, a numeric string or a level name) and a PHP
 //! context array, and it returns what the publisher throws. The
@@ -11,7 +11,7 @@
 //! The `exception` entry of a context is read through the methods of a
 //! PHP exception object (`getMessage()`, `getCode()`, `getFile()`,
 //! `getLine()`, `getTraceAsString()`, `getPrevious()`). A Rust error in
-//! a psr-log context (`ContextValue::Exception`) is an exception object
+//! a php2rs-php-fig-log context (`ContextValue::Exception`) is an exception object
 //! of class `Exception`, or of the class of a [`Thrown`], with its
 //! `source()` chain as previous exceptions; it has no file, line or
 //! trace.
@@ -27,8 +27,10 @@ use std::cmp::Reverse;
 use std::error::Error;
 use std::sync::Arc;
 
-use php_value::{Key, Object, PhpArray, PhpObject, PhpString, Thrown, Value, json, ops};
-use psr_log::{Context, ContextValue, LogLevel, LoggerInterface};
+use php2rs_compatibility_tools::value::{
+    Key, Object, PhpArray, PhpObject, PhpString, Thrown, Value, json, ops,
+};
+use php2rs_php_fig_log::{Context, ContextValue, LogLevel, LoggerInterface};
 
 use crate::transport::UdpTransport;
 use crate::{Message, Publisher, PublisherInterface};
@@ -220,7 +222,7 @@ impl LoggerInterface for Logger {
     }
 }
 
-/// A psr-log context as a PHP array; an `exception` entry becomes an
+/// A php2rs-php-fig-log context as a PHP array; an `exception` entry becomes an
 /// exception object.
 fn context_array(context: Context) -> PhpArray {
     let mut array = PhpArray::new();
