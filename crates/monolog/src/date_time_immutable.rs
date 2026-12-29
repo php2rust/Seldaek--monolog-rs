@@ -7,5 +7,8 @@ use crate::JsonSerializableDateTimeImmutable;
 
 /// `class_alias(JsonSerializableDateTimeImmutable::class,
 /// 'Monolog\DateTimeImmutable')`.
-#[deprecated(note = "Use JsonSerializableDateTimeImmutable instead.")]
+#[deprecated(
+    since = "3.8.1",
+    note = "Use JsonSerializableDateTimeImmutable instead."
+)]
 pub type DateTimeImmutable = JsonSerializableDateTimeImmutable;
