@@ -35,7 +35,7 @@ const ERRORS_CONSTANTS: [(i64, &str); 15] = [
     (128, "E_COMPILE_WARNING"),
 ];
 
-/// `Errors`.
+/// `Errors`: sends errors and exceptions to the client.
 #[derive(Debug)]
 pub struct Errors {
     base: Base,

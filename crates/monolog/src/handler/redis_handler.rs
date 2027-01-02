@@ -29,7 +29,8 @@ pub fn redis_error(error: &RedisError) -> Thrown {
     Thrown::new("RedisException", error.to_string(), 0)
 }
 
-/// `RedisHandler`.
+/// `RedisHandler`: pushes each record onto a Redis list, optionally capped to
+/// the last records.
 pub struct RedisHandler {
     base: AbstractHandler,
     redis_client: Mutex<RedisConnection>,

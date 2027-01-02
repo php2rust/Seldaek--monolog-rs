@@ -185,7 +185,8 @@ impl fmt::Debug for EmailTemplate {
     }
 }
 
-/// `SymfonyMailerHandler`.
+/// `SymfonyMailerHandler`: sends records by a mailer, from an email template or
+/// a callback that builds the email.
 pub struct SymfonyMailerHandler {
     base: AbstractHandler,
     mailer: SharedMailer,

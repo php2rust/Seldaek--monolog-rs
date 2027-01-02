@@ -77,7 +77,8 @@ impl SlackOptions {
     }
 }
 
-/// `SlackHandler`.
+/// `SlackHandler`: posts records to a Slack channel with the `chat.postMessage`
+/// Web API over HTTPS.
 #[derive(Debug)]
 pub struct SlackHandler {
     socket: SocketHandler,

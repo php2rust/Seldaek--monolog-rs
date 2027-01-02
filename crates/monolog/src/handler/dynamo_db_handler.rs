@@ -100,7 +100,7 @@ pub fn marshal_item(item: &PhpArray) -> Result<Item, Thrown> {
     Ok(marshaled)
 }
 
-/// `DynamoDbHandler`.
+/// `DynamoDbHandler`: puts each record as an item into a `DynamoDB` table.
 pub struct DynamoDbHandler {
     base: AbstractHandler,
     client: Box<dyn DynamoDbClient>,

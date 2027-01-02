@@ -17,7 +17,8 @@ use super::{AbstractHandler, SocketHandler, SocketHandlerOptions};
 use crate::formatter::FlowdockFormatter;
 use crate::{LogRecord, SharedFormatter, shared, utils};
 
-/// `FlowdockHandler`.
+/// `FlowdockHandler`: posts records to a Flowdock team inbox over HTTPS, one
+/// connection per record.
 #[derive(Debug)]
 pub struct FlowdockHandler {
     socket: SocketHandler,

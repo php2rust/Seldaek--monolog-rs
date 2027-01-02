@@ -12,7 +12,8 @@ use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Value};
 
 use crate::php::{callable_pair, is_closure, key_len, len, object_id, strlen, substr_start, text};
 
-/// `Dumper`.
+/// `Dumper`: converts any type of variable to a string or an array, with limits
+/// on depth, item count, item size and total size.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Dumper {
     /// `levelLimit`: maximum dumped vars array or object nested dump level.

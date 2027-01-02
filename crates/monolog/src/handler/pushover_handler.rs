@@ -106,7 +106,8 @@ struct Settings {
     use_formatted_message: bool,
 }
 
-/// `PushoverHandler`.
+/// `PushoverHandler`: sends records as Pushover notifications, one HTTP post
+/// per user.
 #[derive(Debug)]
 pub struct PushoverHandler {
     socket: SocketHandler,

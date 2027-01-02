@@ -26,7 +26,7 @@ pub use self::session::Session;
 #[expect(clippy::disallowed_types, reason = "see the import")]
 pub type SharedStorage = Arc<dyn Storage>;
 
-/// `Storage`.
+/// `Storage`: where postponed responses wait for the client.
 pub trait Storage: Send + Sync {
     /// `pop($key)`: the data of `key`, which is then removed.
     fn pop(&self, key: &str) -> Result<Option<PhpString>, Thrown>;

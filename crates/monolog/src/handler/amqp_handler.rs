@@ -71,7 +71,8 @@ impl fmt::Debug for AmqpTarget {
     }
 }
 
-/// `AmqpHandler`.
+/// `AmqpHandler`: publishes each record to an AMQP exchange, with the level and
+/// channel as the routing key.
 #[derive(Debug)]
 pub struct AmqpHandler {
     base: AbstractHandler,

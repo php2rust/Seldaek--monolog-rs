@@ -12,7 +12,8 @@ use crate::MessageInterface;
 use crate::amqp::{AMQP_DURABLE, AMQP_NOPARAM, AmqpExchange, AmqpQueue};
 use crate::encoder::{JsonEncoder, SharedEncoder, shared_encoder};
 
-/// `AmqpTransport`.
+/// `AmqpTransport`: messages published to an AMQP exchange, with the name of a
+/// queue as the routing key.
 pub struct AmqpTransport {
     transport: AbstractTransport,
     exchange: Box<dyn AmqpExchange>,

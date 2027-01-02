@@ -57,7 +57,8 @@ impl AcceptedLevels {
     }
 }
 
-/// `new FilterHandler($handler, $minLevelOrList, $maxLevel, $bubble)`.
+/// `new FilterHandler($handler, $minLevelOrList, $maxLevel, $bubble)`: gives
+/// the nested handler only the records of some levels: a range, or a list.
 #[derive(Debug)]
 pub struct FilterHandler {
     handler: NestedHandler,

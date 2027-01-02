@@ -36,7 +36,7 @@ pub const LOG_NOWAIT: i64 = 16;
 /// `LOG_PERROR`: also to the standard error.
 pub const LOG_PERROR: i64 = 32;
 
-/// `SyslogHandler`.
+/// `SyslogHandler`: writes records to the system log.
 #[derive(Debug)]
 pub struct SyslogHandler {
     base: AbstractHandler,

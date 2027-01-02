@@ -17,7 +17,7 @@ use php2rs_compatibility_tools::value::{Thrown, Value, json};
 
 use crate::MessageInterface;
 
-/// `EncoderInterface`.
+/// `EncoderInterface`: how a message becomes the bytes that a transport sends.
 pub trait EncoderInterface: fmt::Debug + Send + Sync + Any {
     /// `encode($message)`: the bytes to send.
     fn encode(&self, message: &dyn MessageInterface) -> Result<Vec<u8>, Thrown>;
@@ -97,7 +97,8 @@ impl CompressedJsonEncoder {
     /// `CompressedJsonEncoder::DEFAULT_COMPRESSION_LEVEL`: zlib's default.
     pub const DEFAULT_COMPRESSION_LEVEL: i32 = -1;
 
-    /// `new CompressedJsonEncoder($compressionLevel)`.
+    /// `new CompressedJsonEncoder($compressionLevel)`: zlib levels from 0 (no
+    /// compression) to 9, or -1 for the default of zlib.
     pub const fn new(compression_level: i32) -> Self {
         Self { compression_level }
     }

@@ -89,7 +89,8 @@ impl State {
     }
 }
 
-/// `ChromePHPHandler`.
+/// `ChromePHPHandler`: sends records to the `ChromeLogger` browser extension in
+/// the `X-ChromeLogger-Data` response header.
 #[derive(Debug)]
 pub struct ChromePHPHandler {
     base: AbstractHandler,

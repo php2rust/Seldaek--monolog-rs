@@ -232,7 +232,12 @@ impl Default for DeduplicationOptions {
 }
 
 /// `new DeduplicationHandler($handler, $deduplicationStore,
-/// $deduplicationLevel, $time, $bubble)`.
+/// $deduplicationLevel, $time, $bubble)`: a buffer handler that does not
+/// pass on records that it saw in the last seconds.
+///
+/// It passes its records on only when one of them, of the deduplication level
+/// or worse, is new. A store file keeps what was seen, one
+/// `timestamp:LEVEL:message` line per record.
 pub struct DeduplicationHandler(BufferHandler);
 
 impl fmt::Debug for DeduplicationHandler {

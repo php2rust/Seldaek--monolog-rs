@@ -65,7 +65,8 @@ impl Default for SyslogUdpOptions {
     }
 }
 
-/// `SyslogUdpHandler`.
+/// `SyslogUdpHandler`: sends records to a syslog server over UDP, one datagram
+/// per line, with an RFC 3164 or RFC 5424 header.
 pub struct SyslogUdpHandler {
     base: AbstractHandler,
     facility: i64,

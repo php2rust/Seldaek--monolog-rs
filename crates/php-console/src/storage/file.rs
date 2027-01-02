@@ -18,7 +18,8 @@ use super::{AllKeysList, Storage};
 use crate::connector::{exception, lock};
 use crate::environment::Environment;
 
-/// `File`.
+/// `File`: keeps postponed responses in a file, as one JSON line, under an
+/// exclusive lock.
 #[derive(Debug)]
 pub struct File {
     path: String,

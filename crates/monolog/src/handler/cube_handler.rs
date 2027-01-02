@@ -23,7 +23,8 @@ use crate::{Level, LevelSpec, LogRecord, shared, utils};
 /// `$acceptedSchemes`.
 const ACCEPTED_SCHEMES: [&str; 2] = ["http", "udp"];
 
-/// `new CubeHandler($url, $level, $bubble)`.
+/// `new CubeHandler($url, $level, $bubble)`: sends records as events to a Cube
+/// server, over UDP or HTTP.
 #[derive(Debug)]
 pub struct CubeHandler {
     base: AbstractHandler,

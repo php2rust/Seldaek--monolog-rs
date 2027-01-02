@@ -31,7 +31,8 @@ const SKIP_CLASSES: [&str; 1] = [concat!(env!("CARGO_CRATE_NAME"), "::")];
 const SKIP_FUNCTIONS: [&str; 3] = ["core::", "alloc::", "std::"];
 
 /// `new IntrospectionProcessor($level, $skipClassesPartials,
-/// $skipStackFramesCount)`.
+/// $skipStackFramesCount)`: adds the file, line, class and function of the call
+/// that logged the record to `extra`.
 #[derive(Debug, Clone)]
 pub struct IntrospectionProcessor {
     level: Level,

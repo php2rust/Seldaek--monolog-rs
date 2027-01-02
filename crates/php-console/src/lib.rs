@@ -1,6 +1,22 @@
-//! A port of php-console/php-console 3.1.8, the server library of the PHP
-//! Console browser extension: it sends debug data, errors and exceptions
-//! to the extension in response headers.
+//! An unofficial Rust port of
+//! [php-console/php-console](https://github.com/barbushin/php-console) 3.1.8:
+//! sends debug data and errors to the PHP Console browser extension in response
+//! headers.
+//!
+//! ```
+//! use php2rs_compatibility_tools::value::Value;
+//! use php2rs_php_console_php_console::{Helper, dispatcher::IgnoreTraceCalls};
+//!
+//! Helper::register(None, None).unwrap();
+//! // Goes to the browser when the request comes from an active client.
+//! Helper::debug(&Value::Int(42), &"answer".into(), &IgnoreTraceCalls::default());
+//! ```
+//!
+//! It never runs the PHP code that a client sends.
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/Seldaek--monolog-rs/blob/main/crates/php-console/docs/differences.md
 //!
 //! Upstream: none
 

@@ -14,7 +14,8 @@ use super::socket_handler::socket_subclass;
 use super::{AbstractHandler, SocketHandler, SocketHandlerOptions};
 use crate::{LogRecord, shared};
 
-/// `LogEntriesHandler`.
+/// `LogEntriesHandler`: records to Logentries over a socket, each line after
+/// the log token.
 #[derive(Debug)]
 pub struct LogEntriesHandler {
     socket: SocketHandler,

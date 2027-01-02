@@ -14,7 +14,8 @@ use crate::{Level, LevelSpec, LogRecord};
 /// `self::$cache`: the Mercurial information, read once per process.
 static CACHE: OnceLock<PhpArray> = OnceLock::new();
 
-/// `new MercurialProcessor($level)`.
+/// `new MercurialProcessor($level)`: adds the Mercurial branch and revision of
+/// the working directory to `extra.hg`.
 #[derive(Debug, Clone, Copy)]
 pub struct MercurialProcessor {
     level: Level,

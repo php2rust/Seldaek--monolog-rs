@@ -26,7 +26,8 @@ const DEFAULT_PATH: &str = "/gelf";
 /// `AUTO_SSL_PORT`.
 const AUTO_SSL_PORT: i64 = 443;
 
-/// `HttpTransport`.
+/// `HttpTransport`: a message in an HTTP POST, written on a kept-alive TCP (or
+/// SSL) connection.
 #[derive(Debug)]
 pub struct HttpTransport {
     transport: AbstractTransport,
@@ -232,7 +233,8 @@ impl HttpTransport {
         options
     }
 
-    /// `setConnectTimeout($timeout)`.
+    /// `setConnectTimeout($timeout)`: in seconds. An error when the connection
+    /// is already open.
     pub fn set_connect_timeout(&self, timeout: i64) -> Result<(), Thrown> {
         lock(&self.socket_client).set_connect_timeout(timeout)
     }

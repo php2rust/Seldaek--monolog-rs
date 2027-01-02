@@ -16,7 +16,7 @@ use super::{AbstractHandler, SlackOptions};
 use crate::shared::lock;
 use crate::{LogRecord, SharedFormatter, shared, utils};
 
-/// `SlackWebhookHandler`.
+/// `SlackWebhookHandler`: posts records to a Slack incoming webhook.
 #[derive(Debug)]
 pub struct SlackWebhookHandler {
     base: AbstractHandler,

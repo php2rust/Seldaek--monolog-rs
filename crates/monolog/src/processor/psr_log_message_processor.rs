@@ -11,7 +11,9 @@ use super::ProcessorInterface;
 use crate::formatter::normalizer_formatter;
 use crate::{JsonSerializableDateTimeImmutable, LogRecord, utils};
 
-/// `new PsrLogMessageProcessor($dateFormat, $removeUsedContextFields)`.
+/// `new PsrLogMessageProcessor($dateFormat, $removeUsedContextFields)`:
+/// replaces `{key}` placeholders in the message with the context's values, as
+/// PSR-3 describes.
 #[derive(Debug, Clone, Default)]
 pub struct PsrLogMessageProcessor {
     date_format: Option<String>,

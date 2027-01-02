@@ -57,7 +57,8 @@ pub struct NewRelicOptions {
     pub transaction_name: Option<String>,
 }
 
-/// `NewRelicHandler`.
+/// `NewRelicHandler`: records a log on a New Relic application. Enabling New
+/// Relic High Security mode may prevent capture of useful information.
 #[derive(Debug)]
 pub struct NewRelicHandler {
     base: AbstractHandler,

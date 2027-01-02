@@ -3,16 +3,21 @@ name = "php2rs-seldaek-monolog"
 # This crate's own version, then the version of monolog/monolog it ports.
 version = "0.1.0+3.14.0"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of monolog/monolog to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of monolog/monolog: the Monolog logger with its handlers, formatters and processors. Part of https://php2rust.io. Source: https://github.com/php2rust/Seldaek--monolog-rs. Original: https://github.com/Seldaek/monolog"
 repository = "https://github.com/php2rust/seldaek--monolog-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "logging", "monolog", "psr-3"]
+categories = ["development-tools::debugging"]
 include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
+
+[package.metadata.docs.rs]
+all-features = true
 
 [[test]]
 name = "integration"

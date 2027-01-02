@@ -8,7 +8,8 @@ use php2rs_compatibility_tools::value::Thrown;
 use super::ActivationStrategyInterface;
 use crate::{Level, LevelSpec, LogRecord};
 
-/// `new ErrorLevelActivationStrategy($actionLevel)`.
+/// `new ErrorLevelActivationStrategy($actionLevel)`: activates on records of a
+/// level or more severe.
 #[derive(Debug, Clone, Copy)]
 pub struct ErrorLevelActivationStrategy {
     action_level: Level,

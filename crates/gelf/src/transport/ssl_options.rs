@@ -5,7 +5,8 @@
 
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 
-/// `SslOptions`.
+/// `SslOptions`: the SSL options of a TCP or HTTP transport, as a PHP stream
+/// context.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[expect(clippy::struct_excessive_bools, reason = "the PHP class's three flags")]
 pub struct SslOptions {
@@ -29,7 +30,7 @@ impl Default for SslOptions {
 }
 
 impl SslOptions {
-    /// `getAllowSelfSigned()`.
+    /// `getAllowSelfSigned()`: `false` by default.
     pub const fn get_allow_self_signed(&self) -> bool {
         self.allow_self_signed
     }
@@ -39,7 +40,8 @@ impl SslOptions {
         self.allow_self_signed = allow_self_signed;
     }
 
-    /// `getCaFile()`.
+    /// `getCaFile()`: the file of the certificate authorities; `None` for the
+    /// built-in ones.
     pub fn get_ca_file(&self) -> Option<&str> {
         self.ca_file.as_deref()
     }
@@ -60,7 +62,8 @@ impl SslOptions {
         self.ciphers = ciphers.map(str::to_owned);
     }
 
-    /// `getVerifyPeer()`.
+    /// `getVerifyPeer()`: whether the certificate of the server is checked;
+    /// `true` by default.
     pub const fn get_verify_peer(&self) -> bool {
         self.verify_peer
     }
@@ -70,7 +73,8 @@ impl SslOptions {
         self.verify_peer = verify_peer;
     }
 
-    /// `getVerifyPeerName()`.
+    /// `getVerifyPeerName()`: whether the certificate must have the name of the
+    /// server; `true` by default.
     pub const fn get_verify_peer_name(&self) -> bool {
         self.verify_peer_name
     }

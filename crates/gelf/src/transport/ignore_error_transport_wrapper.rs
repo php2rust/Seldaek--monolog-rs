@@ -10,7 +10,8 @@ use php2rs_compatibility_tools::value::Thrown;
 use super::{SharedTransport, TransportInterface, lock};
 use crate::MessageInterface;
 
-/// `IgnoreErrorTransportWrapper`.
+/// `IgnoreErrorTransportWrapper`: a transport whose errors are kept, not
+/// thrown.
 #[derive(Debug)]
 pub struct IgnoreErrorTransportWrapper {
     transport: SharedTransport,
@@ -26,7 +27,8 @@ impl IgnoreErrorTransportWrapper {
         }
     }
 
-    /// `getLastError()`.
+    /// `getLastError()`: the error that the wrapper kept, if the transport gave
+    /// one.
     pub fn get_last_error(&self) -> Option<Thrown> {
         lock(&self.last_error).clone()
     }

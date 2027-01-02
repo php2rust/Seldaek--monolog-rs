@@ -15,7 +15,8 @@ use crate::formatter::NormalizerFormatter;
 use crate::utils::{self, DEFAULT_JSON_FLAGS};
 use crate::{Level, LogRecord, SharedFormatter, filter_url};
 
-/// `SlackRecord`.
+/// `SlackRecord`: turns a log record into Slack's message payload, with
+/// attachments, fields, colors, a username and an icon.
 #[derive(Clone)]
 #[expect(
     clippy::struct_excessive_bools,

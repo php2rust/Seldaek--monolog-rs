@@ -11,7 +11,7 @@ use super::{Backtrace, Base, IgnoreTraceCalls, fetch_trace};
 use crate::connector::{Connector, DebugMessage, Message, SharedDumper};
 use crate::php::text;
 
-/// `Debug`.
+/// `Debug`: sends debug data to the client.
 #[derive(Debug)]
 pub struct Debug {
     base: Base,

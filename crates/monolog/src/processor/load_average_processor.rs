@@ -39,7 +39,8 @@ impl TryFrom<i64> for LoadAverage {
     }
 }
 
-/// `new LoadAverageProcessor($avgSystemLoad)`.
+/// `new LoadAverageProcessor($avgSystemLoad)`: adds the system load average to
+/// `extra.load_average`.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct LoadAverageProcessor {
     average: LoadAverage,

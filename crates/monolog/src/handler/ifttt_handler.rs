@@ -15,7 +15,9 @@ use super::abstract_processing_handler::{AbstractProcessingHandler, processing_h
 use super::curl::{self, CurlRequest, SharedCurlClient, UreqClient};
 use crate::{Level, LevelSpec, LogRecord, shared, utils};
 
-/// `new IFTTTHandler($eventName, $secretKey, $level, $bubble)`.
+/// `new IFTTTHandler($eventName, $secretKey, $level, $bubble)`: triggers an
+/// IFTTT Maker event with the channel, the level name and the message of each
+/// record.
 #[derive(Debug)]
 pub struct IftttHandler {
     base: AbstractHandler,

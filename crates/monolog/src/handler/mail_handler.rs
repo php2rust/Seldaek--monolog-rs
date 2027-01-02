@@ -3,7 +3,7 @@
 //!
 //! PHP's abstract class is the [`MailHandler`] trait. A mailer
 //! implements [`AbstractProcessingHandler`] with this module's
-//! [`handle_batch`], [`write`] and [`default_formatter`].
+//! [`handle_batch`], [`write()`] and [`default_formatter`].
 //!
 //! Upstream: monolog/monolog src/Monolog/Handler/MailHandler.php
 

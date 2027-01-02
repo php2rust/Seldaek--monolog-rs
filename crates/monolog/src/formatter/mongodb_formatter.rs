@@ -89,7 +89,8 @@ impl PhpObject for BsonObject {
     }
 }
 
-/// `MongoDBFormatter`.
+/// `MongoDBFormatter`: records as documents for MongoDB: dates as BSON
+/// `UTCDateTime`, exceptions and objects as arrays, nesting cut at a depth.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MongoDBFormatter {
     exception_trace_as_string: bool,

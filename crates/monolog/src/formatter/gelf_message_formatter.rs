@@ -62,7 +62,7 @@ impl PhpObject for GelfMessage {
     }
 }
 
-/// `GelfMessageFormatter`.
+/// `GelfMessageFormatter`: records as GELF messages.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GelfMessageFormatter {
     normalizer: NormalizerFormatter,

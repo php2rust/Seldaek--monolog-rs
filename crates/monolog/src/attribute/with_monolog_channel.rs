@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Attribute/WithMonologChannel.php
 
-/// `WithMonologChannel`.
+/// `WithMonologChannel`: the channel of a service's logger.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WithMonologChannel {
     /// `$channel`.

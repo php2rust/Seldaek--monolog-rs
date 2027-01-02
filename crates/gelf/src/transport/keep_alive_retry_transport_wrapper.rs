@@ -12,7 +12,8 @@ use crate::MessageInterface;
 const NO_RESPONSE: &str =
     "Graylog-Server didn't answer properly, expected 'HTTP/1.x 202 Accepted', response is ''";
 
-/// `KeepAliveRetryTransportWrapper`.
+/// `KeepAliveRetryTransportWrapper`: one retry of an HTTP transport whose
+/// kept-alive connection gave no answer.
 #[derive(Debug)]
 pub struct KeepAliveRetryTransportWrapper {
     wrapper: RetryTransportWrapper,

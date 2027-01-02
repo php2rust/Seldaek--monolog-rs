@@ -45,7 +45,8 @@ impl From<Email> for MandrillMessage {
     }
 }
 
-/// `new MandrillHandler($apiKey, $message, $level, $bubble)`.
+/// `new MandrillHandler($apiKey, $message, $level, $bubble)`: sends records by
+/// mail with Mandrill's `messages/send-raw` API.
 #[derive(Debug)]
 pub struct MandrillHandler {
     base: AbstractHandler,

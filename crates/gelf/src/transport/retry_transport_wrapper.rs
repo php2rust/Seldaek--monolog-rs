@@ -13,7 +13,8 @@ use crate::MessageInterface;
 /// The exception matcher: whether to retry after an error.
 pub type ExceptionMatcher = Box<dyn Fn(&Thrown) -> bool + Send + Sync>;
 
-/// `RetryTransportWrapper`.
+/// `RetryTransportWrapper`: sends again after an error that the matcher
+/// accepts, at most `max_retries` times.
 pub struct RetryTransportWrapper {
     transport: SharedTransport,
     max_retries: usize,

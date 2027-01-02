@@ -22,7 +22,8 @@ const DEFAULT_HOST: &str = "127.0.0.1";
 /// `DEFAULT_PORT`.
 const DEFAULT_PORT: i64 = 12201;
 
-/// `UdpTransport`.
+/// `UdpTransport`: a message in one datagram, or in GELF chunks when it is
+/// larger than the chunk size.
 #[derive(Debug)]
 pub struct UdpTransport {
     transport: AbstractTransport,
@@ -31,9 +32,10 @@ pub struct UdpTransport {
 }
 
 impl UdpTransport {
-    /// `UdpTransport::CHUNK_SIZE_LAN`.
+    /// `UdpTransport::CHUNK_SIZE_LAN`: in bytes, for a local network with jumbo
+    /// frames.
     pub const CHUNK_SIZE_LAN: usize = 8154;
-    /// `UdpTransport::CHUNK_SIZE_WAN`.
+    /// `UdpTransport::CHUNK_SIZE_WAN`: in bytes, safe on the internet.
     pub const CHUNK_SIZE_WAN: usize = 1420;
 
     /// `new UdpTransport($host, $port, $chunkSize)`: an empty host or

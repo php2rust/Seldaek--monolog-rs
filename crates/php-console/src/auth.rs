@@ -15,7 +15,7 @@ use crate::environment::Environment;
 /// `Auth::PASSWORD_HASH_SALT`.
 pub const PASSWORD_HASH_SALT: &str = "NeverChangeIt:)";
 
-/// `Auth`.
+/// `Auth`: PHP Console client authorization by password.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Auth {
     password_hash: String,

@@ -10,13 +10,13 @@ use php2rs_compatibility_tools::value::Thrown;
 use crate::transport::SharedTransport;
 use crate::{MessageInterface, MessageValidator, MessageValidatorInterface};
 
-/// `PublisherInterface`.
+/// `PublisherInterface`: validates a message and sends it.
 pub trait PublisherInterface: fmt::Debug + Send + Sync {
     /// `publish($message)`.
     fn publish(&self, message: &dyn MessageInterface) -> Result<(), Thrown>;
 }
 
-/// `Publisher`.
+/// `Publisher`: validates a message and sends it with each of its transports.
 #[derive(Debug)]
 pub struct Publisher {
     transports: Vec<SharedTransport>,

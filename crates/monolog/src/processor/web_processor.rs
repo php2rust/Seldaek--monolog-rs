@@ -45,7 +45,8 @@ impl ServerData {
     }
 }
 
-/// `new WebProcessor($serverData, $extraFields)`.
+/// `new WebProcessor($serverData, $extraFields)`: adds request data from the
+/// server variables (the URL, the client IP, the HTTP method, ...) to `extra`.
 #[derive(Debug, Clone)]
 pub struct WebProcessor {
     server_data: ServerData,
