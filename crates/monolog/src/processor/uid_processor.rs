@@ -13,7 +13,8 @@ use crate::LogRecord;
 use crate::resettable_interface::ResettableInterface;
 use crate::shared::lock;
 
-/// `new UidProcessor($length)`.
+/// `new UidProcessor($length)`: adds a random id to `extra.uid`, the same for
+/// every record until the processor is reset.
 #[derive(Debug)]
 pub struct UidProcessor {
     uid: Mutex<String>,

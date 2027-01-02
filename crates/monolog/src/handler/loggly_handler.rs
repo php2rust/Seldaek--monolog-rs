@@ -54,7 +54,8 @@ impl<const N: usize> From<[&str; N]> for LogglyTag {
     }
 }
 
-/// `new LogglyHandler($token, $level, $bubble)`.
+/// `new LogglyHandler($token, $level, $bubble)`: sends records to Loggly, one
+/// by one or in bulk, with optional tags.
 #[derive(Debug)]
 pub struct LogglyHandler {
     base: AbstractHandler,

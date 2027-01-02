@@ -38,7 +38,7 @@ use crate::{Message, Publisher, PublisherInterface};
 /// A publisher shared by the logger and its callers.
 pub type SharedPublisher = Arc<dyn PublisherInterface>;
 
-/// `Logger`.
+/// `Logger`: a PSR-3 logger that publishes each record as a GELF message.
 #[derive(Debug, Clone)]
 pub struct Logger {
     publisher: SharedPublisher,

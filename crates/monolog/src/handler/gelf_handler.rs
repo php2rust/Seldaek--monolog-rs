@@ -16,7 +16,7 @@ use super::abstract_processing_handler::{AbstractProcessingHandler, processing_h
 use crate::formatter::{GelfMessage, GelfMessageFormatter};
 use crate::{LevelSpec, LogRecord, SharedFormatter, shared};
 
-/// `GelfHandler`.
+/// `GelfHandler`: sends records to a Graylog2 server with a GELF publisher.
 pub struct GelfHandler {
     base: AbstractHandler,
     publisher: Box<dyn PublisherInterface>,

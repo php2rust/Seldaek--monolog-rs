@@ -39,7 +39,9 @@ pub const fn error_level(level: LogLevel) -> Option<&'static str> {
     }
 }
 
-/// `PsrLogger`.
+/// `PsrLogger`: a PSR-3 logger that sends to PHP Console. Notice, info and
+/// debug records are debug messages; the others are errors, or the exception of
+/// the context.
 #[derive(Debug)]
 pub struct PsrLogger {
     connector: SharedConnector,

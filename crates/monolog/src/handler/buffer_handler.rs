@@ -52,7 +52,8 @@ impl Default for BufferHandlerOptions {
 }
 
 /// `new BufferHandler($handler, $bufferLimit, $level, $bubble,
-/// $flushOnOverflow)`.
+/// $flushOnOverflow)`: keeps the records and gives them to the nested handler
+/// as one batch when it is flushed or closed.
 pub struct BufferHandler {
     base: AbstractHandler,
     handler: Mutex<SharedHandler>,

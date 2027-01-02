@@ -37,7 +37,8 @@ impl Default for SendGridOptions {
     }
 }
 
-/// `new SendGridHandler($apiUser, $apiKey, $from, $to, $subject, ...)`.
+/// `new SendGridHandler($apiUser, $apiKey, $from, $to, $subject, ...)`: sends
+/// records by mail with `SendGrid`'s v3 mail send API.
 #[derive(Debug)]
 pub struct SendGridHandler {
     base: AbstractHandler,

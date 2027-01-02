@@ -44,7 +44,8 @@ impl Default for CouchDBOptions {
     }
 }
 
-/// `CouchDBHandler`.
+/// `CouchDBHandler`: posts each record as a JSON document to a `CouchDB`
+/// database.
 #[derive(Debug)]
 pub struct CouchDBHandler {
     base: AbstractHandler,

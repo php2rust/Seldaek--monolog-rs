@@ -16,7 +16,8 @@ use crate::{
     SharedHandler, SharedProcessor,
 };
 
-/// `LogMonsterHandler`.
+/// `LogMonsterHandler`: watches the records go by, and complains on close when
+/// it saw fewer than it expected.
 #[derive(Debug)]
 pub struct LogMonsterHandler {
     /// The processors (PHP's `ProcessableHandlerTrait`).

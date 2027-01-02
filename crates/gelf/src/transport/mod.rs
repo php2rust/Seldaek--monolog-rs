@@ -36,7 +36,7 @@ pub use self::stream_socket_client::{SocketClient, StreamSocketClient};
 pub use self::tcp_transport::TcpTransport;
 pub use self::udp_transport::UdpTransport;
 
-/// `TransportInterface`.
+/// `TransportInterface`: sends one message to a Graylog server.
 pub trait TransportInterface: fmt::Debug + Send + Sync + Any {
     /// `send($message)`: the number of bytes (or UDP chunks) sent.
     fn send(&self, message: &dyn MessageInterface) -> Result<usize, Thrown>;

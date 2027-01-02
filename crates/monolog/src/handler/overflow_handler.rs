@@ -21,7 +21,9 @@ struct State {
     buffer: HashMap<i64, Vec<LogRecord>>,
 }
 
-/// `new OverflowHandler($handler, $thresholdMap, $level, $bubble)`.
+/// `new OverflowHandler($handler, $thresholdMap, $level, $bubble)`: holds back
+/// the records of a level until there are more than a threshold of them, then
+/// passes them all on, and every later one at once.
 pub struct OverflowHandler {
     base: AbstractHandler,
     handler: SharedHandler,

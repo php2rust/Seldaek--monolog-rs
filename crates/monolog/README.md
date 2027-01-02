@@ -6,9 +6,19 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-seldaek-monolog
 
-A port of [monolog/monolog](https://github.com/Seldaek/monolog) 3.14.0 to
-Rust, with the behaviour of the PHP package: the logger, all the handlers,
-formatters and processors, the error handler and the signal handler.
+An unofficial Rust port of
+[monolog/monolog](https://github.com/Seldaek/monolog) 3.14.0: the Monolog
+logger with its handlers, formatters and processors.
+
+[Documentation](https://docs.rs/php2rs-seldaek-monolog) ·
+[Source](https://github.com/php2rust/Seldaek--monolog-rs/tree/main/crates/monolog) ·
+[Original PHP package](https://github.com/Seldaek/monolog)
+
+```toml
+[dependencies]
+php2rs-seldaek-monolog = "0.1.0"
+php2rs-php-fig-log = "0.1.0"
+```
 
 ```rust
 use std::sync::Arc;

@@ -38,7 +38,8 @@ pub trait MongoDBClient {
     fn get_collection(&self, database: &str, collection: &str) -> Box<dyn MongoDBCollection>;
 }
 
-/// `MongoDBHandler`.
+/// `MongoDBHandler`: inserts each record as a document into a MongoDB
+/// collection.
 pub struct MongoDBHandler {
     base: AbstractHandler,
     collection: Box<dyn MongoDBCollection>,

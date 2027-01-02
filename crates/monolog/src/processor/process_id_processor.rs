@@ -9,7 +9,7 @@ use php2rs_compatibility_tools::value::{Thrown, Value};
 use super::ProcessorInterface;
 use crate::LogRecord;
 
-/// `new ProcessIdProcessor()`.
+/// `new ProcessIdProcessor()`: adds the process id to `extra.process_id`.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct ProcessIdProcessor;
 

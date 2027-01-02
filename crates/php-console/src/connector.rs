@@ -45,25 +45,30 @@ use crate::environment::{CliEnvironment, Environment};
 use crate::php::{len, text};
 use crate::storage::{Session, SharedStorage};
 
-/// `Connector::SERVER_PROTOCOL`.
+/// `Connector::SERVER_PROTOCOL`: the version of the protocol that the extension
+/// must know.
 pub const SERVER_PROTOCOL: i64 = 5;
-/// `Connector::SERVER_COOKIE`.
+/// `Connector::SERVER_COOKIE`: the cookie that tells the extension that the
+/// server has PHP Console.
 pub const SERVER_COOKIE: &str = "php-console-server";
-/// `Connector::CLIENT_INFO_COOKIE`.
+/// `Connector::CLIENT_INFO_COOKIE`: the cookie that the extension sends.
 pub const CLIENT_INFO_COOKIE: &str = "php-console-client";
 /// `Connector::CLIENT_ENCODING`.
 pub const CLIENT_ENCODING: &str = "UTF-8";
-/// `Connector::HEADER_NAME`.
+/// `Connector::HEADER_NAME`: the response header with the messages.
 pub const HEADER_NAME: &str = "PHP-Console";
-/// `Connector::POSTPONE_HEADER_NAME`.
+/// `Connector::POSTPONE_HEADER_NAME`: the response header that announces a
+/// postponed response.
 pub const POSTPONE_HEADER_NAME: &str = "PHP-Console-Postpone";
-/// `Connector::POST_VAR_NAME`.
+/// `Connector::POST_VAR_NAME`: the request field that asks for a postponed
+/// response.
 pub const POST_VAR_NAME: &str = "__PHP_Console";
 /// `Connector::POSTPONE_REQUESTS_LIMIT`.
 pub const POSTPONE_REQUESTS_LIMIT: i64 = 10;
 /// `Connector::PHP_HEADERS_SIZE`: maximum PHP response headers size.
 pub const PHP_HEADERS_SIZE: i64 = 1000;
-/// `Connector::CLIENT_HEADERS_LIMIT`.
+/// `Connector::CLIENT_HEADERS_LIMIT`: the largest size in bytes of the response
+/// headers; a larger response is postponed.
 pub const CLIENT_HEADERS_LIMIT: i64 = 200_000;
 
 /// A connector, shared as PHP shares the object.
@@ -85,7 +90,8 @@ pub struct ClientAuth {
     pub token: Option<String>,
 }
 
-/// `ServerAuthStatus`.
+/// `ServerAuthStatus`: the answer of the server to the authorization of a
+/// client.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ServerAuthStatus {
     /// `publicKey`.
@@ -124,7 +130,7 @@ impl TraceCall {
     }
 }
 
-/// `DebugMessage`.
+/// `DebugMessage`: what a debug call sends.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct DebugMessage {
     /// `data`: the dumped data.
@@ -139,7 +145,7 @@ pub struct DebugMessage {
     pub tags: Option<Vec<String>>,
 }
 
-/// `ErrorMessage`.
+/// `ErrorMessage`: what an error or an exception sends.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct ErrorMessage {
     /// `data`: the dumped error text.
@@ -254,7 +260,9 @@ pub type SharedDebug = Arc<Debug>;
 #[expect(clippy::disallowed_types, reason = "see the import")]
 pub type SharedErrors = Arc<Errors>;
 
-/// `Connector`.
+/// `Connector`: the PHP Console server. It detects the client (the browser
+/// extension), collects messages, and sends them in a response header, or keeps
+/// them in a postpone storage when they do not fit.
 #[derive(Debug)]
 pub struct Connector {
     me: Weak<Self>,

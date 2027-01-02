@@ -94,7 +94,9 @@ struct OpenTag {
     raw: Vec<u8>,
 }
 
-/// `TelegramBotHandler`.
+/// `TelegramBotHandler`: sends records to a Telegram channel with the Bot API
+/// `sendMessage` method, cutting or splitting long messages (and keeping HTML
+/// tags balanced).
 #[derive(Debug)]
 pub struct TelegramBotHandler {
     base: AbstractHandler,

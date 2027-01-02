@@ -6,10 +6,20 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-php-console-php-console
 
-A port of [php-console/php-console](https://github.com/barbushin/php-console)
-3.1.8 to Rust, with the behaviour of the PHP package: the server library of
-the PHP Console browser extension (protocol version 5). It never runs the
-PHP code that a client sends.
+An unofficial Rust port of
+[php-console/php-console](https://github.com/barbushin/php-console) 3.1.8:
+sends debug data and errors to the PHP Console browser extension in response
+headers.
+
+[Documentation](https://docs.rs/php2rs-php-console-php-console) ·
+[Source](https://github.com/php2rust/Seldaek--monolog-rs/tree/main/crates/php-console) ·
+[Original PHP package](https://github.com/barbushin/php-console)
+
+```toml
+[dependencies]
+php2rs-php-console-php-console = "0.1.0"
+php2rs-compatibility-tools = "0.1.0"
+```
 
 ```rust
 use php2rs_compatibility_tools::value::Value;

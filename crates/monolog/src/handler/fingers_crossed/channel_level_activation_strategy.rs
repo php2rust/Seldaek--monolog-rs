@@ -11,7 +11,8 @@ use super::ActivationStrategyInterface;
 use crate::{Level, LevelSpec, LogRecord};
 
 /// `new ChannelLevelActivationStrategy($defaultActionLevel,
-/// $channelToActionLevel)`.
+/// $channelToActionLevel)`: activates on records of a level or more severe,
+/// with a level for each channel.
 #[derive(Debug, Clone)]
 pub struct ChannelLevelActivationStrategy {
     default_action_level: Level,

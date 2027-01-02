@@ -48,7 +48,7 @@ impl fmt::Debug for dyn ZendMonitor {
     }
 }
 
-/// `ZendMonitorHandler`.
+/// `ZendMonitorHandler`: sends logs to Zend Monitor.
 #[derive(Debug)]
 pub struct ZendMonitorHandler {
     base: AbstractHandler,

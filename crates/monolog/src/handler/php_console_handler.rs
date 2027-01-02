@@ -239,7 +239,8 @@ fn array_shift(array: &PhpArray) -> PhpArray {
     shifted
 }
 
-/// `PHPConsoleHandler`.
+/// `PHPConsoleHandler`: sends records to the Google Chrome extension "PHP
+/// Console" through the php-console library.
 pub struct PhpConsoleHandler {
     base: AbstractHandler,
     options: PhpConsoleOptions,

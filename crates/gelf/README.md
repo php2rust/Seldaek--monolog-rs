@@ -6,16 +6,31 @@ _php2rust is an independent project. It is not affiliated with, or endorsed by, 
 
 # php2rs-graylog2-gelf-php
 
-A port of [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php) 2.0.2
-to Rust, with the behaviour of the PHP package: GELF messages for Graylog,
-their validation, and the UDP, TCP, HTTP and AMQP transports.
+An unofficial Rust port of
+[graylog2/gelf-php](https://github.com/bzikarsky/gelf-php) 2.0.2: GELF
+messages for Graylog over UDP, TCP, HTTP and AMQP, and a PSR-3 logger.
+
+[Documentation](https://docs.rs/php2rs-graylog2-gelf-php) ·
+[Source](https://github.com/php2rust/Seldaek--monolog-rs/tree/main/crates/gelf) ·
+[Original PHP package](https://github.com/bzikarsky/gelf-php)
+
+```toml
+[dependencies]
+php2rs-graylog2-gelf-php = "0.1.0"
+```
 
 ```rust
-use php2rs_graylog2_gelf_php::{Message, MessageInterface};
+use php2rs_graylog2_gelf_php::transport::{UdpTransport, shared_transport};
+use php2rs_graylog2_gelf_php::{Message, MessageInterface, Publisher, PublisherInterface};
 
 let mut message = Message::new();
-message.set_short_message(Some("disk almost full".into()));
+message.set_short_message(Some("The disk is almost full.".into()));
 assert_eq!(message.get_version(), "1.1");
+
+// UDP needs no answer from the server.
+let transport = UdpTransport::new("127.0.0.1", 12201, UdpTransport::CHUNK_SIZE_LAN).unwrap();
+let publisher = Publisher::new(Some(shared_transport(transport)), None);
+publisher.publish(&message).unwrap();
 ```
 
 The optional feature `amqp` adds an exchange and a queue on the `lapin`

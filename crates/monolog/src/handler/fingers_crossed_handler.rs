@@ -88,7 +88,10 @@ struct State {
 }
 
 /// `new FingersCrossedHandler($handler, $activationStrategy, $bufferSize,
-/// $bubble, $stopBuffering, $passthruLevel)`.
+/// $bubble, $stopBuffering, $passthruLevel)`: keeps the records until one
+/// activates the handler, then passes them all on.
+///
+/// By default, a warning or worse activates it.
 #[expect(
     clippy::struct_excessive_bools,
     reason = "the boolean arguments of FingersCrossedHandler's constructor"

@@ -15,7 +15,8 @@ use super::{AbstractHandler, SocketHandler, SocketHandlerOptions};
 use crate::formatter::LogmaticFormatter;
 use crate::{LogRecord, SharedFormatter, shared};
 
-/// `LogmaticHandler`.
+/// `LogmaticHandler`: records to Logmatic over a socket, as JSON after the log
+/// token.
 #[derive(Debug)]
 pub struct LogmaticHandler {
     socket: SocketHandler,

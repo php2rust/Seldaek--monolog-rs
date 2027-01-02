@@ -76,7 +76,7 @@ struct Settings {
     encoding: String,
 }
 
-/// `NativeMailerHandler`.
+/// `NativeMailerHandler`: sends records by PHP's `mail()`.
 pub struct NativeMailerHandler {
     base: AbstractHandler,
     to: Vec<String>,

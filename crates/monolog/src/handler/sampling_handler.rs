@@ -10,7 +10,8 @@ use super::{
 };
 use crate::{LogRecord, SharedFormatter, SharedHandler, SharedProcessor};
 
-/// `new SamplingHandler($handler, $factor)`.
+/// `new SamplingHandler($handler, $factor)`: passes on one record in `factor`,
+/// picked at random.
 #[derive(Debug)]
 pub struct SamplingHandler {
     base: AbstractHandler,

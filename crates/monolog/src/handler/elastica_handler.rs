@@ -117,7 +117,7 @@ impl Default for ElasticaOptions {
     }
 }
 
-/// `ElasticaHandler`.
+/// `ElasticaHandler`: sends records to Elasticsearch as Elastica documents.
 pub struct ElasticaHandler {
     base: AbstractHandler,
     client: Box<dyn ElasticaClient>,

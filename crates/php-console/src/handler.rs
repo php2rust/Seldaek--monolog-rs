@@ -37,7 +37,8 @@ use crate::connector::{Connector, SharedConnector, exception};
 use crate::dispatcher::IgnoreTraceCalls;
 use crate::psr_logger::error_object;
 
-/// `ERRORS_RECURSION_LIMIT`.
+/// `ERRORS_RECURSION_LIMIT`: how deep errors can occur in the handling of
+/// errors before the handler ignores them.
 pub const ERRORS_RECURSION_LIMIT: u32 = 3;
 
 /// `E_STRICT`, which PHP 8.4 leaves out of `E_ALL`.

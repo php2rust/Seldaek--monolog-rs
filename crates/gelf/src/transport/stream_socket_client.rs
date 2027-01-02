@@ -107,7 +107,7 @@ impl Connection {
     }
 }
 
-/// `StreamSocketClient`.
+/// `StreamSocketClient`: a lazily opened `tcp://`, `udp://` or `ssl://` socket.
 #[derive(Debug)]
 pub struct StreamSocketClient {
     scheme: String,

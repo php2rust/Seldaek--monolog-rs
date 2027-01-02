@@ -120,7 +120,8 @@ impl CouchDBClient for CouchDBHttpClient {
 /// `Doctrine\CouchDB\HTTP\HTTPException`.
 const HTTP_EXCEPTION: &str = "Doctrine\\CouchDB\\HTTP\\HTTPException";
 
-/// `DoctrineCouchDBHandler`.
+/// `DoctrineCouchDBHandler`: posts each record to `CouchDB` with a Doctrine
+/// `CouchDB` client.
 pub struct DoctrineCouchDBHandler {
     base: AbstractHandler,
     client: Box<dyn CouchDBClient>,

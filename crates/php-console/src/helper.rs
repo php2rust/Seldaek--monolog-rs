@@ -22,7 +22,8 @@ thread_local! {
     static HANDLER: RefCell<Option<Handler>> = const { RefCell::new(None) };
 }
 
-/// `Helper`.
+/// `Helper`: short static debug calls, like `PC::debug($var, 'ta.g.s')`, on a
+/// registered connector.
 #[derive(Debug)]
 pub struct Helper;
 

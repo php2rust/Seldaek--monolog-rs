@@ -3,16 +3,21 @@ name = "php2rs-graylog2-gelf-php"
 # This crate's own version, then the version of graylog2/gelf-php it ports.
 version = "0.1.0+2.0.2"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of graylog2/gelf-php to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of graylog2/gelf-php: GELF messages for Graylog over UDP, TCP, HTTP and AMQP, and a PSR-3 logger. Part of https://php2rust.io. Source: https://github.com/php2rust/Seldaek--monolog-rs. Original: https://github.com/bzikarsky/gelf-php"
 repository = "https://github.com/php2rust/seldaek--monolog-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "graylog", "gelf", "logging"]
+categories = ["development-tools::debugging", "network-programming"]
 include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
+
+[package.metadata.docs.rs]
+all-features = true
 
 [[test]]
 name = "integration"

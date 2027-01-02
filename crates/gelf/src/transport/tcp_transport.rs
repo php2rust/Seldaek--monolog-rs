@@ -20,7 +20,7 @@ const DEFAULT_PORT: i64 = 12201;
 /// `AUTO_SSL_PORT`.
 const AUTO_SSL_PORT: i64 = 12202;
 
-/// `TcpTransport`.
+/// `TcpTransport`: messages ended by a null byte on a TCP (or SSL) connection.
 #[derive(Debug)]
 pub struct TcpTransport {
     transport: AbstractTransport,
@@ -104,7 +104,8 @@ impl TcpTransport {
             })
     }
 
-    /// `setConnectTimeout($timeout)`.
+    /// `setConnectTimeout($timeout)`: in seconds. An error when the connection
+    /// is already open.
     pub fn set_connect_timeout(&self, timeout: i64) -> Result<(), Thrown> {
         lock(&self.socket_client).set_connect_timeout(timeout)
     }

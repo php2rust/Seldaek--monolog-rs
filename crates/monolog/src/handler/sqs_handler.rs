@@ -32,7 +32,8 @@ impl fmt::Debug for dyn SqsClient {
     }
 }
 
-/// `new SqsHandler($sqsClient, $queueUrl, $level, $bubble)`.
+/// `new SqsHandler($sqsClient, $queueUrl, $level, $bubble)`: sends each
+/// formatted record as a message to an Amazon SQS queue.
 #[derive(Debug)]
 pub struct SqsHandler {
     base: AbstractHandler,

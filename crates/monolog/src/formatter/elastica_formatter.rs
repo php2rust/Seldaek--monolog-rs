@@ -79,7 +79,7 @@ impl PhpObject for ElasticaDocument {
     }
 }
 
-/// `ElasticaFormatter`.
+/// `ElasticaFormatter`: records as Elastica documents.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ElasticaFormatter {
     normalizer: NormalizerFormatter,

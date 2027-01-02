@@ -3,14 +3,16 @@ name = "php2rs-php-console-php-console"
 # This crate's own version, then the version of php-console/php-console it ports.
 version = "0.1.0+3.1.8"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of php-console/php-console to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of php-console/php-console: sends debug data and errors to the PHP Console browser extension in response headers. Part of https://php2rust.io. Source: https://github.com/php2rust/Seldaek--monolog-rs. Original: https://github.com/barbushin/php-console"
 repository = "https://github.com/php2rust/seldaek--monolog-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "debug", "chrome", "logging"]
+categories = ["development-tools::debugging"]
 include = ["/src", "/docs", "/README.md", "/LICENSE*"]
 autotests = false
 

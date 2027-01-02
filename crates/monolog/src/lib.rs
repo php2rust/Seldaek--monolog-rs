@@ -1,7 +1,24 @@
-//! Port of monolog/monolog 3.14.0: the `Logger`, its records and levels,
-//! the handler and formatter contracts, and the first handlers and
-//! formatters. See README.md for the contract; nothing outside it is
-//! claimed.
+//! An unofficial Rust port of
+//! [monolog/monolog](https://github.com/Seldaek/monolog) 3.14.0: the Monolog
+//! logger with its handlers, formatters and processors.
+//!
+//! ```
+//! use std::sync::Arc;
+//!
+//! use php2rs_php_fig_log::LoggerInterface;
+//! use php2rs_seldaek_monolog::handler::TestHandler;
+//! use php2rs_seldaek_monolog::{Level, Logger};
+//!
+//! let handler = Arc::new(TestHandler::new(Level::Debug, true).unwrap());
+//! let logger = Logger::new("app");
+//! logger.push_handler(handler.clone());
+//! logger.warning("disk almost full", Vec::new());
+//! assert!(handler.has_records(Level::Warning).unwrap());
+//! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/Seldaek--monolog-rs/blob/main/crates/monolog/docs/differences.md
 //!
 //! PHP values in a record's context and extra are php2rs-compatibility-tools [`Value`]s
 //! and [`PhpArray`]s. PHP objects are handles, so handlers, formatters and

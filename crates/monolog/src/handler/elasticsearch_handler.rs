@@ -80,7 +80,7 @@ impl Default for ElasticsearchOptions {
     }
 }
 
-/// `ElasticsearchHandler`.
+/// `ElasticsearchHandler`: sends records to Elasticsearch with the bulk API.
 pub struct ElasticsearchHandler {
     base: AbstractHandler,
     client: Box<dyn ElasticsearchClient>,

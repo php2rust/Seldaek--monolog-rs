@@ -39,7 +39,7 @@ impl fmt::Debug for dyn FrankenPhpLog {
     }
 }
 
-/// `FrankenPhpHandler`.
+/// `FrankenPhpHandler`: logs records with `FrankenPHP`'s `frankenphp_log()`.
 #[derive(Debug)]
 pub struct FrankenPhpHandler {
     base: AbstractHandler,

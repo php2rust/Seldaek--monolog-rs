@@ -15,7 +15,8 @@ use php2rs_compatibility_tools::value::Thrown;
 use super::{FormattableHandlerInterface, HandlerInterface, ProcessableHandlerInterface};
 use crate::{LogRecord, SharedHandler};
 
-/// `new HandlerWrapper($handler)`.
+/// `new HandlerWrapper($handler)`: forwards every call to a nested handler, as
+/// a base for handlers that change only some of its behaviour.
 pub struct HandlerWrapper {
     handler: SharedHandler,
 }

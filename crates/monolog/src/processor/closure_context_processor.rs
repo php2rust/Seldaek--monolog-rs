@@ -11,7 +11,9 @@ use super::ProcessorInterface;
 use crate::LogRecord;
 use crate::throwable::ThrowableObject;
 
-/// `new ClosureContextProcessor()`.
+/// `new ClosureContextProcessor()`: a context that is one closure is replaced
+/// by what the closure returns, so that an expensive context is built only when
+/// a handler takes the record.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct ClosureContextProcessor;
 

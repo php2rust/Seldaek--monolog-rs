@@ -46,7 +46,8 @@ enum ResponseFormat {
     Unknown,
 }
 
-/// `BrowserConsoleHandler`.
+/// `BrowserConsoleHandler`: sends records to the browser's JavaScript console,
+/// in a script at the end of the response.
 #[derive(Debug)]
 pub struct BrowserConsoleHandler {
     base: AbstractHandler,

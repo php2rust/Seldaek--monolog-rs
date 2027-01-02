@@ -50,7 +50,7 @@ impl<'a> From<&'a str> for LoggerRef<'a> {
 /// `Registry::$loggers`, in the order PHP's array keeps them.
 static LOGGERS: Mutex<Vec<(String, SharedMonologLogger)>> = Mutex::new(Vec::new());
 
-/// `Monolog\Registry`.
+/// `Monolog\Registry`: a global list of loggers, by name.
 #[derive(Debug, Clone, Copy)]
 pub struct Registry;
 

@@ -1,5 +1,5 @@
 //! `PhpConsole\Storage\Session`: keeps postponed responses in
-//! `$_SESSION`, which the [`Environment`] gives.
+//! `$_SESSION`, which the [`Environment`](crate::Environment) gives.
 //!
 //! PHP starts the session when it is not active and registers
 //! `session_write_close()` for the end of the request; the environment's
@@ -14,7 +14,8 @@ use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Thrown, Value}
 use super::{AllKeysList, Storage};
 use crate::connector::{SharedEnvironment, lock};
 
-/// `Session`.
+/// `Session`: keeps postponed responses in `$_SESSION`, which the
+/// [`Environment`](crate::Environment) gives.
 #[derive(Debug)]
 pub struct Session {
     key: String,

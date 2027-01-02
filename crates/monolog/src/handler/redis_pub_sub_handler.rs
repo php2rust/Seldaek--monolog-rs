@@ -17,7 +17,7 @@ use crate::formatter::LineFormatter;
 use crate::shared::lock;
 use crate::{LevelSpec, LogRecord, SharedFormatter, shared};
 
-/// `RedisPubSubHandler`.
+/// `RedisPubSubHandler`: publishes each record on a Redis channel.
 pub struct RedisPubSubHandler {
     base: AbstractHandler,
     redis_client: Mutex<RedisConnection>,

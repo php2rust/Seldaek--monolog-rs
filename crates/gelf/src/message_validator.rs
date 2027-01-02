@@ -9,7 +9,8 @@ use php2rs_compatibility_tools::value::{Key, Thrown};
 
 use crate::MessageInterface;
 
-/// `MessageValidatorInterface`.
+/// `MessageValidatorInterface`: checks a message against the GELF specification
+/// of its version.
 pub trait MessageValidatorInterface: fmt::Debug + Send + Sync {
     /// `validate($message, &$reason)`: whether the message is valid;
     /// when it is not, `reason` says why.
@@ -22,7 +23,7 @@ pub trait MessageValidatorInterface: fmt::Debug + Send + Sync {
 pub struct MessageValidator;
 
 impl MessageValidator {
-    /// `validate0100($message, &$reason)`.
+    /// `validate0100($message, &$reason)`: the rules of GELF 1.0.
     pub fn validate0100(message: &dyn MessageInterface, reason: &mut String) -> bool {
         if Self::is_empty(message.get_host().as_bytes()) {
             "host not set".clone_into(reason);

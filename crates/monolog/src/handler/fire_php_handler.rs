@@ -50,7 +50,8 @@ thread_local! {
     static STATE: Cell<State> = const { Cell::new(State::new()) };
 }
 
-/// `FirePHPHandler`.
+/// `FirePHPHandler`: sends records to the `FirePHP` browser extension in
+/// Wildfire `X-Wf-*` response headers.
 #[derive(Debug)]
 pub struct FirePHPHandler {
     base: AbstractHandler,

@@ -74,7 +74,8 @@ struct State {
     last_writing_at: Option<Instant>,
 }
 
-/// `SocketHandler`.
+/// `SocketHandler`: writes each formatted record to a socket, such as
+/// `tcp://host:port`, `ssl://host:443` or `unix:///path`.
 #[derive(Debug)]
 pub struct SocketHandler {
     base: AbstractHandler,

@@ -15,7 +15,8 @@ use crate::{Level, LevelSpec, LogRecord};
 /// `self::$cache`: the git information, read once per process.
 static CACHE: OnceLock<PhpArray> = OnceLock::new();
 
-/// `new GitProcessor($level)`.
+/// `new GitProcessor($level)`: adds the git branch and commit of the working
+/// directory to `extra.git`.
 #[derive(Debug, Clone, Copy)]
 pub struct GitProcessor {
     level: Level,

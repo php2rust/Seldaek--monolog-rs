@@ -2,7 +2,7 @@
 //!
 //! Upstream: monolog/monolog src/Monolog/Attribute/AsMonologProcessor.php
 
-/// `AsMonologProcessor`.
+/// `AsMonologProcessor`: marks a service as a processor.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct AsMonologProcessor {
     /// `$channel`: the logging channel the processor should be pushed to.

@@ -15,7 +15,8 @@ use super::{AbstractHandler, SocketHandler, SocketHandlerOptions};
 use crate::formatter::LineFormatter;
 use crate::{LogRecord, SharedFormatter, shared};
 
-/// `FleepHookHandler`.
+/// `FleepHookHandler`: posts records to a Fleep.io conversation webhook over
+/// HTTPS, one connection per record.
 #[derive(Debug)]
 pub struct FleepHookHandler {
     socket: SocketHandler,

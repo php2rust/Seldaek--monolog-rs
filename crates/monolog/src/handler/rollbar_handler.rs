@@ -41,7 +41,7 @@ impl fmt::Debug for dyn RollbarLogger {
     }
 }
 
-/// `RollbarHandler`.
+/// `RollbarHandler`: sends errors to Rollbar.
 #[derive(Debug)]
 pub struct RollbarHandler {
     base: AbstractHandler,
